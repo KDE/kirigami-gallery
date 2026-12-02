@@ -149,7 +149,7 @@ msgstr ""
 #: contents/ui/gallery/BadgeGallery.qml:119
 msgctxt "BadgeGallery|"
 msgid "Symbolic icon:"
-msgstr ""
+msgstr "符号链接:"
 
 #: contents/ui/gallery/BadgeGallery.qml:124
 msgctxt "BadgeGallery|"
@@ -159,7 +159,7 @@ msgstr ""
 #: contents/ui/gallery/BadgeGallery.qml:132
 msgctxt "BadgeGallery|"
 msgid "Non-symbolic icon:"
-msgstr ""
+msgstr "非符号图标："
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:32
 msgctxt "CardsLayoutGallery|"
@@ -179,6 +179,9 @@ msgid ""
 "the Header or Footer properties. In this case a Kirigami.Heading is its "
 "header and a Kirigami.SelectableLabel with WordWrap is the contentItem."
 msgstr ""
+"AbstractCard 是最简单形式的卡片。它只是一个带有阴影的矩形，可以包含任何项目。"
+"它也可以将项目分配给 Header 或 Footer 属性。在这种情况下，Kirigami.Heading 是"
+"它的头部，而 Kirigami.SelectableLabel 带有自动换行是 contentItem。"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:58
 msgctxt "CardsLayoutGallery|"
