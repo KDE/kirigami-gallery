@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-26 18:14+0300\n"
+"PO-Revision-Date: 2026-12-03 21:06+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -126,7 +126,7 @@ msgstr "Ayrı GPU"
 #: contents/ui/gallery/BadgeGallery.qml:101
 msgctxt "BadgeGallery|"
 msgid "Awkwardly long string, bounded length:"
-msgstr "Pek garip uzun dizi, sınırlı uzunluk:"
+msgstr "Pek garip uzun dizge, sınırlı uzunluk:"
 
 #: contents/ui/gallery/BadgeGallery.qml:103
 msgctxt "BadgeGallery|"
@@ -136,7 +136,7 @@ msgstr "Turbo güçlü pek afili, pek taze, hiçbir zaman dondurulmamış"
 #: contents/ui/gallery/BadgeGallery.qml:107
 msgctxt "BadgeGallery|"
 msgid "Icon + awkwardly long string, bounded length:"
-msgstr "Simge + pek uzun dizi, sınırlı uzunluk:"
+msgstr "Simge + pek uzun dizge, sınırlı uzunluk:"
 
 #: contents/ui/gallery/BadgeGallery.qml:110
 msgctxt "BadgeGallery|"

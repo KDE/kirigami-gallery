@@ -2,18 +2,19 @@
 # SPDX-FileCopyrightText: 2022 Frederik Schwarzer <schwarzer@kde.org>
 # SPDX-FileCopyrightText: 2024 Johannes Obermayr <johannesobermayr@gmx.de>
 # SPDX-FileCopyrightText: 2026 Alois Spitzbart <spitz234@hotmail.com>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: kirigamigallery_qt\n"
-"PO-Revision-Date: 2026-10-11 01:21+0200\n"
-"Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
+"PO-Revision-Date: 2026-11-29 15:23+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Qt-Contexts: true\n"
 
 #: contents/ui/gallery/BadgeGallery.qml:19
@@ -27,47 +28,44 @@ msgid "Number badges"
 msgstr ""
 
 #: contents/ui/gallery/BadgeGallery.qml:34
-#, fuzzy
-#| msgctxt "DialogGallery|"
-#| msgid "Select Number"
 msgctxt "BadgeGallery|"
 msgid "Short number:"
-msgstr "Nummer auswählen"
+msgstr "Kurze Zahl:"
 
 #: contents/ui/gallery/BadgeGallery.qml:38
 msgctxt "BadgeGallery|"
 msgid "Skinny Roman numeral:"
-msgstr ""
+msgstr "Schmale römische Zahl:"
 
 #: contents/ui/gallery/BadgeGallery.qml:42
 msgctxt "BadgeGallery|"
 msgid "Medium number:"
-msgstr ""
+msgstr "Mittlere Zahl:"
 
 #: contents/ui/gallery/BadgeGallery.qml:46
 msgctxt "BadgeGallery|"
 msgid "Large number:"
-msgstr ""
+msgstr "Lange Zahl:"
 
 #: contents/ui/gallery/BadgeGallery.qml:50
 msgctxt "BadgeGallery|"
 msgid "Very large number:"
-msgstr ""
+msgstr "Sehr lange Zahl:"
 
 #: contents/ui/gallery/BadgeGallery.qml:51
 msgctxt "BadgeGallery|"
 msgid "99,999"
-msgstr ""
+msgstr "99,999"
 
 #: contents/ui/gallery/BadgeGallery.qml:54
 msgctxt "BadgeGallery|"
 msgid "Negative number:"
-msgstr ""
+msgstr "Negative Zahl:"
 
 #: contents/ui/gallery/BadgeGallery.qml:55
 msgctxt "BadgeGallery|"
 msgid "-666"
-msgstr ""
+msgstr "-666"
 
 #: contents/ui/gallery/BadgeGallery.qml:60
 #, fuzzy
@@ -125,12 +123,12 @@ msgstr ""
 #: contents/ui/gallery/BadgeGallery.qml:87
 msgctxt "BadgeGallery|"
 msgid "Integrated GPU"
-msgstr ""
+msgstr "Integrierte GPU"
 
 #: contents/ui/gallery/BadgeGallery.qml:94
 msgctxt "BadgeGallery|"
 msgid "Dedicated GPU"
-msgstr ""
+msgstr "Dedizierte GPU"
 
 #: contents/ui/gallery/BadgeGallery.qml:101
 msgctxt "BadgeGallery|"
@@ -171,12 +169,12 @@ msgstr ""
 #: contents/ui/gallery/CardsLayoutGallery.qml:32
 msgctxt "CardsLayoutGallery|"
 msgid "Cards Layout"
-msgstr ""
+msgstr "Cards-Layout"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:45
 msgctxt "CardsLayoutGallery|"
 msgid "AbstractCard"
-msgstr ""
+msgstr "AbstractCard"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:50
 msgctxt "CardsLayoutGallery|"
@@ -338,25 +336,22 @@ msgstr "Installieren"
 #: contents/ui/gallery/ChipGallery.qml:33
 msgctxt "ChipGallery|"
 msgid "Chips"
-msgstr ""
+msgstr "Chips"
 
 #: contents/ui/gallery/ChipGallery.qml:48
 msgctxt "ChipGallery|"
 msgid "Closable Chips"
-msgstr ""
+msgstr "Schließbare Chips"
 
 #: contents/ui/gallery/ChipGallery.qml:81
 msgctxt "ChipGallery|"
 msgid "Informative Chips"
-msgstr ""
+msgstr "Informative Chips"
 
 #: contents/ui/gallery/ChipGallery.qml:120
-#, fuzzy
-#| msgctxt "SelectionControlsGallery|"
-#| msgid "Checkboxes"
 msgctxt "ChipGallery|"
 msgid "Checkable Chips"
-msgstr "Ankreuzfelder"
+msgstr "Ankreuzbare Chips"
 
 #: contents/ui/gallery/ColorsGallery.qml:31
 msgctxt "ColorsGallery|"
@@ -401,7 +396,7 @@ msgstr "Abbrechen"
 #: contents/ui/gallery/DialogGallery.qml:75
 msgctxt "DialogGallery|"
 msgid "Folder name..."
-msgstr "Ordnername ..."
+msgstr "Ordnername …"
 
 #: contents/ui/gallery/DialogGallery.qml:81
 msgctxt "DialogGallery|"
@@ -549,7 +544,7 @@ msgstr "Auswahldialog mit Untertitel"
 #: contents/ui/gallery/DialogGallery.qml:227
 msgctxt "DialogGallery|"
 msgid "Scrollable Dialog"
-msgstr ""
+msgstr "Scrollbarer Dialog"
 
 #: contents/ui/gallery/DialogGallery.qml:237
 msgctxt "DialogGallery|"
@@ -645,12 +640,9 @@ msgid "Modal Top Drawer"
 msgstr ""
 
 #: contents/ui/gallery/FormLayoutGallery.qml:69
-#, fuzzy
-#| msgctxt "SelectionControlsGallery|"
-#| msgid "Radio buttons"
 msgctxt "FormLayoutGallery|"
 msgid "Expanding Button"
-msgstr "Auswahlknöpfe"
+msgstr "Expandierender Knopf"
 
 #: contents/ui/gallery/FormLayoutGallery.qml:118
 msgctxt "FormLayoutGallery|"
@@ -731,12 +723,12 @@ msgstr "Zusätzliche Meldungen anzeigen"
 #: contents/ui/gallery/InlineMessagesGallery.qml:187
 msgctxt "InlineMessagesGallery|"
 msgid "Boo!"
-msgstr ""
+msgstr "Buuh!"
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:191
 msgctxt "InlineMessagesGallery|"
 msgid "Shush"
-msgstr ""
+msgstr "Psst"
 
 #: contents/ui/gallery/ListViewGallery.qml:45
 msgctxt "ListViewGallery|"
