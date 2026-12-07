@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2020, 2022, 2023, 2024, 2025 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2020, 2022, 2023, 2024, 2025, 2026 Tommi Nieminen <translator@legisign.org>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-07-28 10:14+0300\n"
+"PO-Revision-Date: 2026-11-26 14:49+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -10,160 +10,156 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 25.04.0\n"
 "X-Qt-Contexts: true\n"
 
 #: contents/ui/gallery/BadgeGallery.qml:19
 msgctxt "BadgeGallery|"
 msgid "Badges"
-msgstr ""
+msgstr "Tunnukset"
 
 #: contents/ui/gallery/BadgeGallery.qml:30
 msgctxt "BadgeGallery|"
 msgid "Number badges"
-msgstr ""
+msgstr "Numerotunnukset"
 
 #: contents/ui/gallery/BadgeGallery.qml:34
-#, fuzzy
-#| msgctxt "DialogGallery|"
-#| msgid "Select Number"
 msgctxt "BadgeGallery|"
 msgid "Short number:"
-msgstr "Valitse luku"
+msgstr "Lyhyt luku:"
 
 #: contents/ui/gallery/BadgeGallery.qml:38
 msgctxt "BadgeGallery|"
 msgid "Skinny Roman numeral:"
-msgstr ""
+msgstr "Laiha roomalainen numero:"
 
 #: contents/ui/gallery/BadgeGallery.qml:42
 msgctxt "BadgeGallery|"
 msgid "Medium number:"
-msgstr ""
+msgstr "Keskikokoinen luku:"
 
 #: contents/ui/gallery/BadgeGallery.qml:46
 msgctxt "BadgeGallery|"
 msgid "Large number:"
-msgstr ""
+msgstr "Iso luku:"
 
 #: contents/ui/gallery/BadgeGallery.qml:50
 msgctxt "BadgeGallery|"
 msgid "Very large number:"
-msgstr ""
+msgstr "Hyvin iso luku:"
 
 #: contents/ui/gallery/BadgeGallery.qml:51
 msgctxt "BadgeGallery|"
 msgid "99,999"
-msgstr ""
+msgstr "99 999"
 
 #: contents/ui/gallery/BadgeGallery.qml:54
 msgctxt "BadgeGallery|"
 msgid "Negative number:"
-msgstr ""
+msgstr "Negatiivinen luku:"
 
 #: contents/ui/gallery/BadgeGallery.qml:55
 msgctxt "BadgeGallery|"
 msgid "-666"
-msgstr ""
+msgstr "-666"
 
 #: contents/ui/gallery/BadgeGallery.qml:60
-#, fuzzy
-#| msgctxt "InlineMessagesGallery|"
-#| msgid "Reset text"
 msgctxt "BadgeGallery|"
 msgid "Badges with text"
-msgstr "Tyhjennä teksti"
+msgstr "Tekstilliset tunnukset"
 
 #: contents/ui/gallery/BadgeGallery.qml:64
 msgctxt "BadgeGallery|"
 msgid "Default background and text color:"
-msgstr ""
+msgstr "Oletustausta ja -tekstiväri:"
 
 #: contents/ui/gallery/BadgeGallery.qml:65
 msgctxt "BadgeGallery|"
 msgid "New!"
-msgstr ""
+msgstr "Uutta!"
 
 #: contents/ui/gallery/BadgeGallery.qml:68
 msgctxt "BadgeGallery|"
 msgid "Icon + label, positive:"
-msgstr ""
+msgstr "Kuvake ja selite, positiivinen:"
 
 #: contents/ui/gallery/BadgeGallery.qml:70
 msgctxt "BadgeGallery|"
 msgid "Encrypted"
-msgstr ""
+msgstr "Salattu"
 
 #: contents/ui/gallery/BadgeGallery.qml:74
 msgctxt "BadgeGallery|"
 msgid "Icon + label, warning:"
-msgstr ""
+msgstr "Kuvake ja selite, varoitus:"
 
 #: contents/ui/gallery/BadgeGallery.qml:76
 msgctxt "BadgeGallery|"
 msgid "Unencrypted"
-msgstr ""
+msgstr "Salaamaton"
 
 #: contents/ui/gallery/BadgeGallery.qml:80
 msgctxt "BadgeGallery|"
 msgid "Icon + label with custom  background color:"
-msgstr ""
+msgstr "Kuvake ja selite omalla taustavärillä:"
 
 #: contents/ui/gallery/BadgeGallery.qml:82
 msgctxt "BadgeGallery|"
 msgid "Favorite"
-msgstr ""
+msgstr "Suosikki"
 
 #: contents/ui/gallery/BadgeGallery.qml:86
 msgctxt "BadgeGallery|"
 msgid "Super compact versions with icons and all custom colors:"
 msgstr ""
+"Hyvin tiiviit muunnelmat kuvakkeilla ja kaikilla mukautetuilla väreillä:"
 
 #: contents/ui/gallery/BadgeGallery.qml:87
 msgctxt "BadgeGallery|"
 msgid "Integrated GPU"
-msgstr ""
+msgstr "Eheytetty näytönohjain"
 
 #: contents/ui/gallery/BadgeGallery.qml:94
 msgctxt "BadgeGallery|"
 msgid "Dedicated GPU"
-msgstr ""
+msgstr "Erillinen näytönohjain"
 
 #: contents/ui/gallery/BadgeGallery.qml:101
 msgctxt "BadgeGallery|"
 msgid "Awkwardly long string, bounded length:"
-msgstr ""
+msgstr "Kammottavan pitkä merkkijono, rajattu pituus:"
 
 #: contents/ui/gallery/BadgeGallery.qml:103
 msgctxt "BadgeGallery|"
 msgid "Turbo-encabulated; always fresh, never frozen"
-msgstr ""
+msgstr "Turbokoteloitu: aina tuore, ei koskaan pakastettu"
 
 #: contents/ui/gallery/BadgeGallery.qml:107
 msgctxt "BadgeGallery|"
 msgid "Icon + awkwardly long string, bounded length:"
-msgstr ""
+msgstr "Kuvake ja kammottavan pitkä merkkijono, rajattu pituus:"
 
 #: contents/ui/gallery/BadgeGallery.qml:110
 msgctxt "BadgeGallery|"
 msgid ""
 "The computer is about to explode; please proceed calmly to the nearest exit"
 msgstr ""
+"Tietokone on räjähtämäisillään: ole hyvä ja suuntaa lähimmälle uloskäynnille"
 
 #: contents/ui/gallery/BadgeGallery.qml:119
 msgctxt "BadgeGallery|"
 msgid "Symbolic icon:"
-msgstr ""
+msgstr "Symbolikuvake:"
 
 #: contents/ui/gallery/BadgeGallery.qml:124
 msgctxt "BadgeGallery|"
 msgid "Large symbolic re-colored icon:"
-msgstr ""
+msgstr "Iso uudelleenväritetty symbolikuvake:"
 
 #: contents/ui/gallery/BadgeGallery.qml:132
 msgctxt "BadgeGallery|"
 msgid "Non-symbolic icon:"
-msgstr ""
+msgstr "Ei-symbolinen kuvake:"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:32
 msgctxt "CardsLayoutGallery|"
@@ -176,13 +172,6 @@ msgid "AbstractCard"
 msgstr "AbstraktiKortti"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:50
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "An AbstractCard is the simplest form of card. It's just a rectangle with "
-#| "a shadow, which can contain any Item in it. It can also have items "
-#| "assigned to the Header or Footer properties. In this case a Kirigami."
-#| "Heading is its header and a Label with WordWrap is the contentItem."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "An AbstractCard is the simplest form of card. It's just a rectangle with a "
@@ -193,18 +182,9 @@ msgstr ""
 "AbstraktiKortti on kortin yksinkertaisin muoto. Se on vain varjostettu "
 "nelikulmio, joka voi sisältää mitä tahansa. Sen ylä- ja "
 "alatunnisteominaisuuksiin voi myös osoittaa kohteita. Tällöin Kirigami."
-"Heading on ylätunniste ja sisältö on rivitetty selite."
+"Heading on ylätunniste ja sisältö on rivitetty Kirigami.SelectableLabel."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:58
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "This is an AbstractCard with a Label with WordWrap in it and nothing "
-#| "else, it's the simplest form Cards can be found in.\n"
-#| "An AbstractCard can be clicked itself, with the usual onClicked signal "
-#| "handler and the showClickFeedback property can be used if the click "
-#| "should show any kind of visual feedback. It is recommended to set it to "
-#| "true if you plan to make the card reactive on any kind of click."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "This is an AbstractCard with a Kirigami.SelectableLabel with WordWrap in it "
@@ -214,8 +194,8 @@ msgid ""
 "show any kind of visual feedback. It is recommended to set it to true if you "
 "plan to make the card reactive on any kind of click."
 msgstr ""
-"Tämä on AbstraktiKortti, jossa on rivitetty selite eikä mitään muuta: se on "
-"korttien yksinkertaisin esiintymismuoto.\n"
+"Tämä on AbstraktiKortti, jossa on rivitetty Kirigami.SelectableLabel eikä "
+"muuta: se on korttien yksinkertaisin esiintymismuoto.\n"
 "AbstraktiKortti pystyy napsauttamaan itseään tavallisella onClicked-"
 "signaalinkäsittelijällä, ja showClickFeedback-ominaisuudella voi tarkistaa, "
 "tulisiko napsautuksen antaa visuaalinen palaute. Ominaisuus on suositeltavaa "
@@ -255,6 +235,9 @@ msgid ""
 "properties together. A Card can also have Actions that will appear in the "
 "footer."
 msgstr ""
+"Tämä on esimerkki korttityypistä: sen palkkiryhmäominaisuuteen voi "
+"valinnaisesti kytkeä kuvan, otsikon ja kuvakkeen tai kaikki nämä. Kortilla "
+"voi myös olla toimintoja, jotka näkyvät alatunnisteessa."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:96
 msgctxt "CardsLayoutGallery|"
@@ -283,6 +266,9 @@ msgid ""
 "Alignment flags.\n"
 "When there are too many actions, they go in an overflow menu."
 msgstr ""
+"Otsikon voi tasata kaikkiin kulmiin tai keskittää Qt.Alignment-lippujen "
+"yhdistelmillä.\n"
+"Kun toimintoja on liikaa, ne siirretään ylivuotovalikkoon."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:134
 msgctxt "CardsLayoutGallery|"
@@ -295,6 +281,8 @@ msgid ""
 "The Banner can contain only the title and/or an icon, even if there is no "
 "banner image."
 msgstr ""
+"Palkki voi sisältää vain otsikon tai kuvakkeen tai kummankin, vaikkei "
+"palkkikuvaa olisi."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:168
 msgctxt "CardsLayoutGallery|"
@@ -302,6 +290,8 @@ msgid ""
 "It's possible to have custom contents overlapping the image, for cases where "
 "a more personalized design is needed."
 msgstr ""
+"Kuvan kanssa voi lomittaa mukautettua sisältöä, jos tarvitaan "
+"persoonallisempaa otetta."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:183
 msgctxt "CardsLayoutGallery|"
@@ -313,6 +303,13 @@ msgid ""
 "used, the title and icon in the banner property shouldn't be used. If a "
 "custom footer is used (which is discouraged), actions shouldn't be used."
 msgstr ""
+"Korttienkin ulkoasua ja tuntumaa on mahdollista mukauttaa, jos "
+"ylätunnisteisiin tarvitaan täytteettömyyttä. Yleensä tätä ei "
+"yhdenmukaisuussyistä suositella, mutta joskus tarvitaan vinkeämpää asettelua "
+"kuten tässä korttiesimerkissä. Jos käytetään mukautettua ylätunnistetta, "
+"palkissa ei tulisi käyttää otsikko- ja kuvakeominaisuuksia. Jos käytetään "
+"mukautettua alatunnistetta (mitä ei suositella), ei tulisi käyttää "
+"toimintoja."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:188
 msgctxt "CardsLayoutGallery|"
@@ -325,14 +322,6 @@ msgid "Ok"
 msgstr "OK"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:214
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "A card can optionally have horizontal orientation.\n"
-#| " In this case will be wider than tall, so is fit to be used also in a "
-#| "ColumnLayout.\n"
-#| "If you need to put it in a CardsLayout, it will have by default a "
-#| "columnSpan of 2 (which can be overridden)."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "A card can optionally have horizontal orientation.\n"
@@ -370,28 +359,27 @@ msgctxt "CardsListViewGallery|"
 msgid "Install"
 msgstr "Asenna"
 
+# Tälle Kirigami-alkiolle ei ole vakiintunutta käännöstä. Jos joku haluaa keksiä paremman:
+# https://develop.kde.org/docs/getting-started/kirigami/components-chips/
 #: contents/ui/gallery/ChipGallery.qml:33
 msgctxt "ChipGallery|"
 msgid "Chips"
-msgstr ""
+msgstr "Lastut"
 
 #: contents/ui/gallery/ChipGallery.qml:48
 msgctxt "ChipGallery|"
 msgid "Closable Chips"
-msgstr ""
+msgstr "Suljettavat lastut"
 
 #: contents/ui/gallery/ChipGallery.qml:81
 msgctxt "ChipGallery|"
 msgid "Informative Chips"
-msgstr ""
+msgstr "Tiedottavat lastut"
 
 #: contents/ui/gallery/ChipGallery.qml:120
-#, fuzzy
-#| msgctxt "SelectionControlsGallery|"
-#| msgid "Checkable List Items"
 msgctxt "ChipGallery|"
 msgid "Checkable Chips"
-msgstr "Valittavissa olevat luettelokohdat"
+msgstr "Valittavissa olevat lastut"
 
 #: contents/ui/gallery/ColorsGallery.qml:31
 msgctxt "ColorsGallery|"
@@ -401,7 +389,7 @@ msgstr "Värit"
 #: contents/ui/gallery/components/InfoSheet.qml:52
 msgctxt "InfoSheet|"
 msgid "HIG…"
-msgstr ""
+msgstr "Käyttöliittymäohjeet…"
 
 #: contents/ui/gallery/components/InfoSheet.qml:57
 msgctxt "InfoSheet|"
@@ -434,12 +422,9 @@ msgid "Cancel"
 msgstr "Peru"
 
 #: contents/ui/gallery/DialogGallery.qml:75
-#, fuzzy
-#| msgctxt "DialogGallery|"
-#| msgid "Folder name:"
 msgctxt "DialogGallery|"
 msgid "Folder name..."
-msgstr "Kansion nimi:"
+msgstr "Kansion nimi…"
 
 #: contents/ui/gallery/DialogGallery.qml:81
 msgctxt "DialogGallery|"
@@ -701,7 +686,7 @@ msgstr "Kaksosasettelu:"
 #: contents/ui/gallery/InlineMessagesGallery.qml:33
 msgctxt "InlineMessagesGallery|"
 msgid "Inline Messages"
-msgstr ""
+msgstr "Riviviestit"
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:48
 msgctxt "InlineMessagesGallery|"
@@ -709,6 +694,8 @@ msgid ""
 "This is an informational inline message (the default type). Use it for "
 "example to announce a result or provide commentary."
 msgstr ""
+"Tämä on tiedottava sisäinen viesti (oletustyyppi). Käytä sitä esimerkiksi "
+"ilmoittamaan tuloksesta tai tarjoamaan huomautuksia."
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:58
 msgctxt "InlineMessagesGallery|"
@@ -716,6 +703,8 @@ msgid ""
 "This is a positive inline message. Use it for example to announce a "
 "successful result or the successful completion of a procedure."
 msgstr ""
+"Tämä on myönteinen sisäinen viesti. Käytä sitä esimerkiksi ilmoittamaan "
+"onnistuneesta tuloksesta tai toiminnon päättymisestä."
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:68
 msgctxt "InlineMessagesGallery|"
@@ -723,6 +712,8 @@ msgid ""
 "This is a warning inline message. Use it for example to provide critical "
 "guidance or warn about something that is not going to work."
 msgstr ""
+"Tämä on sisäinen varoitusviesti. Käytä sitä esimerkiksi tarjoamaan "
+"oleellista apua tai varoittamaan, ettei jokin tule onnistumaan."
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:78
 msgctxt "InlineMessagesGallery|"
@@ -730,11 +721,13 @@ msgid ""
 "This is an error inline message. Use it for example to announce something "
 "has gone wrong or that input will not be accepted."
 msgstr ""
+"Tämä on sisäinen virheviesti. Käytä sitä esimerkiksi ilmoittamaan jonkin "
+"menneen pieleen tai ettei syötettä hyväksytty."
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:92
 msgctxt "InlineMessagesGallery|"
 msgid "Inline messages can optionally have a custom icon set."
-msgstr ""
+msgstr "Sisäisillä viesteillä voi valinnaisesti olla mukautetut kuvakkeet."
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:100
 msgctxt "InlineMessagesGallery|"
@@ -743,11 +736,14 @@ msgid ""
 "links (opens in browser): <a href=\"https://www.kde.org\">https://www.kde."
 "org/<a/>"
 msgstr ""
+"Sisäisissä viesteissä voi käyttää muotoiltua tekstiä ja valinnaisesti voi "
+"käsitellä linkkien napsautukset (avataan selaimeen): <a href=\"https://www."
+"kde.org\">https://www.kde.org/<a/>"
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:112
 msgctxt "InlineMessagesGallery|"
 msgid "Inline messages can have an optional close button."
-msgstr ""
+msgstr "Sisäisillä viesteillä voi valinnaisesti olla sulkemispainike."
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:130
 msgctxt "InlineMessagesGallery|"
@@ -763,6 +759,8 @@ msgstr "Tyhjennä teksti"
 msgctxt "InlineMessagesGallery|"
 msgid "Inline messages are initially hidden and animate when revealed. Try it!"
 msgstr ""
+"Sisäiset viestit ovat aluksi piilossa ja paljastettaessa ne animoidaan. "
+"Kokeile!"
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:171
 msgctxt "InlineMessagesGallery|"
