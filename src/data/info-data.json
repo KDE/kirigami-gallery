@@ -133,5 +133,10 @@
         "title": "Text Fields",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/TextFieldGallery.qml",
         "apiUrl": "https://api.kde.org/org-kde-kirigami-qmlmodule.html"
+    },
+    "DateTimePickersGallery": {
+        "title": "Date and Time Pickers",
+        "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/DateTimePickersGallery.qml",
+        "apiUrl": "https://api.kde.org/org-kde-kirigami-datepicker.html"
     }
 }

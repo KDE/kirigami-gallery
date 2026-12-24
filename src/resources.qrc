@@ -30,6 +30,7 @@
         <file alias="contents/ui/gallery/FormLayoutGallery.qml">./data/contents/ui/gallery/FormLayoutGallery.qml</file>
         <file alias="contents/ui/gallery/ColorSetGallery.qml">./data/contents/ui/gallery/ColorSetGallery.qml</file>
         <file alias="contents/ui/gallery/ActionToolBarGallery.qml">./data/contents/ui/gallery/ActionToolBarGallery.qml</file>
+        <file alias="contents/ui/gallery/DateTimePickersGallery.qml">./data/contents/ui/gallery/DateTimePickersGallery.qml</file>
         <file alias="contents/ui/BaseApp.qml">./data/contents/ui/BaseApp.qml</file>
         <file alias="contents/ui/mobileApp.qml">./data/contents/ui/mobileApp.qml</file>
         <file alias="contents/ui/img/action-tool-bar.svg">./data/contents/ui/img/action-tool-bar.svg</file>

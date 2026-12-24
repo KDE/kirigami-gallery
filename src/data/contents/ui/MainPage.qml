@@ -195,6 +195,11 @@ Kirigami.ScrollablePage {
             targetPage: "gallery/LayersGallery.qml"
             img: "img/layers.svg"
         }
+        ListElement {
+            title: "Date and Time Pickers"
+            targetPage: "gallery/DateTimePickersGallery.qml"
+            img: "img/miscwidgets.svg"
+        }
     }
 
     titleDelegate: Kirigami.SearchField {

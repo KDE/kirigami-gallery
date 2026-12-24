@@ -29,6 +29,8 @@ import "gallery"
 Kirigami.ApplicationWindow {
     id: root
 
+    title: activeFocusItem + " " + (activeFocusItem ? activeFocusItem.Accessible.name : "")
+
     minimumHeight: Kirigami.Units.gridUnit * 20
     minimumWidth: Kirigami.Units.gridUnit * 20
 
