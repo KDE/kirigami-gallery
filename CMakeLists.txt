@@ -19,6 +19,7 @@ find_package(ECM ${KF_DEP_VERSION} REQUIRED)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${ECM_MODULE_PATH})
 
 option(ENABLE_QML_PROFILING "Enable QML profiler support" ON)
+set(QT_QML_GENERATE_QMLLS_INI ON)
 
 include(FeatureSummary)
 include(KDEInstallDirs)
@@ -30,6 +31,7 @@ include(ECMAddAndroidApk)
 include(ECMSetupVersion)
 include(KDEClangFormat)
 include(KDEGitCommitHooks)
+include(ECMQmlModule)
 
 # add clang-format target for all our real source files
 file(GLOB_RECURSE ALL_CLANG_FORMAT_SOURCE_FILES *.cpp *.h)

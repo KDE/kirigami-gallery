@@ -1,0 +1,92 @@
+/*
+ *  SPDX-FileCopyrightText: 2026 James Graham <james.h.graham@protonmail.com>
+ *
+ *  SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
+
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
+
+import org.kde.coreaddons as Core
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KC.ScrollablePage {
+    id: root
+
+    KL.ColumnView.maximumWidth: Platform.Units.gridUnit * 12
+    KL.ColumnView.minimumWidth: Platform.Units.gridUnit * 12
+    KL.ColumnView.pinned: true
+
+    titleDelegate: KC.SearchField {
+        Layout.fillWidth: true
+    }
+    ListView {
+        id: pageList
+        model: KG.PageModel {}
+        delegate: QQC2.ItemDelegate {
+            id: pageDelegate
+            required property string title
+            required property string description
+            required property string pageComponent
+            required property url imageUrl
+            required property url sourceUrl
+            required property url apiUrl
+            text: title
+            width: ListView.view.width
+            contentItem: RowLayout {
+                KC.Avatar {
+                    source: pageDelegate.imageUrl
+                    implicitWidth: Platform.Units.iconSizes.medium
+                    implicitHeight: Platform.Units.iconSizes.medium
+                }
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    text: pageDelegate.text
+                }
+            }
+            onClicked: {
+                const stack = (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack;
+                if (!stack) {
+                    return;
+                }
+                if (stack.depth > 1) {
+                    stack.pop();
+                }
+                stack.push(Qt.createComponent('org.kde.kirigami2.gallery', pageDelegate.pageComponent), {
+                    title: pageDelegate.title,
+                    description: pageDelegate.description,
+                    sourceUrl: pageDelegate.sourceUrl,
+                    apiUrl: pageDelegate.apiUrl
+                });
+            }
+        }
+    }
+    footer: QQC2.ToolBar {
+        position: QQC2.ToolBar.Bottom
+        contentItem: RowLayout {
+            QQC2.ToolButton {
+                text: "About"
+                icon.name: "help-about-symbolic"
+                onClicked: {
+                    const stack = (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack;
+                    if (!stack) {
+                        return;
+                    }
+                    if (stack.depth > 1) {
+                        stack.pop();
+                    }
+                    stack.push(Qt.createComponent('org.kde.kirigami.controls', 'AboutPage'), {
+                        aboutData: Core.AboutData
+                    });
+                }
+            }
+        }
+    }
+}
