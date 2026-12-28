@@ -6,25 +6,24 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls as QQC2
-import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.Page {
-    id: page
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: "Navigation Tab Bar"
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "NavigationTabBarGallery"
-    }
+KG.GalleryPage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
+
     QQC2.SwipeView {
         id: swipeView
         anchors.fill: parent
         clip: true
-        onCurrentIndexChanged: footer.currentIndex = currentIndex
-        Kirigami.Page {
+        onCurrentIndexChanged: navBar.currentIndex = currentIndex
+        KC.Page {
             id: worldPage
             title: "World"
             QQC2.Label {
@@ -32,7 +31,7 @@ Kirigami.Page {
                 text: "Current Page: World"
             }
         }
-        Kirigami.Page {
+        KC.Page {
             id: timersPage
             title: "Timers"
             QQC2.Label {
@@ -40,7 +39,7 @@ Kirigami.Page {
                 text: "Current Page: Timers"
             }
         }
-        Kirigami.Page {
+        KC.Page {
             id: stopwatchPage
             title: "Stopwatch"
             QQC2.Label {
@@ -48,7 +47,7 @@ Kirigami.Page {
                 text: "Current Page: Stopwatch"
             }
         }
-        Kirigami.Page {
+        KC.Page {
             id: alarmsPage
             title: "Alarms"
             QQC2.Label {
@@ -58,28 +57,29 @@ Kirigami.Page {
         }
     }
 
-    footer: Kirigami.NavigationTabBar {
+    footer: KC.NavigationTabBar {
+        id: navBar
         actions: [
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "globe"
                 text: "World"
                 checked: true
-                onTriggered: swipeView.currentIndex = footer.currentIndex
+                onTriggered: swipeView.currentIndex = navBar.currentIndex
             },
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "player-time"
                 text: "Timers"
-                onTriggered: swipeView.currentIndex = footer.currentIndex
+                onTriggered: swipeView.currentIndex = navBar.currentIndex
             },
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "chronometer"
                 text: "Stopwatch"
-                onTriggered: swipeView.currentIndex = footer.currentIndex
+                onTriggered: swipeView.currentIndex = navBar.currentIndex
             },
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "notifications"
                 text: "Alarms"
-                onTriggered: swipeView.currentIndex = footer.currentIndex
+                onTriggered: swipeView.currentIndex = navBar.currentIndex
             }
         ]
     }

@@ -23,41 +23,41 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: qsTr("Drawers")
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction {
-            page: page
-            component: "DrawerGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             text: qsTr("Action 1")
             icon.name: "bookmarks"
-            onTriggered: showPassiveNotification(qsTr("Action 1 clicked"))
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("Action 1 clicked"))
         },
-        Kirigami.Action {
+        KC.Action {
             text: qsTr("Disabled Action")
             icon.name: "folder"
             enabled: false
         },
-        Kirigami.Action {
+        KC.Action {
             text: qsTr("Action 3")
-            onTriggered: showPassiveNotification(qsTr("Action 3 clicked"))
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("Action 3 clicked"))
         }
     ]
 
-    Kirigami.OverlayDrawer {
+    KC.OverlayDrawer {
         id: modalBottomDrawer
         edge: Qt.BottomEdge
         parent: QQC2.Overlay.overlay
         contentItem: ColumnLayout {
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("A modal bottom drawer will span for the whole application window width and will darken the rest of the app. Clicking on a darkened will dismiss the drawer.")
@@ -70,13 +70,13 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlayDrawer {
+    KC.OverlayDrawer {
         id: inlineBottomDrawer
         edge: Qt.BottomEdge
         modal: false
 
         contentItem: ColumnLayout {
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("An inline bottom drawer covers the whole application width but lets the uncovered pieces to still be interacted with.")
@@ -89,12 +89,12 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlayDrawer {
+    KC.OverlayDrawer {
         id: modalTopDrawer
         edge: Qt.TopEdge
         parent: QQC2.Overlay.overlay
         contentItem: ColumnLayout {
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("A modal top drawer will span for the whole application window width and will darken the rest of the app. Clicking on the darkened area will dismiss the drawer.")
@@ -107,13 +107,13 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlayDrawer {
+    KC.OverlayDrawer {
         id: inlineTopDrawer
         edge: Qt.TopEdge
         modal: false
 
         contentItem: ColumnLayout {
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("An inline top drawer covers the whole application width but lets the uncovered pieces to still be interacted with.")
@@ -127,19 +127,18 @@ Kirigami.ScrollablePage {
     }
 
     ColumnLayout {
-        width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
         QQC2.Button {
             text: qsTr("Left Global Drawer")
             Layout.alignment: Qt.AlignHCenter
-            onClicked: applicationWindow().globalDrawer.open()
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).globalDrawer.open()
         }
         QQC2.Button {
             text: qsTr("Right Context Drawer")
             Layout.alignment: Qt.AlignHCenter
-            visible: applicationWindow().contextDrawer
-            onClicked: applicationWindow().contextDrawer.open()
+            visible: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).contextDrawer
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).contextDrawer.open()
         }
         QQC2.Button {
             text: qsTr("Modal Bottom Drawer")

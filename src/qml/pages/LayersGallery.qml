@@ -22,49 +22,46 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    Layout.fillWidth: true
-    //implicitWidth: Kirigami.Units.gridUnit * (Math.floor(Math.random() * 35) + 8)
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: "Layers"
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction{
-            page: page
-            component: "LayersGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "document-edit"
             text: "Main Action Text"
-            onTriggered: showPassiveNotification("Action button in buttons page clicked")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action button in buttons page clicked")
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-previous"
             text: "Left Action Text"
-            onTriggered: showPassiveNotification("Left action triggered")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
         },
-        Kirigami.Action {
+        KC.Action {
             text: "Action 1"
             icon.name: "go-next"
-            onTriggered: showPassiveNotification("Action 1 clicked")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 1 clicked")
         },
-        Kirigami.Action {
+        KC.Action {
             text: "Action 2"
             icon.name: "folder"
             enabled: false
-            onTriggered: showPassiveNotification("Action 2 clicked")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 2 clicked")
         }
     ]
 
     ColumnLayout {
-        width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
-        Kirigami.SelectableLabel {
+        KC.SelectableLabel {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: "This page is used to test multiple layers: it will cover all the columns"
@@ -73,22 +70,22 @@ Kirigami.ScrollablePage {
         QQC2.Button {
             text: "Push A New Layer"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: pageStack.layers.push(Qt.resolvedUrl("LayersGallery.qml"));
+            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).layers.push(Qt.resolvedUrl("LayersGallery.qml"));
         }
         QQC2.Button {
             text: "Pop A Layer"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: pageStack.layers.pop();
+            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).layers.pop();
         }
         QQC2.Button {
             text: "Toggle header"
             Layout.alignment: Qt.AlignHCenter
             onClicked: {
-                if (page.globalToolBarStyle == Kirigami.ApplicationHeaderStyle.None) {
-                    page.globalToolBarStyle = Kirigami.ApplicationHeaderStyle.ToolBar;
+                if (root.globalToolBarStyle == KC.ApplicationHeaderStyle.None) {
+                    root.globalToolBarStyle = KC.ApplicationHeaderStyle.ToolBar;
                 }
                 else {
-                    page.globalToolBarStyle = Kirigami.ApplicationHeaderStyle.None;
+                    root.globalToolBarStyle = KC.ApplicationHeaderStyle.None;
                 }
             }
         }

@@ -22,122 +22,123 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
     id: root
-    Layout.fillWidth: true
-    //implicitWidth: Kirigami.Units.gridUnit * (Math.floor(Math.random() * 35) + 8)
 
     property int depth: 1
+
+    KL.ColumnView.fillWidth: true
 
     title: "Page " + depth
 
     actions: [
-        KGC.InfoSheetAction {
-            page: page
-            component: "MultipleColumnsGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "document-edit"
             text: "Main Action Text"
 
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub Action 1"
                 onTriggered: {
-                    showPassiveNotification("Sub Action 1 clicked");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 1 clicked");
                 }
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub Action 2"
                 onTriggered: {
-                    showPassiveNotification("Sub Action 2 clicked");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 2 clicked");
                 }
             }
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-previous"
             text: "Left Action Text"
             onTriggered: {
-                showPassiveNotification("Left action triggered")
+                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub Action 1"
                 onTriggered: {
-                    showPassiveNotification("Sub Action 1 clicked");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 1 clicked");
                 }
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub Action 2"
                 onTriggered: {
-                    showPassiveNotification("Sub Action 2 clicked");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 2 clicked");
                 }
             }
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-next"
             text: "Right Action Text"
             onTriggered: {
-                showPassiveNotification("Right action triggered")
+                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub Action 1"
                 onTriggered: {
-                    showPassiveNotification("Sub Action 1 clicked");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 1 clicked");
                 }
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub Action 2"
                 onTriggered: {
-                    showPassiveNotification("Sub Action 2 clicked");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 2 clicked");
                 }
             }
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Action 1"
             icon.name: "bookmarks"
-            onTriggered: showPassiveNotification("Action 1 clicked")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 1 clicked")
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Action 2"
             icon.name: "folder"
             enabled: false
-            onTriggered: showPassiveNotification("Action 2 clicked")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 2 clicked")
         }
     ]
 
     ColumnLayout {
         width: root.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
-        Kirigami.SelectableLabel {
+        KC.SelectableLabel {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: "This page is used to test multiple columns: you can push and pop an arbitrary number of pages, each new page will have a random implicit width between 8 and 35 grid units.\nIf you enlarge the window enough, you can test how the application behaves with multiple columns."
         }
         Item {
-            Layout.minimumWidth: Kirigami.Units.gridUnit *2
+            Layout.minimumWidth: Platform.Units.gridUnit *2
             Layout.minimumHeight: Layout.minimumWidth
         }
         QQC2.Switch {
             text: qsTr("Pin page")
-            onCheckedChanged: root.Kirigami.ColumnView.pinned = checked
+            onCheckedChanged: root.KL.ColumnView.pinned = checked
         }
         QQC2.Button {
             text: "Push Another Page"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: pageStack.push(Qt.resolvedUrl("MultipleColumnsGallery.qml"), {"depth": root.depth + 1});
+            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).push(Qt.resolvedUrl("MultipleColumnsGallery.qml"), {"depth": root.depth + 1});
         }
         QQC2.Button {
             text: "Push Two Pages"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: pageStack.push([Qt.resolvedUrl("MultipleColumnsGallery.qml"), Qt.resolvedUrl("MultipleColumnsGallery.qml")], [{"depth": root.depth + 1}, {"depth": root.depth + 2}]);
+            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).push([Qt.resolvedUrl("MultipleColumnsGallery.qml"), Qt.resolvedUrl("MultipleColumnsGallery.qml")], [{"depth": root.depth + 1}, {"depth": root.depth + 2}]);
         }
         QQC2.Button {
+            enabled: root.depth > 1
             text: "Pop A Page"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: pageStack.pop();
+            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).pop();
         }
         RowLayout {
             Layout.alignment: Qt.AlignHCenter

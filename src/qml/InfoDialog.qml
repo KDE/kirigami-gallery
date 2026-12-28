@@ -31,7 +31,7 @@ import org.kde.kirigami2.gallery as KG
 KD.Dialog {
     id: root
 
-    required property KG.GalleryPage page
+    required property var page
 
     title: page.title
 

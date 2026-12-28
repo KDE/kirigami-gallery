@@ -15,7 +15,7 @@ import org.kde.kirigami.layouts as KL
 
 import org.kde.kirigami2.gallery as KG
 
-KG.GalleryPage {
+KG.GalleryScrollablePage {
     id: page
 
     KL.ColumnView.fillWidth: true

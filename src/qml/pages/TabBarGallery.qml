@@ -21,18 +21,15 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls as QQC2
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.Page {
-    id: page
+import org.kde.kirigami.layouts as KL
 
-    title: "Tab Bar"
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "TabBarGallery"
-    }
+KG.GalleryPage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     header: QQC2.TabBar {
         id: tabBar

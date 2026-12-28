@@ -23,46 +23,43 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    Layout.fillWidth: true
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: "Progress Indicators"
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction {
-            page: page
-            component: "ProgressBarGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "document-edit"
             text: "Main Action Text"
             onTriggered: {
-                showPassiveNotification("Main action triggered");
+                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Main action triggered");
             }
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "folder-sync"
             text: "Right Action Text"
             onTriggered: {
-                showPassiveNotification("Right action triggered")
+                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
             }
         }
     ]
 
     ColumnLayout {
-        width: page.width
-
         GridLayout {
             Layout.alignment: Qt.AlignHCenter
             Layout.fillWidth: true
-            Layout.leftMargin: Kirigami.Units.gridUnit
-            Layout.rightMargin: Kirigami.Units.gridUnit
+            Layout.leftMargin: Platform.Units.gridUnit
+            Layout.rightMargin: Platform.Units.gridUnit
 
-            rowSpacing: Kirigami.Units.largeSpacing
+            rowSpacing: Platform.Units.largeSpacing
             columns: 2
 
             QQC2.Label {
@@ -72,7 +69,7 @@ Kirigami.ScrollablePage {
             QQC2.ProgressBar {
                 from: 0
                 to: 100
-                Layout.maximumWidth: Kirigami.Units.gridUnit * 10
+                Layout.maximumWidth: Platform.Units.gridUnit * 10
 
                 SequentialAnimation on value {
                     running: true
@@ -97,7 +94,7 @@ Kirigami.ScrollablePage {
                 from: 0
                 to: 100
                 indeterminate: true
-                Layout.maximumWidth: Kirigami.Units.gridUnit * 10
+                Layout.maximumWidth: Platform.Units.gridUnit * 10
             }
             QQC2.Label {
                 text: "Busy indicator:"
@@ -118,7 +115,7 @@ Kirigami.ScrollablePage {
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.BusyIndicator {
-                Layout.minimumWidth: Kirigami.Units.iconSizes.enormous
+                Layout.minimumWidth: Platform.Units.iconSizes.enormous
                 Layout.minimumHeight: width
             }
         }

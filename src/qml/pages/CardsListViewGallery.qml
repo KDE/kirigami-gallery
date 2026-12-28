@@ -23,70 +23,60 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: qsTr("List view of simple cards")
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "CardsListViewGallery"
-    }
+KG.GalleryScrollablePage {
+    id: root
 
-    Kirigami.CardsListView {
+    KL.ColumnView.fillWidth: true
+
+    Platform.Theme.colorSet: Platform.Theme.Window
+    Platform.Theme.inherit: false
+
+    KC.CardsListView {
         id: view
         model: 100
-
-        delegate: Kirigami.AbstractCard {
+        delegate: KC.AbstractCard {
             id: delegate
 
             required property int index
 
-            //NOTE: never put a Layout as contentItem as it will cause binding loops
-            //SEE: https://bugreports.qt.io/browse/QTBUG-66826
-            contentItem: Item {
-                implicitWidth: delegateLayout.implicitWidth
-                implicitHeight: delegateLayout.implicitHeight
-                GridLayout {
-                    id: delegateLayout
-                    anchors {
-                        left: parent.left
-                        top: parent.top
-                        right: parent.right
-                        //IMPORTANT: never put the bottom margin
+            contentItem: GridLayout {
+                id: delegateLayout
+                rowSpacing: Platform.Units.largeSpacing
+                columnSpacing: Platform.Units.largeSpacing
+                columns: width > Platform.Units.gridUnit * 20 ? 4 : 2
+                Primitives.Icon {
+                    source: "applications-graphics"
+                    Layout.fillHeight: true
+                    Layout.maximumHeight: Platform.Units.iconSizes.huge
+                    Layout.preferredWidth: height
+                }
+                ColumnLayout {
+                    KC.Heading {
+                        level: 2
+                        text: qsTr("Product ") + delegate.index
                     }
-                    rowSpacing: Kirigami.Units.largeSpacing
-                    columnSpacing: Kirigami.Units.largeSpacing
-                    columns: width > Kirigami.Units.gridUnit * 20 ? 4 : 2
-                    Kirigami.Icon {
-                        source: "applications-graphics"
-                        Layout.fillHeight: true
-                        Layout.maximumHeight: Kirigami.Units.iconSizes.huge
-                        Layout.preferredWidth: height
+                    Primitives.Separator {
+                        Layout.fillWidth: true
                     }
-                    ColumnLayout {
-                        Kirigami.Heading {
-                            level: 2
-                            text: qsTr("Product ") + delegate.index
-                        }
-                        Kirigami.Separator {
-                            Layout.fillWidth: true
-                        }
-                        Kirigami.SelectableLabel {
-                            Layout.fillWidth: true
-                            wrapMode: Text.WordWrap
-                            text: qsTr("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan.")
-                        }
+                    KC.SelectableLabel {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        text: qsTr("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan.")
                     }
-                    QQC2.Button {
-                        Layout.alignment: Qt.AlignRight|Qt.AlignVCenter
-                        Layout.columnSpan: 2
-                        text: qsTr("Install")
-                        onClicked: showPassiveNotification("Install for Product " + delegate.index + " clicked");
-                    }
+                }
+                QQC2.Button {
+                    Layout.alignment: Qt.AlignRight|Qt.AlignVCenter
+                    Layout.columnSpan: 2
+                    text: qsTr("Install")
+                    onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Install for Product " + delegate.index + " clicked");
                 }
             }
         }

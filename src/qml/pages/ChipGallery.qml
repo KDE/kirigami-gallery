@@ -22,38 +22,35 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
     id: page
 
-    Layout.fillWidth: true
-
-    title: qsTr("Chips")
-
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "ChipGallery"
-    }
+    KL.ColumnView.fillWidth: true
 
     ColumnLayout {
         width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
-        Kirigami.FormLayout {
+        KL.FormLayout {
             Layout.fillWidth: true
 
             Item {
-                Kirigami.FormData.label: qsTr("Closable Chips")
-                Kirigami.FormData.isSection: true
+                KL.FormData.label: qsTr("Closable Chips")
+                KL.FormData.isSection: true
             }
 
             Flow {
                 Layout.fillWidth: true
-                Layout.bottomMargin: Kirigami.Units.gridUnit
+                Layout.bottomMargin: Platform.Units.gridUnit
 
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Platform.Units.largeSpacing
 
                 Repeater {
                     model: ListModel {
@@ -66,7 +63,7 @@ Kirigami.ScrollablePage {
                         ListElement { text: "Five"}
                     }
 
-                    Kirigami.Chip {
+                    KC.Chip {
                         required property int index
                         required property string modelData
 
@@ -78,15 +75,15 @@ Kirigami.ScrollablePage {
             }
 
             Item {
-                Kirigami.FormData.label: qsTr("Informative Chips")
-                Kirigami.FormData.isSection: true
+                KL.FormData.label: qsTr("Informative Chips")
+                KL.FormData.isSection: true
             }
 
             Flow {
                 Layout.fillWidth: true
-                Layout.bottomMargin: Kirigami.Units.gridUnit
+                Layout.bottomMargin: Platform.Units.gridUnit
 
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Platform.Units.largeSpacing
 
                 Repeater {
                     model: ListModel {
@@ -102,7 +99,7 @@ Kirigami.ScrollablePage {
                         ListElement { text: "Medium Info Six"}
                     }
 
-                    Kirigami.Chip {
+                    KC.Chip {
                         required property string modelData
 
                         checked: false
@@ -117,13 +114,13 @@ Kirigami.ScrollablePage {
             }
 
             Item {
-                Kirigami.FormData.label: qsTr("Checkable Chips")
-                Kirigami.FormData.isSection: true
+                KL.FormData.label: qsTr("Checkable Chips")
+                KL.FormData.isSection: true
             }
 
             Flow {
                 Layout.fillWidth: true
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Platform.Units.largeSpacing
 
                 Repeater {
                     model: ListModel {
@@ -136,7 +133,7 @@ Kirigami.ScrollablePage {
                         ListElement { text: "Option Three"}
                     }
 
-                    Kirigami.Chip {
+                    KC.Chip {
                         required property string modelData
 
                         text: modelData

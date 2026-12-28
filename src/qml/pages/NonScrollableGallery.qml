@@ -21,21 +21,20 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls as QQC2
-import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.Page {
-    id: page
-    Layout.fillWidth: true
-    title: "Simple Page"
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryPage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction {
-            page: page
-            component: "NonScrollableGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             icon.name: sheet.opened ? "dialog-cancel-symbolic" : "document-edit-symbolic"
             text: "Main Action Text"
             checkable: true
@@ -52,17 +51,17 @@ Kirigami.Page {
     }
     Rectangle {
         anchors.fill: parent
-        color: Kirigami.Theme.positiveBackgroundColor
+        color: Platform.Theme.positiveBackgroundColor
         QQC2.Label {
             anchors.centerIn: parent
             text: "Rectangle with automatic margins"
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: sheet
-        Kirigami.SelectableLabel {
-            implicitWidth: Kirigami.Units.gridUnit * 30
+        KC.SelectableLabel {
+            implicitWidth: Platform.Units.gridUnit * 30
             wrapMode: Text.WordWrap
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis."
         }

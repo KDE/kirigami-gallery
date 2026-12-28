@@ -23,25 +23,23 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
     id: page
-    Layout.fillWidth: true
-
-    title: "Action Tool Bar"
-
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "ActionToolBar"
-    }
 
     property int alignment: Qt.AlignLeft
 
+    KL.ColumnView.fillWidth: true
+
     ColumnLayout {
         width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
         QQC2.Label {
             text: "Basic Actions and Alignment"
@@ -53,21 +51,21 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
 
-            Kirigami.ActionToolBar {
+            KC.ActionToolBar {
                 anchors.fill: parent
                 alignment: page.alignment
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Align Left"
                         icon.name: "align-horizontal-left"
                         onTriggered: page.alignment = Qt.AlignLeft
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Align Center"
                         icon.name: "align-horizontal-center"
                         onTriggered: page.alignment = Qt.AlignHCenter
                     },
-                    Kirigami.Action { text: "Align Right"
+                    KC.Action { text: "Align Right"
                         icon.name: "align-horizontal-right"
                         onTriggered: page.alignment = Qt.AlignRight
                     }
@@ -85,33 +83,33 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
 
-            Kirigami.ActionToolBar {
+            KC.ActionToolBar {
                 anchors.fill: parent
                 alignment: page.alignment
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         text: "IconOnly"
                         icon.name: "view-list-icons"
-                        displayHint: Kirigami.DisplayHint.IconOnly
+                        displayHint: KL.DisplayHint.IconOnly
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "KeepVisible"
                         icon.name: "view-visible"
-                        displayHint: Kirigami.DisplayHint.KeepVisible
+                        displayHint: KL.DisplayHint.KeepVisible
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "HideChildIndicator"
                         icon.name: "overflow-menu"
-                        displayHint: Kirigami.DisplayHint.HideChildIndicator
+                        displayHint: KL.DisplayHint.HideChildIndicator
 
-                        Kirigami.Action {
+                        KC.Action {
                             text: "Child Action"
                         }
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "AlwaysHide"
                         icon.name: "password-show-off"
-                        displayHint: Kirigami.DisplayHint.AlwaysHide
+                        displayHint: KL.DisplayHint.AlwaysHide
                     }
                 ]
             }
@@ -127,25 +125,25 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
 
-            Kirigami.ActionToolBar {
+            KC.ActionToolBar {
                 anchors.fill: parent
                 alignment: page.alignment
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         id: customAction
                         text: "Custom Component"
                         icon.name: "search"
-                        displayComponent: Kirigami.SearchField { }
+                        displayComponent: KC.SearchField { }
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Add IconOnly Hint"
                         icon.name: "list-add"
-                        onTriggered: customAction.displayHint |= Kirigami.DisplayHint.IconOnly
+                        onTriggered: customAction.displayHint |= KL.DisplayHint.IconOnly
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Remove IconOnly Hint"
                         icon.name: "list-remove"
-                        onTriggered: customAction.displayHint ^= Kirigami.DisplayHint.IconOnly
+                        onTriggered: customAction.displayHint ^= KL.DisplayHint.IconOnly
                     }
                 ]
             }
@@ -161,18 +159,18 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
 
-            Kirigami.ActionToolBar {
+            KC.ActionToolBar {
                 anchors.fill: parent
                 alignment: page.alignment
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         id: kirigamiAction
                         text: "Action 1"
                         displayComponent: QQC2.Button {
                             text: kirigamiAction.text
                         }
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Action 2"
                         displayComponent: QQC2.TextField {
                             placeholderText: kirigamiAction.text
@@ -180,11 +178,11 @@ Kirigami.ScrollablePage {
                             Layout.maximumWidth: 350
                         }
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Action 3"
                         displayComponent: QQC2.SpinBox { }
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: "Action 4"
                         displayComponent: QQC2.RangeSlider {
                             Layout.fillWidth: true

@@ -14,9 +14,11 @@ ecm_add_qml_module(kirigami2gallery GENERATE_PLUGIN_SOURCE
     QML_FILES
         qml/Main.qml
         qml/GalleryPage.qml
+        qml/GalleryScrollablePage.qml
         qml/PageDrawer.qml
         qml/ToolsDrawer.qml
         qml/InfoDialog.qml
+        qml/SheetAction.qml
         qml/WelcomePage.qml
         qml/pages/ActionToolBarGallery.qml
         qml/pages/BadgeGallery.qml
@@ -72,6 +74,7 @@ ecm_add_qml_module(kirigami2gallery GENERATE_PLUGIN_SOURCE
         img/slider.svg
         img/tabbar.svg
         img/textfield.svg
+        img/banner.jpg
 )
 
 target_link_libraries(kirigami2gallery PRIVATE Qt::Core Qt::Qml Qt::Quick Qt::Svg Qt::QuickControls2 KF6::Kirigami KF6::ItemModels KF6::CoreAddons KF6::I18n)

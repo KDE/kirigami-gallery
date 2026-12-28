@@ -23,15 +23,19 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-Kirigami.ScrollablePage {
-    id: page
+import org.kde.kirigami2.gallery as KG
 
-    title: "Buttons"
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        Kirigami.Action {
+        KC.Action {
             id: mainAction
             icon.name: sheet.opened ? "dialog-cancel" : "document-edit"
             text: "Main Action Text"
@@ -39,47 +43,43 @@ Kirigami.ScrollablePage {
             checked: sheet.opened
             shortcut: "Alt+S"
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-previous"
             text: "Left Action Text"
-            onTriggered: {
-                showPassiveNotification("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis.")
-            }
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis.")
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-next"
             text: "Right Action Text"
-            onTriggered: {
-                showPassiveNotification("Right action triggered")
-            }
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Action Parent Expandible"
             icon.name: "bookmarks"
             expandible: true
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub action 1"
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub action 1"
             }
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Action Parent"
             icon.name: "bookmarks"
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub action 1"
             }
-            Kirigami.Action {
+            KC.Action {
                 text: "Sub action 1"
             }
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Disabled Action"
             icon.name: "folder"
             enabled: false
         },
-        Kirigami.Action {
+        KC.Action {
             text: "Action for Sheet"
             visible: sheet.opened
         }
@@ -97,32 +97,32 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlayDrawer {
+    KC.OverlayDrawer {
         id: bottomDrawer
         edge: Qt.BottomEdge
         contentItem: ColumnLayout {
             QQC2.Button {
                 text: "Button1"
-                onClicked: showPassiveNotification("Button 1 clicked")
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Button 1 clicked")
             }
             QQC2.Button {
                 text: "Button2"
-                onClicked: showPassiveNotification("Button 2 clicked")
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Button 2 clicked")
             }
             Item {
-                Layout.minimumHeight: Kirigami.Units.gridUnit * 4
+                Layout.minimumHeight: Platform.Units.gridUnit * 4
             }
             QQC2.Button {
                 text: "Button3"
-                onClicked: showPassiveNotification("Button 3 clicked")
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Button 3 clicked")
             }
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: sheet
         width: parent.width
-        header: Kirigami.Heading {
+        header: KC.Heading {
             text: "Title"
         }
         footer: RowLayout {
@@ -135,7 +135,7 @@ Kirigami.ScrollablePage {
             }
         }
         ColumnLayout {
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis."
@@ -145,7 +145,7 @@ Kirigami.ScrollablePage {
                 Layout.alignment: Qt.AlignHCenter
             }
 
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: `
@@ -165,21 +165,21 @@ Kirigami.ScrollablePage {
         }
     }
     ColumnLayout {
-        width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        width: root.width
+        spacing: Platform.Units.smallSpacing
 
         QQC2.ComboBox {
             Layout.alignment: Qt.AlignHCenter
             textRole: "text"
             model: [{"text": "Default", "value": -1},
-                    {"text": "Toolbar", "value": Kirigami.ApplicationHeaderStyle.ToolBar},
-                    {"text": "Titles", "value": Kirigami.ApplicationHeaderStyle.Titles},
-                    {"text": "None", "value": Kirigami.ApplicationHeaderStyle.None}]
+                    {"text": "Toolbar", "value": KC.ApplicationHeaderStyle.ToolBar},
+                    {"text": "Titles", "value": KC.ApplicationHeaderStyle.Titles},
+                    {"text": "None", "value": KC.ApplicationHeaderStyle.None}]
             onActivated: index => {
                 if (index === 0) {
-                    page.globalToolBarStyle = applicationWindow().pageStack.globalToolBar.actualStyle
+                    root.globalToolBarStyle = (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack.globalToolBar.actualStyle
                 } else {
-                    page.globalToolBarStyle = model[index].value;
+                    root.globalToolBarStyle = model[index].value;
                 }
             }
         }
@@ -201,38 +201,38 @@ Kirigami.ScrollablePage {
         QQC2.Button {
             text: "Show Passive Notification"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: showPassiveNotification("This is a passive message", 3000);
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("This is a passive message", 3000);
         }
         QQC2.Button {
             text: "Passive Notification Action"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: showPassiveNotification("This is a passive message", "long", "Action", function() {showPassiveNotification("Passive notification action clicked")});
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("This is a passive message", "long", "Action", function() {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Passive notification action clicked")});
         }
         QQC2.ToolButton {
             text: "Toggle controls"
             checkable: true
             checked: true
             Layout.alignment: Qt.AlignHCenter
-            onCheckedChanged: applicationWindow().controlsVisible = checked
+            onCheckedChanged: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).controlsVisible = checked
         }
         QQC2.Button {
             text: "Disabled Button"
             enabled: false
             Layout.alignment: Qt.AlignHCenter
-            onClicked: showPassiveNotification("clicked")
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("clicked")
         }
         QQC2.ToolButton {
             text: "Tool Button"
             icon.name: "go-next"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: showPassiveNotification(text + " clicked")
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(text + " clicked")
         }
         QQC2.ToolButton {
             text: "Tool Button non flat"
             flat: false
             Layout.alignment: Qt.AlignHCenter
-            onClicked: {showPassiveNotification(text + " clicked")
-                print(Kirigami.PageStack.pageStack)
+            onClicked: {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(text + " clicked")
+                print(KL.PageStack.pageStack)
             }
         }
     }

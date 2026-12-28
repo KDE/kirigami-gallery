@@ -10,76 +10,74 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.layouts as KL
 
-    title: "Form Layout"
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "FormLayoutGallery"
-    }
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     ColumnLayout {
 
-        Kirigami.FormLayout {
+        KL.FormLayout {
             id: layout
             Layout.fillWidth: true
 
             twinFormLayouts: layout2
             QQC2.TextField {
-                Kirigami.FormData.label: "Label:"
+                KL.FormData.label: "Label:"
             }
             QQC2.TextField {
             }
             QQC2.TextField {
-                Kirigami.FormData.label:"Lo&nger label:"
+                KL.FormData.label:"Lo&nger label:"
             }
-            Kirigami.Separator {
-                Kirigami.FormData.isSection: true
+            Primitives.Separator {
+                KL.FormData.isSection: true
             }
             QQC2.TextField {
-                Kirigami.FormData.label: "After separator:"
+                KL.FormData.label: "After separator:"
             }
             QQC2.ComboBox {
-                Kirigami.FormData.label: "Combo:"
+                KL.FormData.label: "Combo:"
                 model: ["First", "Second", "Third"]
             }
             QQC2.CheckBox {
                 checked: true
                 text: "Option"
             }
-            Kirigami.Separator {
-                Kirigami.FormData.isSection: true
-                Kirigami.FormData.label: "Section title"
+            Primitives.Separator {
+                KL.FormData.isSection: true
+                KL.FormData.label: "Section title"
             }
             QQC2.TextField {
-                Kirigami.FormData.label: "Label:"
+                KL.FormData.label: "Label:"
             }
             Item {
-                Kirigami.FormData.isSection: true
+                KL.FormData.isSection: true
             }
             QQC2.TextField {
-                Kirigami.FormData.label: "Section without line:"
+                KL.FormData.label: "Section without line:"
             }
             QQC2.Button {
                 text: qsTr("Expanding Button")
                 Layout.fillWidth: true
             }
             Item {
-                Kirigami.FormData.isSection: true
-                Kirigami.FormData.label: "Section with title without line"
+                KL.FormData.isSection: true
+                KL.FormData.label: "Section with title without line"
             }
             QQC2.TextField {
-                Kirigami.FormData.label: "Title:"
+                KL.FormData.label: "Title:"
             }
             ColumnLayout {
                 Layout.rowSpan: 3
-                Kirigami.FormData.label: "Label for radios:"
-                Kirigami.FormData.buddyFor: firstRadio
+                KL.FormData.label: "Label for radios:"
+                KL.FormData.buddyFor: firstRadio
                 QQC2.RadioButton {
                     id: firstRadio
                     checked: true
@@ -105,17 +103,17 @@ Kirigami.ScrollablePage {
                 Component {
                     id: dyncomponent
                     QQC2.TextField {
-                        Kirigami.FormData.label: "Generated Title:"
+                        KL.FormData.label: "Generated Title:"
                     }
                 }
             }
         }
-        Kirigami.FormLayout {
+        KL.FormLayout {
             id: layout2
             Layout.fillWidth: true
             twinFormLayouts: layout
             QQC2.TextField {
-                Kirigami.FormData.label: qsTr("Twin Layout:")
+                KL.FormData.label: qsTr("Twin Layout:")
             }
         }
     }

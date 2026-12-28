@@ -22,18 +22,17 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
     id: root
 
-    title: qsTr("Colors")
-
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "ColorsGallery"
-    }
+    KL.ColumnView.fillWidth: true
 
     readonly property list<string> keys: [
         "textColor",
@@ -60,19 +59,19 @@ Kirigami.ScrollablePage {
 
     function setName(id: int): string {
         switch (id) {
-        case Kirigami.Theme.View:
+        case Platform.Theme.View:
             return "Theme.View";
-        case Kirigami.Theme.Window:
+        case Platform.Theme.Window:
             return "Theme.Window";
-        case Kirigami.Theme.Button:
+        case Platform.Theme.Button:
             return "Theme.Button";
-        case Kirigami.Theme.Selection:
+        case Platform.Theme.Selection:
             return "Theme.Selection";
-        case Kirigami.Theme.Tooltip:
+        case Platform.Theme.Tooltip:
             return "Theme.Tooltip";
-        case Kirigami.Theme.Complementary:
+        case Platform.Theme.Complementary:
             return "Theme.Complementary";
-        case Kirigami.Theme.Header:
+        case Platform.Theme.Header:
             return "Theme.Header";
         }
     }
@@ -84,15 +83,15 @@ Kirigami.ScrollablePage {
     }
 
     Column {
-        Kirigami.Heading {
+        KC.Heading {
             text: "Colors by Theme.colorSet"
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
-            bottomPadding: Kirigami.Units.largeSpacing
+            bottomPadding: Platform.Units.largeSpacing
         }
 
         Repeater {
-            model: Kirigami.Theme.ColorSetCount
+            model: Platform.Theme.ColorSetCount
             delegate: Column {
                 id: colorSetDelegate
 
@@ -100,12 +99,12 @@ Kirigami.ScrollablePage {
 
                 width: parent.width
 
-                Kirigami.Heading {
+                KC.Heading {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
 
-                    topPadding: Kirigami.Units.gridUnit
-                    bottomPadding: Kirigami.Units.largeSpacing
+                    topPadding: Platform.Units.gridUnit
+                    bottomPadding: Platform.Units.largeSpacing
 
                     level: 2
                     text: root.setName(colorSetDelegate.index)
@@ -114,11 +113,11 @@ Kirigami.ScrollablePage {
                 Flow {
                     id: view
 
-                    Kirigami.Theme.colorSet: colorSetDelegate.index
-                    Kirigami.Theme.inherit: false
+                    Platform.Theme.colorSet: colorSetDelegate.index
+                    Platform.Theme.inherit: false
 
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: Math.floor(parent.width / (Kirigami.Units.gridUnit * 9)) * (Kirigami.Units.gridUnit * 9)
+                    width: Math.floor(parent.width / (Platform.Units.gridUnit * 9)) * (Platform.Units.gridUnit * 9)
 
                     Repeater {
                         model: root.keys
@@ -128,26 +127,26 @@ Kirigami.ScrollablePage {
 
                             required property string modelData
 
-                            width: Kirigami.Units.gridUnit * 9
+                            width: Platform.Units.gridUnit * 9
 
                             Rectangle {
                                 Layout.alignment: Qt.AlignHCenter
-                                implicitWidth: Kirigami.Units.gridUnit * 7
-                                implicitHeight: Kirigami.Units.gridUnit * 3
-                                color: Kirigami.Theme[colorDelegate.modelData]
+                                implicitWidth: Platform.Units.gridUnit * 7
+                                implicitHeight: Platform.Units.gridUnit * 3
+                                color: Platform.Theme[colorDelegate.modelData]
                                 border {
                                     width: 1
                                     color: "black"
                                 }
                             }
 
-                            Kirigami.SelectableLabel {
-                                Kirigami.Theme.colorSet: Kirigami.Theme.Window
-                                Kirigami.Theme.inherit: false
+                            KC.SelectableLabel {
+                                Platform.Theme.colorSet: Platform.Theme.Window
+                                Platform.Theme.inherit: false
                                 Layout.fillWidth: true
-                                Layout.leftMargin: Kirigami.Units.gridUnit
-                                Layout.rightMargin: Kirigami.Units.gridUnit
-                                Layout.bottomMargin: Kirigami.Units.gridUnit
+                                Layout.leftMargin: Platform.Units.gridUnit
+                                Layout.rightMargin: Platform.Units.gridUnit
+                                Layout.bottomMargin: Platform.Units.gridUnit
                                 horizontalAlignment: TextEdit.AlignHCenter
                                 text: root.preProcessWrap(colorDelegate.modelData)
                                 wrapMode: Text.Wrap

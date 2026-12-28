@@ -23,26 +23,23 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    Layout.fillWidth: true
-    //implicitWidth: Kirigami.Units.gridUnit * (Math.floor(Math.random() * 35) + 10)
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: qsTr("Overlay Sheets")
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "OverlaySheetGallery"
-    }
+KG.GalleryScrollablePage {
+    id: root
 
-    Kirigami.OverlaySheet {
+    KL.ColumnView.fillWidth: true
+
+    KC.OverlaySheet {
         id: longSheet
         width: parent.width
         ColumnLayout {
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis."
@@ -52,7 +49,7 @@ Kirigami.ScrollablePage {
                 Layout.alignment: Qt.AlignHCenter
             }
 
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: "
@@ -72,10 +69,10 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: headerFooterSheet
         width: parent.width
-        header: Kirigami.Heading {
+        header: KC.Heading {
             text: qsTr("Title")
         }
         footer: RowLayout {
@@ -87,13 +84,13 @@ Kirigami.ScrollablePage {
             }
         }
         ColumnLayout {
-            spacing: Kirigami.Units.largeSpacing * 5
-            Kirigami.SelectableLabel {
+            spacing: Platform.Units.largeSpacing * 5
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("A sheet can have optional header and footer items which will not scroll away when the sheet overflows.")
             }
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis.\nMorbi dictum, sapien at maximus pulvinar, sapien metus condimentum magna, quis lobortis nisi dui mollis turpis. Aliquam sit amet scelerisque dui. In sit amet tellus placerat, condimentum enim sed, hendrerit quam. Integer dapibus lobortis finibus. Suspendisse faucibus eros vitae ante posuere blandit. Nullam volutpat quam id diam hendrerit aliquam. Donec non sem at diam posuere convallis. Vivamus ut congue quam. Ut dictum fermentum sapien, eu ultricies est ornare ut.\nNullam fringilla a libero vehicula faucibus. Donec euismod sodales nulla, in vehicula lectus posuere a. Donec nisi nulla, pulvinar eu porttitor vitae, varius eget ante. Nam rutrum eleifend elit, quis facilisis leo sodales vitae. Aenean accumsan a nulla at sagittis. Integer placerat tristique magna, vitae iaculis ante cursus sit amet. Sed facilisis mollis turpis nec tristique. Etiam quis feugiat odio. Vivamus sagittis at purus nec aliquam.\nMorbi neque dolor, elementum ac fermentum ac, auctor ut erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus non nibh sit amet quam luctus congue. Donec in eros varius, porta metus sed, sagittis lacus. Mauris dapibus lorem nisi, non eleifend massa tristique egestas. Curabitur nec blandit urna. Mauris rhoncus libero felis, commodo viverra ante consectetur vel. Donec dictum tincidunt orci, quis tristique urna. Quisque egestas, dui ac mollis dictum, purus velit elementum est, at pellentesque erat est fermentum purus. Nulla a quam tellus. Vestibulum a congue ligula. Quisque feugiat nulla et tortor sodales viverra. Maecenas dolor leo, elementum sed urna vel, posuere hendrerit metus. Mauris pellentesque, mi non luctus aliquam, leo nulla varius arcu, vel pulvinar enim enim nec nisl.\nEtiam sapien leo, venenatis eget justo at, pellentesque mollis tellus. Fusce consequat ullamcorper vulputate. Duis tellus nisi, dictum ut augue non, elementum congue ligula. Fusce in vehicula arcu. Nulla facilisi. Quisque a convallis sapien. Aenean pellentesque convallis egestas. Phasellus rhoncus, nulla in tempor maximus, arcu ex venenatis diam, sit amet egestas mi dolor non ante."
@@ -101,18 +98,18 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: fixedWidthSheet
 
         ColumnLayout {
-            spacing: Kirigami.Units.largeSpacing * 5
-            Layout.preferredWidth:  Kirigami.Units.gridUnit * 25
-            Kirigami.SelectableLabel {
+            spacing: Platform.Units.largeSpacing * 5
+            Layout.preferredWidth:  Platform.Units.gridUnit * 25
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("A sheet will take the maximum available width in the page by default.\nHowever, if the main item sets an implicitWidth or Layout.preferredWidth, the sheet won't grow in width more than such given value.")
             }
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis."
@@ -120,20 +117,20 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: globalSheet
 
         parent: QQC2.Overlay.overlay
 
         ColumnLayout {
-            spacing: Kirigami.Units.largeSpacing * 5
-            Layout.preferredWidth:  Kirigami.Units.gridUnit * 25
-            Kirigami.SelectableLabel {
+            spacing: Platform.Units.largeSpacing * 5
+            Layout.preferredWidth:  Platform.Units.gridUnit * 25
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: qsTr("A sheet by default will be over a single page, even if the app is in wide mode. By changing the sheet parent to applicationWindow().overlay it will display the sheet as an overlay on top of the whole application window.\nIn this case the sheet will cover the page Action buttons too.")
             }
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis."
@@ -141,9 +138,9 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: listViewSheet
-        header: Kirigami.Heading {
+        header: KC.Heading {
             text: qsTr("Title")
         }
         footer: RowLayout {
@@ -157,7 +154,7 @@ Kirigami.ScrollablePage {
         }
         ListView {
             model: 100
-            implicitWidth: Kirigami.Units.gridUnit * 30
+            implicitWidth: Platform.Units.gridUnit * 30
             delegate: QQC2.ItemDelegate {
                 required property int index
 
@@ -167,9 +164,9 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.OverlaySheet {
+    KC.OverlaySheet {
         id: gridViewSheet
-        header: Kirigami.Heading {
+        header: KC.Heading {
             text: qsTr("Title")
         }
         footer: RowLayout {
@@ -184,15 +181,15 @@ Kirigami.ScrollablePage {
         GridView {
             id: gridView
             model: 100
-            implicitWidth: Kirigami.Units.gridUnit * 30
-            cellWidth: Math.max(Kirigami.Units.gridUnit * 5, Math.floor(width / Math.floor(width / (Kirigami.Units.gridUnit * 5))))
+            implicitWidth: Platform.Units.gridUnit * 30
+            cellWidth: Math.max(Platform.Units.gridUnit * 5, Math.floor(width / Math.floor(width / (Platform.Units.gridUnit * 5))))
             cellHeight: cellWidth
             delegate: Item {
                 width: gridView.cellWidth
                 height: gridView.cellHeight
                 Rectangle {
-                    color: Kirigami.Theme.highlightColor
-                    radius: Kirigami.Units.gridUnit
+                    color: Platform.Theme.highlightColor
+                    radius: Platform.Units.gridUnit
                     anchors.centerIn: parent
                     width: Math.round(gridView.cellWidth * 0.8)
                     height: width
@@ -202,8 +199,7 @@ Kirigami.ScrollablePage {
     }
 
     ColumnLayout {
-        width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
         QQC2.Button {
             text: qsTr("Very Long Sheet")

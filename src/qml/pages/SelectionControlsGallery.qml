@@ -23,26 +23,24 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
     id: page
 
-    Layout.fillWidth: true
-    title: qsTr("Selection Controls")
-
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "SelectionControlsGallery"
-    }
+    KL.ColumnView.fillWidth: true
 
     QQC2.Dialog {
         id: checkListDialog
         modal: true
-        implicitWidth: Kirigami.Units.gridUnit * 16
-        implicitHeight: Kirigami.Units.gridUnit * 16
-        standardButtons: Kirigami.Dialog.Close
+        implicitWidth: Platform.Units.gridUnit * 16
+        implicitHeight: Platform.Units.gridUnit * 16
+        standardButtons: QQC2.Dialog.Close
         title: qsTr("Checkable List Items")
 
         contentItem: QQC2.ScrollView {
@@ -62,9 +60,9 @@ Kirigami.ScrollablePage {
     QQC2.Dialog {
         id: radioListDialog
         modal: true
-        implicitWidth: Kirigami.Units.gridUnit * 16
-        implicitHeight: Kirigami.Units.gridUnit * 16
-        standardButtons: Kirigami.Dialog.Close
+        implicitWidth: Platform.Units.gridUnit * 16
+        implicitHeight: Platform.Units.gridUnit * 16
+        standardButtons: QQC2.Dialog.Close
         title: qsTr("Radio List Items")
 
         contentItem: QQC2.ScrollView {
@@ -84,9 +82,9 @@ Kirigami.ScrollablePage {
     QQC2.Dialog {
         id: switchListDialog
         modal: true
-        implicitWidth: Kirigami.Units.gridUnit * 16
-        implicitHeight: Kirigami.Units.gridUnit * 16
-        standardButtons: Kirigami.Dialog.Close
+        implicitWidth: Platform.Units.gridUnit * 16
+        implicitHeight: Platform.Units.gridUnit * 16
+        standardButtons: QQC2.Dialog.Close
         title: qsTr("Radio List Items")
 
         contentItem: QQC2.ScrollView {
@@ -103,10 +101,10 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.FormLayout {
+    KL.FormLayout {
         Item {
-            Kirigami.FormData.label: qsTr("Checkboxes")
-            Kirigami.FormData.isSection: true
+            KL.FormData.label: qsTr("Checkboxes")
+            KL.FormData.isSection: true
         }
         QQC2.CheckBox {
             text: qsTr("Item selected")
@@ -121,9 +119,9 @@ Kirigami.ScrollablePage {
             onClicked: checkListDialog.open()
         }
 
-        Kirigami.Separator {
-            Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: qsTr("Radio buttons")
+        Primitives.Separator {
+            KL.FormData.isSection: true
+            KL.FormData.label: qsTr("Radio buttons")
         }
         ColumnLayout {
             QQC2.RadioButton {
@@ -140,9 +138,9 @@ Kirigami.ScrollablePage {
             onClicked: radioListDialog.open()
         }
 
-        Kirigami.Separator {
-            Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: qsTr("Switches")
+        Primitives.Separator {
+            KL.FormData.isSection: true
+            KL.FormData.label: qsTr("Switches")
         }
         QQC2.Switch {
             text: qsTr("Item selected")

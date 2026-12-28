@@ -23,46 +23,45 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    Layout.fillWidth: true
-    //implicitWidth: Kirigami.Units.gridUnit * (Math.floor(Math.random() * 35) + 10)
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+import org.kde.kirigami.delegates as KDelegates
+import org.kde.kirigami.dialogs as KD
 
-    title: qsTr("Dialogs")
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "DialogGallery"
-    }
+KG.GalleryScrollablePage {
+    id: root
 
-    Kirigami.PromptDialog {
+    KL.ColumnView.fillWidth: true
+
+    KD.PromptDialog {
         id: promptDialog
         title: "Reset settings?"
         subtitle: "The stored settings for the application will be deleted, with the defaults restored."
-        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+        standardButtons: KD.Dialog.Ok | KD.Dialog.Cancel
 
-        onAccepted: showPassiveNotification("Accepted")
+        onAccepted: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Accepted")
         onRejected: console.log("Rejected")
     }
 
-    Kirigami.PromptDialog {
+    KD.PromptDialog {
         id: textPromptDialog
         title: "New Folder"
 
-        standardButtons: Kirigami.Dialog.NoButton
+        standardButtons: KD.Dialog.NoButton
         customFooterActions: [
-            Kirigami.Action {
+            KC.Action {
                 text: qsTr("Create Folder")
                 icon.name: "dialog-ok"
                 onTriggered: {
-                    showPassiveNotification("Created");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Created");
                     textPromptDialog.close();
                 }
             },
-            Kirigami.Action {
+            KC.Action {
                 text: qsTr("Cancel")
                 icon.name: "dialog-cancel"
                 onTriggered: {
@@ -76,10 +75,10 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.Dialog {
+    KD.Dialog {
         id: selectDialog
         title: qsTr("Alarm Snooze Length")
-        preferredWidth: Kirigami.Units.gridUnit * 16
+        preferredWidth: Platform.Units.gridUnit * 16
 
         ColumnLayout {
             spacing: 0
@@ -100,14 +99,14 @@ Kirigami.ScrollablePage {
                     required property int value
 
                     Layout.fillWidth: true
-                    topPadding: Kirigami.Units.smallSpacing * 2
-                    bottomPadding: Kirigami.Units.smallSpacing * 2
+                    topPadding: Platform.Units.smallSpacing * 2
+                    bottomPadding: Platform.Units.smallSpacing * 2
 
                     text: name
                     checked: value == 1
                     onCheckedChanged: {
                         if (checked) {
-                            showPassiveNotification("Selected " + name + " with value " + value);
+                            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Selected " + name + " with value " + value);
                         }
                     }
                 }
@@ -115,15 +114,15 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.Dialog {
+    KD.Dialog {
         id: subtitleDialog
         title: qsTr("Select Number")
-        implicitWidth: Kirigami.Units.gridUnit * 16
+        implicitWidth: Platform.Units.gridUnit * 16
 
         ColumnLayout {
             Repeater {
                 model: 5
-                delegate: Kirigami.RadioSubtitleDelegate {
+                delegate: KDelegates.RadioSubtitleDelegate {
                     required property int index
 
                     subtitle: qsTr("Subtitle text")
@@ -134,64 +133,64 @@ Kirigami.ScrollablePage {
         }
     }
 
-    Kirigami.Dialog {
+    KD.Dialog {
         id: scrollableDialog
         title: qsTr("Select Number")
 
         ListView {
             id: listView
-            implicitWidth: Kirigami.Units.gridUnit * 16
-            implicitHeight: Kirigami.Units.gridUnit * 16
+            implicitWidth: Platform.Units.gridUnit * 16
+            implicitHeight: Platform.Units.gridUnit * 16
             leftMargin: 0; rightMargin: 0; topMargin: 0; bottomMargin: 0;
 
             model: 100
             delegate: QQC2.RadioDelegate {
                 required property int index
 
-                topPadding: Kirigami.Units.smallSpacing * 2
-                bottomPadding: Kirigami.Units.smallSpacing * 2
+                topPadding: Platform.Units.smallSpacing * 2
+                bottomPadding: Platform.Units.smallSpacing * 2
                 implicitWidth: listView.width
                 text: index
             }
         }
     }
 
-    Kirigami.PromptDialog {
+    KD.PromptDialog {
         id: noFooterDialog
         title: qsTr("No Footer Dialog")
         subtitle: qsTr("This dialog has no footer buttons.<br/>It also has no close button.")
 
-        standardButtons: Kirigami.Dialog.NoButton
+        standardButtons: KD.Dialog.NoButton
         showCloseButton: false
     }
 
-    Kirigami.MenuDialog {
+    KD.MenuDialog {
         id: menuDialog
         title: qsTr("Track Options")
 
         actions: [
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "media-playback-start"
                 text: qsTr("Play", "Start playback of the selected track")
                 tooltip: qsTr("Start playback of the selected track")
             },
-            Kirigami.Action {
+            KC.Action {
                 enabled: false
                 icon.name: "document-open-folder"
                 text: qsTr("Show in folder", "Show the file for this song in the file manager")
                 tooltip: qsTr("Show the file for this song in the file manager")
             },
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "documentinfo"
                 text: qsTr("View details", "Show track metadata")
                 tooltip: qsTr("Show track metadata")
             },
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "list-add"
                 text: qsTr("Play next", "Add the track to the queue, right after the current track")
                 tooltip: qsTr("Add the track to the queue, right after the current track")
             },
-            Kirigami.Action {
+            KC.Action {
                 icon.name: "list-add"
                 text: qsTr("Add to queue", "Enqueue current track")
                 tooltip: qsTr("Enqueue current track")
@@ -200,8 +199,7 @@ Kirigami.ScrollablePage {
     }
 
     ColumnLayout {
-        width: page.width
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Platform.Units.smallSpacing
 
         QQC2.Button {
             text: qsTr("Prompt Dialog")

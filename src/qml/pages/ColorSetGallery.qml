@@ -22,68 +22,55 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
+
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+import org.kde.kirigami.delegates as KD
+
+import org.kde.kirigami2.gallery as KG
 
 
-Kirigami.ScrollablePage {
-    id: page
-    title: "Color Sets"
+KG.GalleryScrollablePage {
+    id: root
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "ColorSetGallery"
-    }
-
-    background: Rectangle {
-        color: Kirigami.Theme.backgroundColor
-    }
+    KL.ColumnView.fillWidth: true
 
     ColumnLayout {
         GridLayout {
             columns: 2
             QQC2.Label {
-                text: "Global Drawer color set:"
-                Layout.alignment: Qt.AlignRight
-            }
-            QQC2.ComboBox {
-                Kirigami.Theme.inherit: true
-                currentIndex: 0
-                model: ["View", "Window", "Button", "Selection", "Tooltip", "Complementary", "Header"]
-                onCurrentTextChanged: applicationWindow().globalDrawer.Kirigami.Theme.colorSet = currentText
-            }
-
-            QQC2.Label {
                 text: "Page color set:"
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.ComboBox {
-                Kirigami.Theme.inherit: true
+                Platform.Theme.inherit: true
                 currentIndex: 1
                 model: ["View", "Window", "Button", "Selection", "Tooltip", "Complementary", "Header"]
-                onCurrentTextChanged: page.Kirigami.Theme.colorSet = currentText
+                onCurrentTextChanged: root.Platform.Theme.colorSet = currentText
             }
         }
 
         QQC2.Frame {
-            Kirigami.Theme.inherit: true
+            Platform.Theme.inherit: true
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
             height: childrenRect.height
             background: Rectangle {
-                color: Kirigami.Theme.backgroundColor
+                color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
                     text: "Set inherited from parent Item"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
                     text: "Delegate1"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     text: "Delegate2"
                 }
@@ -91,25 +78,25 @@ Kirigami.ScrollablePage {
         }
 
         QQC2.Frame {
-            Kirigami.Theme.inherit: false
-            Kirigami.Theme.colorSet: Kirigami.Theme.Window
+            Platform.Theme.inherit: false
+            Platform.Theme.colorSet: Platform.Theme.Window
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
             height: childrenRect.height
             background: Rectangle {
-                color: Kirigami.Theme.backgroundColor
+                color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
                     text: "Window Set"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
                     text: "Delegate1"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     text: "Delegate2"
                 }
@@ -117,25 +104,25 @@ Kirigami.ScrollablePage {
         }
 
         QQC2.Frame {
-            Kirigami.Theme.inherit: false
-            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            Platform.Theme.inherit: false
+            Platform.Theme.colorSet: Platform.Theme.View
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
             height: childrenRect.height
             background: Rectangle {
-                color: Kirigami.Theme.backgroundColor
+                color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
                     text: "View Set"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
                     text: "Delegate1"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     text: "Delegate2"
                 }
@@ -143,25 +130,25 @@ Kirigami.ScrollablePage {
         }
 
         QQC2.Frame {
-            Kirigami.Theme.inherit: false
-            Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
+            Platform.Theme.inherit: false
+            Platform.Theme.colorSet: Platform.Theme.Complementary
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
             height: childrenRect.height
             background: Rectangle {
-                color: Kirigami.Theme.backgroundColor
+                color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
                     text: "Complementary Set"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
                     text: "Delegate1"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     text: "Delegate2"
                 }
@@ -169,25 +156,25 @@ Kirigami.ScrollablePage {
         }
 
         QQC2.Frame {
-            Kirigami.Theme.inherit: false
-            Kirigami.Theme.colorSet: Kirigami.Theme.Window
-            Kirigami.Theme.backgroundColor: "#b9d795"
-            Kirigami.Theme.textColor: "#465c2b"
-            Kirigami.Theme.highlightColor: "#89e51c"
+            Platform.Theme.inherit: false
+            Platform.Theme.colorSet: Platform.Theme.Window
+            Platform.Theme.backgroundColor: "#b9d795"
+            Platform.Theme.textColor: "#465c2b"
+            Platform.Theme.highlightColor: "#89e51c"
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
             height: childrenRect.height
             background: Rectangle {
-                color: Kirigami.Theme.backgroundColor
+                color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
                     text: "Window set with Custom Colors"
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: Math.max(implicitHeight, button.implicitHeight + 2 * Kirigami.Units.largeSpacing)
+                    Layout.preferredHeight: Math.max(implicitHeight, button.implicitHeight + 2 * Platform.Units.largeSpacing)
                     icon.name: "view-right-close"
                     text: "Delegate1"
 
@@ -196,16 +183,16 @@ Kirigami.ScrollablePage {
                         anchors {
                             right: parent.right
                             verticalCenter: parent.verticalCenter
-                            rightMargin: Kirigami.Units.largeSpacing
+                            rightMargin: Platform.Units.largeSpacing
                         }
-                        Kirigami.Theme.inherit: true
+                        Platform.Theme.inherit: true
                         text: "Dynamic Color Button"
                         icon.name: "go-next"
                     }
                 }
-                Kirigami.SubtitleDelegate {
+                KD.SubtitleDelegate {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: Math.max(implicitHeight, textField.implicitHeight + 2 * Kirigami.Units.largeSpacing)
+                    Layout.preferredHeight: Math.max(implicitHeight, textField.implicitHeight + 2 * Platform.Units.largeSpacing)
                     text: "Delegate2"
 
                     QQC2.TextField {
@@ -213,9 +200,9 @@ Kirigami.ScrollablePage {
                         anchors {
                             right: parent.right
                             verticalCenter: parent.verticalCenter
-                            rightMargin: Kirigami.Units.largeSpacing
+                            rightMargin: Platform.Units.largeSpacing
                         }
-                        Kirigami.Theme.inherit: true
+                        Platform.Theme.inherit: true
                         text: "Dynamic Color Text field"
                     }
                 }
@@ -223,17 +210,17 @@ Kirigami.ScrollablePage {
         }
 
         QQC2.Button {
-            Kirigami.Theme.colorSet: Kirigami.Theme.Button
-            Kirigami.Theme.inherit: false
+            Platform.Theme.colorSet: Platform.Theme.Button
+            Platform.Theme.inherit: false
             text: "Fixed Color Button"
             icon.name: "go-next"
         }
         QQC2.Button {
-            Kirigami.Theme.inherit: true
+            Platform.Theme.inherit: true
             text: "Dynamic Color Button"
             icon.name: "go-next"
         }
-        Kirigami.Icon {
+        Primitives.Icon {
             id: customColorIcon
             source: "view-right-close"
             color: "green"

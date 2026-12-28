@@ -23,78 +23,77 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    Layout.fillWidth: true
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: "Sliders"
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction {
-            page: page
-            component: "SliderGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "folder-sync"
             text: "Left Action Text"
             onTriggered: {
-                showPassiveNotification("Left action triggered")
+                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
             }
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "configure"
             text: "Right Action Text"
             onTriggered: {
-                showPassiveNotification("Right action triggered")
+                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
             }
         }
     ]
 
-    Kirigami.FormLayout {
+    KL.FormLayout {
         id: formLayout
         QQC2.Slider {
-            Kirigami.FormData.label: "Normal Slider:"
+            KL.FormData.label: "Normal Slider:"
             id: normalSlider
-            Layout.minimumWidth: Kirigami.Units.gridUnit * 15
+            Layout.minimumWidth: Platform.Units.gridUnit * 15
             value: 1
             to: 5.0
         }
         QQC2.Slider {
             id: disabledSlider
-            Kirigami.FormData.label: "Disabled Slider:"
+            KL.FormData.label: "Disabled Slider:"
             enabled: false
-            Layout.minimumWidth: Kirigami.Units.gridUnit * 15
+            Layout.minimumWidth: Platform.Units.gridUnit * 15
             value: 2
             to: 5.0
         }
         QQC2.Slider {
-            Kirigami.FormData.label: "Slider with tickmarks:"
+            KL.FormData.label: "Slider with tickmarks:"
             id: tickmarkSlider
-            Layout.minimumWidth: Kirigami.Units.gridUnit * 15
+            Layout.minimumWidth: Platform.Units.gridUnit * 15
             to: 5.0
             stepSize: 1.0
             value: 3
         }
         QQC2.RangeSlider {
-            Kirigami.FormData.label: "Range Slider:"
+            KL.FormData.label: "Range Slider:"
             id: normalRangeSlider
-            Layout.minimumWidth: Kirigami.Units.gridUnit * 15
+            Layout.minimumWidth: Platform.Units.gridUnit * 15
             to: 5.0
             first.value: 0
             second.value: 4
         }
         RowLayout {
-            Kirigami.FormData.label: "Vertical Sliders:"
-            Kirigami.FormData.labelAlignment: Qt.AlignTop
+            KL.FormData.label: "Vertical Sliders:"
+            KL.FormData.labelAlignment: Qt.AlignTop
             Layout.preferredWidth: normalSlider.width
 
             QQC2.Slider {
                 id: verticalNormalSlider
                 Layout.minimumWidth: 2
-                Layout.minimumHeight: Kirigami.Units.gridUnit * 10
+                Layout.minimumHeight: Platform.Units.gridUnit * 10
                 Layout.fillHeight: true
                 value: 2
                 to: 5.0
@@ -103,7 +102,7 @@ Kirigami.ScrollablePage {
             Item { Layout.fillWidth: true }
             QQC2.Slider {
                 Layout.minimumWidth: 2
-                Layout.minimumHeight: Kirigami.Units.gridUnit * 10
+                Layout.minimumHeight: Platform.Units.gridUnit * 10
                 Layout.fillHeight: true
                 value: 3
                 to: 5.0
@@ -113,7 +112,7 @@ Kirigami.ScrollablePage {
             Item { Layout.fillWidth: true }
             QQC2.RangeSlider {
                 Layout.minimumWidth: 2
-                Layout.minimumHeight: Kirigami.Units.gridUnit * 10
+                Layout.minimumHeight: Platform.Units.gridUnit * 10
                 Layout.fillHeight: true
                 to: 5.0
                 first.value: 0

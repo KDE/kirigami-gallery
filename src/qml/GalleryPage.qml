@@ -19,14 +19,14 @@ import org.kde.kirigami.dialogs as KD
 /*!
   \qmltype GaleryPage
   \inqmlmodule org.kde.kirigami2.gallery
-  \inherits ScrollablePage
+  \inherits Page
 
   \brief Base for creating pages in Kirigami-Gallery.
 
-  This is a \c Kirigami.ScrollablePage with additional properties to allow the page
+  This is a \c Kirigami.Page with additional properties to allow the page
   info to be populated.
  */
-KC.ScrollablePage {
+KC.Page {
     id: root
 
     /*!

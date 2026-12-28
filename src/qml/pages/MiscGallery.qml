@@ -22,47 +22,45 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    title: "Misc controls"
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction{
-            page: page
-            component: "MiscGallery"
-        },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "document-edit"
-            icon.color: Kirigami.Theme.negativeTextColor
+            icon.color: Platform.Theme.negativeTextColor
             text: "Main Action Text"
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-previous"
-            icon.color: Kirigami.Theme.positiveTextColor
+            icon.color: Platform.Theme.positiveTextColor
             enabled: false
             text: "Left Action Text"
-            onTriggered: {
-                showPassiveNotification("Left action triggered")
-            }
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
         },
-        Kirigami.Action {
+        KC.Action {
             icon.name: "go-next"
-            icon.color: Kirigami.Theme.neutralTextColor
+            icon.color: Platform.Theme.neutralTextColor
             text: "Right Action Text"
-            onTriggered: {
-                showPassiveNotification("Right action triggered")
-            }
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Action for buttons"
             icon.name: "bookmarks"
-            icon.color: Kirigami.Theme.activeTextColor
-            onTriggered: showPassiveNotification("Action 1 clicked")
+            icon.color: Platform.Theme.activeTextColor
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 1 clicked")
         },
-        Kirigami.Action {
+        KC.Action {
             text:"Disabled Action"
             icon.name: "folder"
             enabled: false
@@ -70,10 +68,10 @@ Kirigami.ScrollablePage {
     ]
 
     header: QQC2.ToolBar {
-        contentItem: Kirigami.ActionToolBar {
+        contentItem: KC.ActionToolBar {
             id: actionToolBar
             actions: [
-                Kirigami.Action {
+                KC.Action {
                     id: textBesideAction
                     icon.name: "document-edit"
                     text: qsTr("Text Beside Icon")
@@ -88,7 +86,7 @@ Kirigami.ScrollablePage {
                         }
                     }
                 },
-                Kirigami.Action {
+                KC.Action {
                     id: textUnderAction
                     icon.name: "document-edit"
                     text: qsTr("Text Under Icon")
@@ -103,7 +101,7 @@ Kirigami.ScrollablePage {
                         }
                     }
                 },
-                Kirigami.Action {
+                KC.Action {
                     id: textOnlyAction
                     icon.name: "document-edit"
                     text: qsTr("Text Only")
@@ -118,7 +116,7 @@ Kirigami.ScrollablePage {
                         }
                     }
                 },
-                Kirigami.Action {
+                KC.Action {
                     id: iconOnlyAction
                     icon.name: "document-edit"
                     text: qsTr("Icon Only")
@@ -133,36 +131,36 @@ Kirigami.ScrollablePage {
                         }
                     }
                 },
-                Kirigami.Action {
+                KC.Action {
                     icon.name: "document-edit"
                     text: "Action 5"
-                    displayHint:  Kirigami.DisplayHint.AlwaysHide
+                    displayHint:  KL.DisplayHint.AlwaysHide
                 },
-                Kirigami.Action {
+                KC.Action {
                     icon.name: "document-edit"
                     text: "Action 6"
-                    displayHint:  Kirigami.DisplayHint.AlwaysHide
+                    displayHint:  KL.DisplayHint.AlwaysHide
                 },
-                Kirigami.Action {
+                KC.Action {
                     icon.name: "document-edit"
                     text: "Action 7"
-                    displayHint:  Kirigami.DisplayHint.AlwaysHide
+                    displayHint:  KL.DisplayHint.AlwaysHide
                 }
             ]
         }
     }
 
     footer: Rectangle {
-        color: Kirigami.Theme.backgroundColor
-        height: Kirigami.Units.gridUnit * 3
+        color: Platform.Theme.backgroundColor
+        height: Platform.Units.gridUnit * 3
         QQC2.TextField {
             topPadding: 0
             bottomPadding: 0
-            leftPadding: Kirigami.Units.smallSpacing
-            rightPadding: Kirigami.Units.smallSpacing
+            leftPadding: Platform.Units.smallSpacing
+            rightPadding: Platform.Units.smallSpacing
             anchors.fill: parent
         }
-        Kirigami.Separator {
+        Primitives.Separator {
             anchors {
                 top: parent.top
                 left: parent.left
@@ -212,16 +210,16 @@ Kirigami.ScrollablePage {
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Kirigami.Settings.isMobile ? "We are in mobile device mode" : "We are not in mobile device mode"
+            text: Platform.Settings.isMobile ? "We are in mobile device mode" : "We are not in mobile device mode"
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Kirigami.Settings.tabletMode ? "We are in tablet mode" : "We are not in tablet mode"
+            text: Platform.Settings.tabletMode ? "We are in tablet mode" : "We are not in tablet mode"
         }
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            spacing: Kirigami.Units.largeSpacing
-            Kirigami.UrlButton {
+            spacing: Platform.Units.largeSpacing
+            KC.UrlButton {
                 id: urlButton
                 property bool mirror: false
                 text: "URL Button"

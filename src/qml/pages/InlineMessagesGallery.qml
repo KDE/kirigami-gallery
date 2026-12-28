@@ -24,23 +24,23 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
     id: page
 
-    title: qsTr("Inline Messages")
-
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "InlineMessagesGallery"
-    }
+    KL.ColumnView.fillWidth: true
 
     ColumnLayout {
-        spacing: Kirigami.Units.largeSpacing
+        spacing: Platform.Units.largeSpacing
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
@@ -48,41 +48,41 @@ Kirigami.ScrollablePage {
             text: qsTr("This is an informational inline message (the default type). Use it for example to announce a result or provide commentary.")
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
 
-            type: Kirigami.MessageType.Positive
+            type: KC.MessageType.Positive
 
             text: qsTr("This is a positive inline message. Use it for example to announce a successful result or the successful completion of a procedure.")
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
 
-            type: Kirigami.MessageType.Warning
+            type: KC.MessageType.Warning
 
             text: qsTr("This is a warning inline message. Use it for example to provide critical guidance or warn about something that is not going to work.")
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
 
-            type: Kirigami.MessageType.Error
+            type: KC.MessageType.Error
 
             text: qsTr("This is an error inline message. Use it for example to announce something has gone wrong or that input will not be accepted.")
         }
 
-        Kirigami.Separator {
+        Primitives.Separator {
             Layout.fillWidth: true
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
@@ -92,7 +92,7 @@ Kirigami.ScrollablePage {
             text: qsTr("Inline messages can optionally have a custom icon set.")
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
@@ -102,7 +102,7 @@ Kirigami.ScrollablePage {
             onLinkActivated: link => Qt.openUrlExternally(link)
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             Layout.fillWidth: true
 
             visible: true
@@ -112,7 +112,7 @@ Kirigami.ScrollablePage {
             text: qsTr("Inline messages can have an optional close button.")
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             id: actionsMessage
 
             Layout.fillWidth: true
@@ -124,7 +124,7 @@ Kirigami.ScrollablePage {
             text: initialText
 
             actions: [
-                Kirigami.Action {
+                KC.Action {
                     enabled: actionsMessage.text == actionsMessage.initialText
 
                     text: qsTr("Add text")
@@ -134,7 +134,7 @@ Kirigami.ScrollablePage {
                         actionsMessage.text = actionsMessage.initialText + " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
                     }
                 },
-                Kirigami.Action {
+                KC.Action {
                     enabled: actionsMessage.text != actionsMessage.initialText
 
                     text: qsTr("Reset text")
@@ -145,7 +145,7 @@ Kirigami.ScrollablePage {
             ]
         }
 
-        Kirigami.Separator {
+        Primitives.Separator {
             Layout.fillWidth: true
         }
 
@@ -153,9 +153,9 @@ Kirigami.ScrollablePage {
             Layout.alignment: Qt.AlignHCenter
             Layout.minimumWidth: 1
 
-            spacing: Kirigami.Units.smallSpacing
+            spacing: Platform.Units.smallSpacing
 
-            Kirigami.SelectableLabel {
+            KC.SelectableLabel {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
 
@@ -175,19 +175,19 @@ Kirigami.ScrollablePage {
             }
         }
 
-        Kirigami.InlineMessage {
+        KC.InlineMessage {
             id: toggleMessage
 
             Layout.fillWidth: true
 
             visible: false
 
-            type: Kirigami.MessageType.Warning
+            type: KC.MessageType.Warning
 
             text: qsTr("Boo!")
 
             actions: [
-                Kirigami.Action {
+                KC.Action {
                     text: qsTr("Shush")
                     icon.name: "dialog-cancel"
 

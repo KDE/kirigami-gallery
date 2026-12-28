@@ -23,131 +23,130 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
 
-    title: qsTr("Cards Layout")
+import org.kde.kirigami2.gallery as KG
 
-    actions: KGC.InfoSheetAction {
-        page: page
-        component: "CardsLayoutGallery"
-    }
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     ColumnLayout {
-        Kirigami.CardsLayout {
+        KC.CardsLayout {
             id: layout
-            Kirigami.AbstractCard {
+            KC.AbstractCard {
                 Layout.fillHeight: true
-                header: Kirigami.Heading {
+                header: KC.Heading {
                     text: qsTr("AbstractCard")
                     level: 2
                 }
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     text: qsTr("An AbstractCard is the simplest form of card. It's just a rectangle with a shadow, which can contain any Item in it. It can also have items assigned to the Header or Footer properties. In this case a Kirigami.Heading is its header and a Kirigami.SelectableLabel with WordWrap is the contentItem.")
                 }
             }
 
-            Kirigami.AbstractCard {
+            KC.AbstractCard {
                 showClickFeedback: true
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     text: qsTr("This is an AbstractCard with a Kirigami.SelectableLabel with WordWrap in it and nothing else, it's the simplest form Cards can be found in.\nAn AbstractCard can be clicked itself, with the usual onClicked signal handler and the showClickFeedback property can be used if the click should show any kind of visual feedback. It is recommended to set it to true if you plan to make the card reactive on any kind of click.")
                 }
-                onClicked: showPassiveNotification(qsTr("Card clicked"))
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("Card clicked"))
             }
 
-            Kirigami.Card {
+            KC.Card {
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action1")
                         icon.name: "add-placemark"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action2")
                         icon.name: "address-book-new-symbolic"
                     }
                 ]
                 banner {
-                    source: Qt.resolvedUrl("../banner.jpg")
+                    source: Qt.resolvedUrl("qrc:/qt/qml/org/kde/kirigami2/gallery/img/banner.jpg")
                     title: qsTr("Card")
                 }
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     text: qsTr("This is an instance of the Card type: it can optionally have an image, a title and an icon assigned to its banner group property, one or all of the properties together. A Card can also have Actions that will appear in the footer.")
                 }
             }
 
 
-            Kirigami.Card {
+            KC.Card {
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action1")
                         icon.name: "add-placemark"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action2")
                         icon.name: "address-book-new-symbolic"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action3")
                         icon.name: "add-placemark"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action4")
                         icon.name: "address-book-new-symbolic"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action5")
                         icon.name: "add-placemark"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action6")
                         icon.name: "address-book-new-symbolic"
                     }
                 ]
                 banner {
-                    source: Qt.resolvedUrl("../banner.jpg")
+                    source: Qt.resolvedUrl("qrc:/qt/qml/org/kde/kirigami2/gallery/img/banner.jpg")
                     title: "Title Alignment"
                     titleAlignment: Qt.AlignLeft | Qt.AlignBottom
                 }
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     text: qsTr("The title can be aligned to all corners or centered with a combination of Qt.Alignment flags.\nWhen there are too many actions, they go in an overflow menu.")
                 }
             }
 
-            Kirigami.Card {
+            KC.Card {
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action1")
                         icon.name: "add-placemark"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action2")
                         icon.name: "address-book-new-symbolic"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action always hidden")
                         icon.name: "add-placemark"
-                        displayHint: Kirigami.DisplayHint.AlwaysHide
+                        displayHint: KL.DisplayHint.AlwaysHide
                     }
                 ]
                 banner {
                     titleIcon: "applications-graphics"
                     title: "Title only"
                 }
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     text: qsTr("The Banner can contain only the title and/or an icon, even if there is no banner image.")
                 }
             }
 
-            Kirigami.Card {
-                banner.source: Qt.resolvedUrl("../banner.jpg")
+            KC.Card {
+                banner.source: Qt.resolvedUrl("qrc:/qt/qml/org/kde/kirigami2/gallery/img/banner.jpg")
 
                 header: Rectangle {
                     color: Qt.rgba(0,0,0,0.3)
@@ -161,7 +160,7 @@ Kirigami.ScrollablePage {
                         }
                         QQC2.Label {
                             Layout.fillWidth: true
-                            padding: Kirigami.Units.largeSpacing
+                            padding: Platform.Units.largeSpacing
 
                             color: "white"
                             wrapMode: Text.WordWrap
@@ -172,18 +171,18 @@ Kirigami.ScrollablePage {
                             color: "steelblue"
                             radius: width
                             Layout.alignment: Qt.AlignHCenter
-                            Layout.preferredWidth: Kirigami.Units.iconSizes.huge
-                            Layout.preferredHeight: Kirigami.Units.iconSizes.huge
+                            Layout.preferredWidth: Platform.Units.iconSizes.huge
+                            Layout.preferredHeight: Platform.Units.iconSizes.huge
                         }
                     }
                 }
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     topPadding: avatarIcon.height/2
                     text: qsTr("It's possible to customize the look and feel for Cards too, if the no padding behavior for headers is needed. This is usually discouraged in order to have greater consistency, but in some cases the design requires a more fancy layout, as shown in this example of a Card. If a custom header is used, the title and icon in the banner property shouldn't be used. If a custom footer is used (which is discouraged), actions shouldn't be used.")
                 }
                 footer: RowLayout {
-                    Kirigami.SelectableLabel {
+                    KC.SelectableLabel {
                         Layout.fillWidth: true
                         text: qsTr("Custom footer")
                     }
@@ -193,23 +192,23 @@ Kirigami.ScrollablePage {
                 }
             }
 
-            Kirigami.Card {
+            KC.Card {
                 headerOrientation: Qt.Horizontal
                 actions: [
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action1")
                         icon.name: "add-placemark"
                     },
-                    Kirigami.Action {
+                    KC.Action {
                         text: qsTr("Action2")
                         icon.name: "address-book-new-symbolic"
                     }
                 ]
                 banner {
-                    source: Qt.resolvedUrl("../banner.jpg")
+                    source: Qt.resolvedUrl("qrc:/qt/qml/org/kde/kirigami2/gallery/img/banner.jpg")
                     title: "Title"
                 }
-                contentItem: Kirigami.SelectableLabel {
+                contentItem: KC.SelectableLabel {
                     wrapMode: Text.WordWrap
                     text: qsTr("A card can optionally have horizontal orientation.\nIn this case will be wider than tall, so is fit to be used also in a ColumnLayout.\nIf you need to put it in a CardsLayout, it will have by default a columnSpan of 2 (which can be overridden).")
                 }

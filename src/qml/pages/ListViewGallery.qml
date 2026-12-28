@@ -22,35 +22,34 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import QtQuick.Templates as T
-import org.kde.kirigami as Kirigami
-import "components" as KGC
 
-Kirigami.ScrollablePage {
-    id: page
-    Layout.fillWidth: true
-    title: "Long List view"
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KC
+import org.kde.kirigami.layouts as KL
+
+import org.kde.kirigami2.gallery as KG
+
+KG.GalleryScrollablePage {
+    id: root
+
+    KL.ColumnView.fillWidth: true
 
     actions: [
-        KGC.InfoSheetAction {
-            page: page
-            component: "ListViewGallery"
-        },
-        KGC.SheetAction {
+        KG.SheetAction {
             id: yahaha
 
-            page: page
+            page: root
 
             icon.name: sheetVisible() ? "dialog-cancel-symbolic" : "document-edit-symbolic"
             text: qsTr("Main Action Text")
 
-            sheetComponent: Kirigami.OverlaySheet {
-                parent: page.QQC2.Overlay.overlay
-                header: Kirigami.Heading {
+            sheetComponent: KC.OverlaySheet {
+                parent: root.QQC2.Overlay.overlay
+                header: KC.Heading {
                     text: "Title"
                 }
                 footer: RowLayout {
-                    spacing: Kirigami.Units.smallSpacing
+                    spacing: Platform.Units.smallSpacing
 
                     QQC2.Label {
                         text: qsTr("Footer:")
@@ -62,7 +61,7 @@ Kirigami.ScrollablePage {
                 }
                 ListView {
                     model: 100
-                    implicitWidth: Kirigami.Units.gridUnit * 30
+                    implicitWidth: Platform.Units.gridUnit * 30
                     delegate: QQC2.ItemDelegate {
                         required property int index
 
@@ -80,12 +79,12 @@ Kirigami.ScrollablePage {
         if (refreshing) {
             refreshRequestTimer.running = true;
         } else {
-            showPassiveNotification("Example refreshing completed")
+            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Example refreshing completed")
         }
     }
 
     background: Rectangle {
-        color: Kirigami.Theme.backgroundColor
+        color: Platform.Theme.backgroundColor
     }
 
     Component {
@@ -103,7 +102,7 @@ Kirigami.ScrollablePage {
                 id: listItem
                 width: listItemRoot.width
                 contentItem: RowLayout {
-                    Kirigami.ListItemDragHandle {
+                    KC.ListItemDragHandle {
                         listItem: listItem
                         listView: mainList
                         onMoveRequested: (oldIndex, newIndex) => {
@@ -124,13 +123,13 @@ Kirigami.ScrollablePage {
                         icon.name: "document-decrypt"
                         display: QQC2.AbstractButton.Display.IconOnly
                         text: qsTr("Action 1")
-                        onClicked: showPassiveNotification(qsTr("%1: %2 clicked").arg(listItemRoot.title).arg(text))
+                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("%1: %2 clicked").arg(listItemRoot.title).arg(text))
                     }
                     QQC2.Button {
                         icon.name: "mail-reply-sender"
                         display: QQC2.AbstractButton.Display.IconOnly
                         text: qsTr("Action 2")
-                        onClicked: showPassiveNotification(qsTr("%1: %2 clicked").arg(listItemRoot.title).arg(text))
+                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("%1: %2 clicked").arg(listItemRoot.title).arg(text))
                     }
                 }
             }
@@ -142,7 +141,7 @@ Kirigami.ScrollablePage {
             id: refreshRequestTimer
             interval: 3000
             onTriggered: {
-                page.refreshing = false;
+                root.refreshing = false;
             }
         }
         model: ListModel {
@@ -159,14 +158,14 @@ Kirigami.ScrollablePage {
         }
         moveDisplaced: Transition {
             YAnimator {
-                duration: Kirigami.Units.longDuration
+                duration: Platform.Units.longDuration
                 easing.type: Easing.InOutQuad
             }
         }
         delegate: delegateComponent
         section {
             property: "section"
-            delegate: Kirigami.ListSectionHeader {
+            delegate: KC.ListSectionHeader {
                 required property string section
 
                 text: qsTr("Section %1").arg(parseInt(section) + 1)
