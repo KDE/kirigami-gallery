@@ -1,170 +1,166 @@
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-03-04 16:47+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 24.12.2\n"
+"X-Generator: Poedit 3.10\n"
+"X-Qt-Contexts: true\n"
 
 #: contents/ui/gallery/BadgeGallery.qml:19
 msgctxt "BadgeGallery|"
 msgid "Badges"
-msgstr ""
+msgstr "Nozīmītes"
 
 #: contents/ui/gallery/BadgeGallery.qml:30
 msgctxt "BadgeGallery|"
 msgid "Number badges"
-msgstr ""
+msgstr "Skaitļu nozīmītes"
 
 #: contents/ui/gallery/BadgeGallery.qml:34
-#, fuzzy
-#| msgctxt "DialogGallery|"
-#| msgid "Select Number"
 msgctxt "BadgeGallery|"
 msgid "Short number:"
-msgstr "Atlasiet skaitli"
+msgstr "Īss skaitlis:"
 
 #: contents/ui/gallery/BadgeGallery.qml:38
 msgctxt "BadgeGallery|"
 msgid "Skinny Roman numeral:"
-msgstr ""
+msgstr "Šaurs romiešu cipars:"
 
 #: contents/ui/gallery/BadgeGallery.qml:42
 msgctxt "BadgeGallery|"
 msgid "Medium number:"
-msgstr ""
+msgstr "Vidējs skaitlis:"
 
 #: contents/ui/gallery/BadgeGallery.qml:46
 msgctxt "BadgeGallery|"
 msgid "Large number:"
-msgstr ""
+msgstr "Liels skaitlis:"
 
 #: contents/ui/gallery/BadgeGallery.qml:50
 msgctxt "BadgeGallery|"
 msgid "Very large number:"
-msgstr ""
+msgstr "Ļoti liels skaitlis:"
 
 #: contents/ui/gallery/BadgeGallery.qml:51
 msgctxt "BadgeGallery|"
 msgid "99,999"
-msgstr ""
+msgstr "99 999"
 
 #: contents/ui/gallery/BadgeGallery.qml:54
 msgctxt "BadgeGallery|"
 msgid "Negative number:"
-msgstr ""
+msgstr "Negatīvs skaitlis:"
 
 #: contents/ui/gallery/BadgeGallery.qml:55
 msgctxt "BadgeGallery|"
 msgid "-666"
-msgstr ""
+msgstr "-666"
 
 #: contents/ui/gallery/BadgeGallery.qml:60
-#, fuzzy
-#| msgctxt "InlineMessagesGallery|"
-#| msgid "Reset text"
 msgctxt "BadgeGallery|"
 msgid "Badges with text"
-msgstr "Atiestatīt tekstu"
+msgstr "Nozīmītes ar tekstu"
 
 #: contents/ui/gallery/BadgeGallery.qml:64
 msgctxt "BadgeGallery|"
 msgid "Default background and text color:"
-msgstr ""
+msgstr "Noklusējuma fona un teksta krāsa:"
 
 #: contents/ui/gallery/BadgeGallery.qml:65
 msgctxt "BadgeGallery|"
 msgid "New!"
-msgstr ""
+msgstr "Jauns!"
 
 #: contents/ui/gallery/BadgeGallery.qml:68
 msgctxt "BadgeGallery|"
 msgid "Icon + label, positive:"
-msgstr ""
+msgstr "Ikona + etiķete, pozitīva:"
 
 #: contents/ui/gallery/BadgeGallery.qml:70
 msgctxt "BadgeGallery|"
 msgid "Encrypted"
-msgstr ""
+msgstr "Šifrēts"
 
 #: contents/ui/gallery/BadgeGallery.qml:74
 msgctxt "BadgeGallery|"
 msgid "Icon + label, warning:"
-msgstr ""
+msgstr "Ikona + etiķete, brīdinājums:"
 
 #: contents/ui/gallery/BadgeGallery.qml:76
 msgctxt "BadgeGallery|"
 msgid "Unencrypted"
-msgstr ""
+msgstr "Nešifrēts"
 
 #: contents/ui/gallery/BadgeGallery.qml:80
 msgctxt "BadgeGallery|"
 msgid "Icon + label with custom  background color:"
-msgstr ""
+msgstr "Ikona + etiķete ar pielāgotu fona krāsu:"
 
 #: contents/ui/gallery/BadgeGallery.qml:82
 msgctxt "BadgeGallery|"
 msgid "Favorite"
-msgstr ""
+msgstr "Izlase"
 
 #: contents/ui/gallery/BadgeGallery.qml:86
 msgctxt "BadgeGallery|"
 msgid "Super compact versions with icons and all custom colors:"
-msgstr ""
+msgstr "Īpaši kompaktas versijas ar ikonām un pilnīgi pielāgotām krāsām:"
 
 #: contents/ui/gallery/BadgeGallery.qml:87
 msgctxt "BadgeGallery|"
 msgid "Integrated GPU"
-msgstr ""
+msgstr "Integrētais GPU"
 
 #: contents/ui/gallery/BadgeGallery.qml:94
 msgctxt "BadgeGallery|"
 msgid "Dedicated GPU"
-msgstr ""
+msgstr "Atsevišķais GPU"
 
 #: contents/ui/gallery/BadgeGallery.qml:101
 msgctxt "BadgeGallery|"
 msgid "Awkwardly long string, bounded length:"
-msgstr ""
+msgstr "Neveikli gara virkne, ierobežots garums:"
 
 #: contents/ui/gallery/BadgeGallery.qml:103
 msgctxt "BadgeGallery|"
 msgid "Turbo-encabulated; always fresh, never frozen"
-msgstr ""
+msgstr "Turboenkabulēts; vienmēr svaigs, nekad nesasalis"
 
 #: contents/ui/gallery/BadgeGallery.qml:107
 msgctxt "BadgeGallery|"
 msgid "Icon + awkwardly long string, bounded length:"
-msgstr ""
+msgstr "Ikona + neveikli gara virkne, ierobežots garums:"
 
 #: contents/ui/gallery/BadgeGallery.qml:110
 msgctxt "BadgeGallery|"
 msgid ""
 "The computer is about to explode; please proceed calmly to the nearest exit"
-msgstr ""
+msgstr "Dators drīz uzsprāgs; lūdzu, mierīgi dodieties uz tuvāko izeju"
 
 #: contents/ui/gallery/BadgeGallery.qml:119
 msgctxt "BadgeGallery|"
 msgid "Symbolic icon:"
-msgstr ""
+msgstr "Simboliska ikona:"
 
 #: contents/ui/gallery/BadgeGallery.qml:124
 msgctxt "BadgeGallery|"
 msgid "Large symbolic re-colored icon:"
-msgstr ""
+msgstr "Liela simboliska pārkrāsota ikona:"
 
 #: contents/ui/gallery/BadgeGallery.qml:132
 msgctxt "BadgeGallery|"
 msgid "Non-symbolic icon:"
-msgstr ""
+msgstr "Nesimboliska ikona:"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:32
 msgctxt "CardsLayoutGallery|"
@@ -177,13 +173,6 @@ msgid "AbstractCard"
 msgstr "Abstrakta kartīte"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:50
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "An AbstractCard is the simplest form of card. It's just a rectangle with "
-#| "a shadow, which can contain any Item in it. It can also have items "
-#| "assigned to the Header or Footer properties. In this case a Kirigami."
-#| "Heading is its header and a Label with WordWrap is the contentItem."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "An AbstractCard is the simplest form of card. It's just a rectangle with a "
@@ -191,22 +180,13 @@ msgid ""
 "the Header or Footer properties. In this case a Kirigami.Heading is its "
 "header and a Kirigami.SelectableLabel with WordWrap is the contentItem."
 msgstr ""
-"Abstrakta kartīte ir vienkāršākā kartītes forma. Tā ir vienkāršs četrstūris "
-"ar ēnu, kas var saturēt jebkādu vienumu. Tāpat tas satur vienumus, kas "
-"piešķirti galvenes un kājenes īpašībām. Šajā gadījumā „Kirigami.Heading“ ir "
-"tā galvene, bet etiķete ar „WordWrap“ (vārdu aplaušanu) ir "
-"„contentItem“ (satura vienums)."
+"Abstrakta kartīte ir vienkāršākā kartītes forma. Tā ir vienkāršs taisnstūris "
+"ar ēnu, kas var saturēt jebkādu vienumu. Tai var būt arī vienumi, kas "
+"piešķirti galvenes vai kājenes īpašībām. Šajā gadījumā „Kirigami.Heading“ ir "
+"tās galvene, bet „Kirigami.SelectableLabel“ ar „WordWrap“ (vārdu aplaušanu) "
+"ir „contentItem“ (satura vienums)."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:58
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "This is an AbstractCard with a Label with WordWrap in it and nothing "
-#| "else, it's the simplest form Cards can be found in.\n"
-#| "An AbstractCard can be clicked itself, with the usual onClicked signal "
-#| "handler and the showClickFeedback property can be used if the click "
-#| "should show any kind of visual feedback. It is recommended to set it to "
-#| "true if you plan to make the card reactive on any kind of click."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "This is an AbstractCard with a Kirigami.SelectableLabel with WordWrap in it "
@@ -216,13 +196,12 @@ msgid ""
 "show any kind of visual feedback. It is recommended to set it to true if you "
 "plan to make the card reactive on any kind of click."
 msgstr ""
-"Šīs ir abstrakta kartīte ar marķējumu, izmantojot vārdu aplaušanu "
-"(„WordWrap“) un neko citu. Tā ir vienkāršākā kartītes forma.\n"
-"Abstrakta kartīte var klikšķināt sevi, izmantojot ierasto „onClicked“ "
-"signāla apstrādātāju, bet „showClickFeedback“ īpašību var izmantot, ja "
-"klikšķim ir jāparāda jebkāda veida vizuālu atgriezenisko saiti. Ieteicams to "
-"iestatīt uz „True“ ('patiess'), ja plānojat kartīti veidot reaģējošu uz "
-"jebkādu klikšķināšanu."
+"Šī ir abstrakta kartīte, kurā ir tikai „Kirigami.SelectableLabel“ ar vārdu "
+"aplaušanu („WordWrap“) un nekas cits. Tā ir vienkāršākā kartītes forma.\n"
+"Uz abstraktas kartītes var klikšķināt, izmantojot ierasto „onClicked“ "
+"signāla apstrādātāju, bet īpašību „showClickFeedback“ var izmantot, ja "
+"klikšķim jāparāda kāda vizuāla atgriezeniskā saite. To ieteicams iestatīt uz "
+"„true“, ja plānojat, ka kartīte reaģēs uz jebkādu klikšķi."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:60
 msgctxt "CardsLayoutGallery|"
@@ -283,21 +262,15 @@ msgid "Action6"
 msgstr "6. darbība"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:119
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "The title can be aligned to all corners or centered with a combination of "
-#| "Qt.Alignment flags.\n"
-#| " When there are too many actions, they go in an overflow menu."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "The title can be aligned to all corners or centered with a combination of Qt."
 "Alignment flags.\n"
 "When there are too many actions, they go in an overflow menu."
 msgstr ""
-"Virsraksts var būt izlīdzināts uz visiem stūriem vai centrēts, izmantojot "
-"„Qt.Alignment flags“ kombināciju.\n"
-" Ja ir par daudz darbību, tās ies uz pārplūdes izvēlni."
+"Virsrakstu var izlīdzināt pie jebkura stūra vai centrēt, izmantojot „Qt."
+"Alignment“ karogu kombināciju.\n"
+"Ja darbību ir pārāk daudz, tās tiek ievietotas pārpildes izvēlnē."
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:134
 msgctxt "CardsLayoutGallery|"
@@ -350,14 +323,6 @@ msgid "Ok"
 msgstr "Labi"
 
 #: contents/ui/gallery/CardsLayoutGallery.qml:214
-#, fuzzy
-#| msgctxt "CardsLayoutGallery|"
-#| msgid ""
-#| "A card can optionally have horizontal orientation.\n"
-#| " In this case will be wider than tall, so is fit to be used also in a "
-#| "ColumnLayout.\n"
-#| "If you need to put it in a CardsLayout, it will have by default a "
-#| "columnSpan of 2 (which can be overridden)."
 msgctxt "CardsLayoutGallery|"
 msgid ""
 "A card can optionally have horizontal orientation.\n"
@@ -367,10 +332,10 @@ msgid ""
 "of 2 (which can be overridden)."
 msgstr ""
 "Kartītei pēc izvēles var būt horizontāla orientācija.\n"
-" Šādā gadījumā tās platums būs lielāks nekā garums, tāpēc to varēs izmantot "
-"arī „ColumnLayout“ kolonnu izkārtojumā.\n"
-"Ja vēlaties to ievietot „CardsLayout“ kartīšu izkārtojumā, kartītei būs "
-"noklusētais „columnSpan“ lielums (2), ko varat arī mainīt."
+"Šādā gadījumā tās platums būs lielāks par augstumu, tāpēc to var izmantot "
+"arī „ColumnLayout“ izkārtojumā.\n"
+"Ja vēlaties to ievietot „CardsLayout“ izkārtojumā, tai pēc noklusējuma būs "
+"„columnSpan“ vērtība 2 (ko var pārdefinēt)."
 
 #: contents/ui/gallery/CardsListViewGallery.qml:32
 msgctxt "CardsListViewGallery|"
@@ -429,7 +394,7 @@ msgstr "HIG…"
 #: contents/ui/gallery/components/InfoSheet.qml:57
 msgctxt "InfoSheet|"
 msgid "Source code…"
-msgstr "Pirmkods..."
+msgstr "Pirmkods…"
 
 #: contents/ui/gallery/components/InfoSheet.qml:62
 msgctxt "InfoSheet|"
@@ -444,7 +409,7 @@ msgstr "Informācija"
 #: contents/ui/gallery/DialogGallery.qml:34
 msgctxt "DialogGallery|"
 msgid "Dialogs"
-msgstr "Lodziņi"
+msgstr "Dialoglodziņi"
 
 #: contents/ui/gallery/DialogGallery.qml:58
 msgctxt "DialogGallery|"
@@ -459,7 +424,7 @@ msgstr "Atcelt"
 #: contents/ui/gallery/DialogGallery.qml:75
 msgctxt "DialogGallery|"
 msgid "Folder name..."
-msgstr "Mapes nosaukums..."
+msgstr "Mapes nosaukums…"
 
 #: contents/ui/gallery/DialogGallery.qml:81
 msgctxt "DialogGallery|"
@@ -521,12 +486,13 @@ msgstr "Apakšvirsraksta teksts"
 #: contents/ui/gallery/DialogGallery.qml:232
 msgctxt "DialogGallery|"
 msgid "No Footer Dialog"
-msgstr "Nav kājenes lodziņa"
+msgstr "Dialoglodziņš bez kājenes"
 
 #: contents/ui/gallery/DialogGallery.qml:162
 msgctxt "DialogGallery|"
 msgid "This dialog has no footer buttons.<br/>It also has no close button."
-msgstr "Šim lodziņam nav kājenes pogu.<br/>Tāpat tam nav aizvēršanas pogas."
+msgstr ""
+"Šim dialoglodziņam nav kājenes pogu.<br/>Tāpat tam nav aizvēršanas pogas."
 
 #: contents/ui/gallery/DialogGallery.qml:170
 msgctxt "DialogGallery|"
@@ -556,7 +522,7 @@ msgstr "Rādīt skaņdarba datni datņu pārvaldniekā"
 #: contents/ui/gallery/DialogGallery.qml:186
 msgctxt "DialogGallery|Show track metadata"
 msgid "View details"
-msgstr "Skatīt informāciju"
+msgstr "Skatīt sīkāku informāciju"
 
 #: contents/ui/gallery/DialogGallery.qml:187
 msgctxt "DialogGallery|"
@@ -587,32 +553,32 @@ msgstr "Ierindot pašreizējo celiņu"
 #: contents/ui/gallery/DialogGallery.qml:207
 msgctxt "DialogGallery|"
 msgid "Prompt Dialog"
-msgstr "Uzvednes lodziņš"
+msgstr "Uzvednes dialoglodziņš"
 
 #: contents/ui/gallery/DialogGallery.qml:212
 msgctxt "DialogGallery|"
 msgid "Text Prompt Dialog"
-msgstr "Teksta uzvednes lodziņš"
+msgstr "Teksta uzvednes dialoglodziņš"
 
 #: contents/ui/gallery/DialogGallery.qml:217
 msgctxt "DialogGallery|"
 msgid "Selection Dialog"
-msgstr "Atlases lodziņš"
+msgstr "Atlases dialoglodziņš"
 
 #: contents/ui/gallery/DialogGallery.qml:222
 msgctxt "DialogGallery|"
 msgid "Selection Dialog with subtitles"
-msgstr "Atlases lodziņš ar apakšvirsrakstiem"
+msgstr "Atlases dialoglodziņš ar apakšvirsrakstiem"
 
 #: contents/ui/gallery/DialogGallery.qml:227
 msgctxt "DialogGallery|"
 msgid "Scrollable Dialog"
-msgstr "Ritināms lodziņš"
+msgstr "Ritināms dialoglodziņš"
 
 #: contents/ui/gallery/DialogGallery.qml:237
 msgctxt "DialogGallery|"
 msgid "Menu Dialog"
-msgstr "Izvēlnes lodziņš"
+msgstr "Izvēlnes dialoglodziņš"
 
 #: contents/ui/gallery/DrawerGallery.qml:32
 msgctxt "DrawerGallery|"
@@ -651,9 +617,9 @@ msgid ""
 "will darken the rest of the app. Clicking on a darkened will dismiss the "
 "drawer."
 msgstr ""
-"Modālās apakšējās atvilktnes platums ir vienās ar programmas platumu, kā arī "
-"tā aptumšos pārējo programmu. Klikšķinot uz aptumšotā apgabala, atvilktne "
-"aizvērsies."
+"Modālās apakšējās atvilktnes platums ir vienāds ar lietotnes loga platumu, "
+"kā arī tā aptumšos pārējo lietotni. Klikšķinot uz aptumšotā apgabala, "
+"atvilktne aizvērsies."
 
 #: contents/ui/gallery/DrawerGallery.qml:67
 #: contents/ui/gallery/DrawerGallery.qml:86
@@ -669,8 +635,8 @@ msgid ""
 "An inline bottom drawer covers the whole application width but lets the "
 "uncovered pieces to still be interacted with."
 msgstr ""
-"Iekļautās apakšējās atvilktnes platums ir vienāds ar programmas platumu, bet "
-"tā ļauj turpināt mijiedarboties ar programmas neaizklātajām daļām."
+"Iekļautās apakšējās atvilktnes platums ir vienāds ar lietotnes platumu, bet "
+"tā ļauj turpināt mijiedarboties ar lietotnes neaizklātajām daļām."
 
 #: contents/ui/gallery/DrawerGallery.qml:100
 msgctxt "DrawerGallery|"
@@ -679,8 +645,8 @@ msgid ""
 "darken the rest of the app. Clicking on the darkened area will dismiss the "
 "drawer."
 msgstr ""
-"Modālā augšējās atvilktnes platums ir vienāds ar programmas loga platumu un "
-"aptumšos pārējo programmu. Klikšķināšana uz aptumšotā apgabala aizvērs "
+"Modālās augšējās atvilktnes platums ir vienāds ar lietotnes loga platumu, un "
+"tā aptumšos pārējo lietotni. Klikšķināšana uz aptumšotā apgabala aizvērs "
 "atvilktni."
 
 #: contents/ui/gallery/DrawerGallery.qml:119
@@ -689,8 +655,8 @@ msgid ""
 "An inline top drawer covers the whole application width but lets the "
 "uncovered pieces to still be interacted with."
 msgstr ""
-"Iekļautās augšējās atvilktnes platums ir vienāds ar visas programmas "
-"platumu, bet tā ļauj mijiedarboties ar neaizklātajām programmas daļām."
+"Iekļautās augšējās atvilktnes platums ir vienāds ar visas lietotnes platumu, "
+"bet tā ļauj mijiedarboties ar neaizklātajām lietotnes daļām."
 
 #: contents/ui/gallery/DrawerGallery.qml:134
 msgctxt "DrawerGallery|"
@@ -798,7 +764,7 @@ msgstr "Atiestatīt tekstu"
 msgctxt "InlineMessagesGallery|"
 msgid "Inline messages are initially hidden and animate when revealed. Try it!"
 msgstr ""
-"Iekļautie ziņojumi sākotnēji ir slēpti un veido animāciju, kas parādās. "
+"Iekļautie ziņojumi sākotnēji ir paslēpti, un to parādīšanās ir animēta. "
 "Pamēģiniet!"
 
 #: contents/ui/gallery/InlineMessagesGallery.qml:171
@@ -814,7 +780,7 @@ msgstr "Būū!"
 #: contents/ui/gallery/InlineMessagesGallery.qml:191
 msgctxt "InlineMessagesGallery|"
 msgid "Shush"
-msgstr "Kuššš!"
+msgstr "Kušš"
 
 #: contents/ui/gallery/ListViewGallery.qml:45
 msgctxt "ListViewGallery|"
@@ -856,13 +822,13 @@ msgstr "2. darbība"
 #, qt-format
 msgctxt "ListViewGallery|"
 msgid "Item %1"
-msgstr "%1 vienums"
+msgstr "%1. vienums"
 
 #: contents/ui/gallery/ListViewGallery.qml:172
 #, qt-format
 msgctxt "ListViewGallery|"
 msgid "Section %1"
-msgstr "%1 sekcija"
+msgstr "%1. sekcija"
 
 #: contents/ui/gallery/MetricsGallery.qml:50
 msgctxt "MetricsGallery|"
@@ -971,9 +937,9 @@ msgid ""
 "display the sheet as an overlay on top of the whole application window.\n"
 "In this case the sheet will cover the page Action buttons too."
 msgstr ""
-"Loksne pēc noklusējuma pārklāsies pāri vienai lapai pat tad, ja programma ir "
+"Loksne pēc noklusējuma pārklāsies pāri vienai lapai pat tad, ja lietotne ir "
 "platā režīmā. Mainot loksnes vecākobjektu uz „applicationWindow().overlay“, "
-"tā parādīs loksni kā pārklājošos pāri visam programmas logam.\n"
+"loksne tiks parādīta kā pārklājums pāri visam lietotnes logam.\n"
 "Šajā gadījumā loksne pārklās arī lapas darbību pogas."
 
 #: contents/ui/gallery/OverlaySheetGallery.qml:165
@@ -994,7 +960,7 @@ msgstr "Atlases vadīklas"
 #: contents/ui/gallery/SelectionControlsGallery.qml:46
 msgctxt "SelectionControlsGallery|"
 msgid "Checkable List Items"
-msgstr "Atzīmējama saraksta vienumi"
+msgstr "Atzīmējami saraksta vienumi"
 
 #: contents/ui/gallery/SelectionControlsGallery.qml:56
 #: contents/ui/gallery/SelectionControlsGallery.qml:78
@@ -1002,13 +968,13 @@ msgstr "Atzīmējama saraksta vienumi"
 #, qt-format
 msgctxt "SelectionControlsGallery|"
 msgid "Delegate %1"
-msgstr "Deleģēt %1"
+msgstr "Delegāts %1"
 
 #: contents/ui/gallery/SelectionControlsGallery.qml:68
 #: contents/ui/gallery/SelectionControlsGallery.qml:90
 msgctxt "SelectionControlsGallery|"
 msgid "Radio List Items"
-msgstr "Radiopogu sarakst vienumi"
+msgstr "Radiopogu saraksta vienumi"
 
 #: contents/ui/gallery/SelectionControlsGallery.qml:108
 msgctxt "SelectionControlsGallery|"
@@ -1037,12 +1003,12 @@ msgstr "Atzīmējama saraksta skats"
 #: contents/ui/gallery/SelectionControlsGallery.qml:126
 msgctxt "SelectionControlsGallery|"
 msgid "Radio buttons"
-msgstr "Radio pogas"
+msgstr "Radiopogas"
 
 #: contents/ui/gallery/SelectionControlsGallery.qml:139
 msgctxt "SelectionControlsGallery|"
 msgid "Radio List View"
-msgstr "Radio pogu skats"
+msgstr "Radiopogu saraksta skats"
 
 #: contents/ui/gallery/SelectionControlsGallery.qml:145
 msgctxt "SelectionControlsGallery|"
@@ -1062,4 +1028,4 @@ msgstr "Kirigami Gallery"
 #: contents/ui/MainPage.qml:42
 msgctxt "MainPage|"
 msgid "Home"
-msgstr "Mājas"
+msgstr "Sākums"
