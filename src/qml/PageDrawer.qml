@@ -20,16 +20,41 @@ import org.kde.kirigami2.gallery as KG
 KC.ScrollablePage {
     id: root
 
+    property string filterText: ""
+
     KL.ColumnView.maximumWidth: Platform.Units.gridUnit * 12
     KL.ColumnView.minimumWidth: Platform.Units.gridUnit * 12
     KL.ColumnView.pinned: true
 
-    titleDelegate: KC.SearchField {
-        Layout.fillWidth: true
+    titleDelegate: RowLayout {
+        KC.SearchField {
+            Layout.fillWidth: true
+            onTextEdited: root.filterText = text
+        }
+        QQC2.ToolButton {
+            text: "About"
+            icon.name: "help-about-symbolic"
+            display: QQC2.ToolButton.IconOnly
+            onClicked: {
+                const stack = (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack;
+                if (!stack) {
+                    return;
+                }
+                if (stack.depth > 1) {
+                    stack.pop();
+                }
+                stack.push(Qt.createComponent('org.kde.kirigami.controls', 'AboutPage'), {
+                    aboutData: Core.AboutData
+                });
+            }
+        }
     }
     ListView {
         id: pageList
-        model: KG.PageModel {}
+        model: KG.PageSortFilterModel {
+            filterText: root.filterText
+            sourceModel: KG.PageModel {}
+        }
         delegate: QQC2.ItemDelegate {
             id: pageDelegate
             required property string title
@@ -67,26 +92,11 @@ KC.ScrollablePage {
                 });
             }
         }
-    }
-    footer: QQC2.ToolBar {
-        position: QQC2.ToolBar.Bottom
-        contentItem: RowLayout {
-            QQC2.ToolButton {
-                text: "About"
-                icon.name: "help-about-symbolic"
-                onClicked: {
-                    const stack = (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack;
-                    if (!stack) {
-                        return;
-                    }
-                    if (stack.depth > 1) {
-                        stack.pop();
-                    }
-                    stack.push(Qt.createComponent('org.kde.kirigami.controls', 'AboutPage'), {
-                        aboutData: Core.AboutData
-                    });
-                }
-            }
+        section.property: "category"
+        section.delegate: KC.ListSectionHeader {
+            required property string section
+            width: ListView.view.width
+            text: section
         }
     }
 }

@@ -43,6 +43,8 @@ QVariant PageModel::data(const QModelIndex &index, int role) const
         return entry.value("title", QString());
     case DescriptionRole:
         return entry.value("description", QString());
+    case CategoryRole:
+        return entry.value("category", QString());
     case PageComponentRole:
         return m_pageInfo.keys()[index.row()];
     case ImageUrlRole: {
@@ -70,6 +72,7 @@ QHash<int, QByteArray> PageModel::roleNames() const
     return {
         {TitleRole, "title"},
         {DescriptionRole, "description"},
+        {CategoryRole, "category"},
         {PageComponentRole, "pageComponent"},
         {ImageUrlRole, "imageUrl"},
         {SourceUrlRole, "sourceUrl"},

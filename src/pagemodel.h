@@ -18,6 +18,7 @@ public:
     enum RoleNames {
         TitleRole = Qt::UserRole,
         DescriptionRole,
+        CategoryRole,
         PageComponentRole,
         ImageUrlRole,
         SourceUrlRole,

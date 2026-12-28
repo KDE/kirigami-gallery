@@ -47,6 +47,7 @@ ecm_add_qml_module(kirigami2gallery GENERATE_PLUGIN_SOURCE
         qml/pages/TextFieldGallery.qml
     SOURCES
         pagemodel.cpp
+        pagesortfiltermodel.cpp
         toolhelper.cpp
     RESOURCES
         page-data.json

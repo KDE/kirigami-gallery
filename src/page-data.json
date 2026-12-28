@@ -2,6 +2,7 @@
     "FormLayoutGallery": {
         "title":"Form Layout",
         "imageUrl":"formlayout.svg",
+        "category":"Layouts & Views",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/FormLayoutGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-layouts-formlayout.html",
         "description": "<p>A Form layout is used to help align and structure a layout containing many control and input fields.</p><p><b>When to use</b></p><ul><li>Use a Form layout when there are many related controls and input fields.</li><li>Form layouts are ideal for settings dialogs.</li></ul>"
@@ -9,6 +10,7 @@
     "SelectionControlsGallery" : {
         "title" : "Selection Controls",
         "imageUrl":"selection-controls.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/SelectionControlsGallery.qml",
         "apiUrl": "https://doc.qt.io/qt-6/qtquick-controls-qmlmodule.html",
         "description":"<p>Selection controls allow users to complete tasks that involve a choice or a selection.</p> <p>Depending on the kind of choice that has to be made, the best control to use may be a Checkbox, a RadioButton, or a Switch.</p> <ul><li>Use checkboxes for non-exclusive options that have clear alternatives. Mutually exclusive options should use a set of radio buttons or a combo box.</li> <li>Use radio buttons for a few mutually exclusive options. If there are more than five options (or if there is not enough space to arrange four or five options), use a combo box or list instead.</li> <li>Use switches on Mobile, when immediately activating or deactivating something (ok/Apply buttons not needed).</li></ul>"
@@ -16,6 +18,7 @@
     "CardsLayoutGallery" : {
         "title": "Cards Layout",
         "imageUrl":"cardlayout.svg",
+        "category":"Layouts & Views",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/CardsLayoutGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-cardslayout.html",
         "description": "The Kirigami types AbstractCard and Card are used to implement the popular Card pattern used on many mobile and web platforms that is used to display a collection of information or actions.<br>Besides the Card components, Kirigami offers also 3 kinds of views and positioners to help to present cards with beautiful and responsive layouts.<br><br>In this page, CardsLayout is presented, which should be used when the cards are not instantiated by a model or by a model which has always very few items (In the case of a big model CardsListView or CardsGridview should be used instead). They are presented as a grid of two columns which will remain centered if the application is really wide, or become a single column if there is not enough space for two columns, such as a mobile phone screen.<br>A CardsLayout should always be contained within a ColumnLayout."
@@ -23,6 +26,7 @@
     "DrawerGallery": {
         "title": "Drawers",
         "imageUrl":"drawers.svg",
+        "category":"Popups and Overlays",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/DrawerGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-overlaydrawer.html",
         "description": "Drawers are bars anchored to an edge of the screen: left, right, top or bottom.<br>On the left edge they should contain controls and settings global for the whole app, and is strongly encouraged to use the default component GlobalDrawer and to have only one instance for the whole application.<br>On the right edge they should have context-dependent actions linked to the current Page. It is strongly suggested to use the default component ContextDrawer for this and to have only one instance for the whole application.<br>Drawers can be modal(default) in which they block input in the rest of the application window, clicking on a darkened out area will dismiss the drawer.<br>Non modal drawers will leave the rest of the application window functional and vertical(left and right edge) drawers will become sidebars.<br>Non modal drawers can also be collapsible, switching from a full vertical sidebar to a more compact vertical toolbar.<br>You can test between different Drawer modes in the \"Global Drawer Mode...\" menu entry in the global drawer of this application running on Desktop systems."
@@ -30,6 +34,7 @@
     "DialogGallery": {
         "title": "Dialogs",
         "imageUrl":"overlay-sheets.svg",
+        "category":"Popups and Overlays",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/DialogGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-dialogs-promptdialog.html",
         "description": "Dialogs are a type of a modal that goes over application content, and prompts users with information."
@@ -37,6 +42,7 @@
     "BadgeGallery": {
         "title": "Badges",
         "imageUrl":"chips.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/BadgeGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-badge.html",
         "description": "A Badge is visual indicator for some kind of non-default status or attribute of another object, such as unread count or current state."
@@ -44,6 +50,7 @@
     "ChipGallery": {
         "title": "Chips",
         "imageUrl":"chips.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ChipGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-chip.html",
         "description": "A Chip is a compact element used for displaying attributes, actions, or filters. Chips should be used in a group of multiple elements, never alone."
@@ -51,6 +58,7 @@
     "OverlaySheetGallery": {
         "title": "Overlay Sheets",
         "imageUrl":"overlay-sheets.svg",
+        "category":"Popups and Overlays",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/OverlaySheetGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-overlaysheet.html",
         "description": "The OverlaySheet control is a kind of modal content which goes over the main application content (either just the page or the whole app area) which is supposed to be used to display long contents, which may be taller than the application window itself, in which case the content will be scrollable.<br>The visual metaphore of the control is a piece of paper that scrolling, covering the page of the application, which can be dismissed scrolling it away (or tapping any area outside it)."
@@ -58,6 +66,7 @@
     "CardsListViewGallery": {
         "title": "Cards List View",
         "imageUrl":"cardlist.svg",
+        "category":"Layouts & Views",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/CardsListViewGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-cardslistview.html",
         "description": "The Kirigami types AbstractCard and Card are used to implement the popular Card pattern used on many mobile and web platforms that is used to display a collection of information or actions.<br> Besides the Card components, Kirigami offers also 3 kinds of views and positioners to help to present cards with beautiful and responsive layouts.<br><br>In this page, CardsListView is used to do a list view of AbstractCard subclasses with a custom layout inside.<br> CardsListView should be used only with cards which can look good at any horizontal size, so it is recommended to use directly AbstractCard with an appropriate layout inside, because they are stretching for the whole list width.<br>Therefore is discouraged to use it with the Card type, unless it has Horizontal as headerOrientation.<br> The choice between using this view with AbstractCard or a normal ListView with AbstractListItem/BasicListItem is purely a choice based on aesthetics alone."
@@ -65,6 +74,7 @@
     "InlineMessagesGallery" : {
         "title": "Inline Messages",
         "imageUrl":"inlinemessage.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/InlineMessagesGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-inlinemessage.html",
         "description": "Inline messages allow you to show various types of messages placed the same layout as content they relate to, instead of showing a message in an overlay. They are invisible by default and need to be explicitly set visible to be revealed."
@@ -72,6 +82,7 @@
     "ActionToolBarGallery": {
         "title": "Action Tool Bar",
         "imageUrl":"action-tool-bar.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ActionToolBarGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-actiontoolbar.html",
         "description": "ActionToolBar is a component that can be used to display a list of Action objects. It will try to display as many of them as possible, with those that do not fit being put in an overflow menu. When resized, ActionToolBar will update which actions are visible and move them accordingly."
@@ -79,83 +90,97 @@
     "ButtonGallery": {
         "title": "Buttons",
         "imageUrl":"buttons.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ButtonGallery.qml",
         "apiUrl": "https://doc.qt.io/qt-6/qtquick-controls-qmlmodule.html"
     },
     "ColorSetGallery": {
         "title": "Color Sets",
         "imageUrl":"colorsets.svg",
+        "category":"Platform Theme",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ColorSetGallery.qml",
         "apiUrl": "https://api.kde.org/kirigami-platform-platformtheme.html"
     },
     "ColorsGallery": {
         "title": "Colors",
         "imageUrl":"colors.svg",
+        "category":"Platform Theme",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ColorsGallery.qml",
         "apiUrl": "https://api.kde.org/kirigami-platform-platformtheme.html"
     },
     "LayersGallery": {
         "title": "Layers Gallery",
         "imageUrl":"layers.svg",
+        "category":"Popups and Overlays",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/LayersGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-pagerow.html"
     },
     "ListViewGallery": {
         "title": "Long List View",
         "imageUrl":"listview.svg",
+        "category":"Layouts & Views",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ListViewGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-swipelistitem.html"
     },
     "MetricsGallery": {
         "title": "Size Units",
         "imageUrl":"metrics.svg",
+        "category":"Platform Theme",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/MetricsGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-platform-units.html"
     },
     "MiscGallery": {
         "title": "Misc Controls",
         "imageUrl":"miscwidgets.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/MiscGallery.qml"
     },
     "MultipleColumnsGallery": {
         "title": "Multiple Columns",
         "imageUrl":"columnview.svg",
+        "category":"Pages",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/MultipleColumnsGallery.qml",
         "apiUrl": "https://doc.qt.io/qt-6/qml-qtquick-layouts-columnlayout.html"
     },
     "NavigationTabBarGallery": {
         "title": "Navigation Tab Bar",
         "imageUrl":"navigation-tabbar.svg",
+        "category":"Pages",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/NavigationTabBarGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-navigationtabbar.html"
     },
     "NonScrollableGallery": {
         "title": "Simple page",
         "imageUrl":"non-scroll-page.svg",
+        "category":"Pages",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/NonScrollableGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-page.html"
     },
     "ProgressBarGallery": {
         "title": "Progress Indicators",
         "imageUrl":"progress-bar.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/ProgressBarGallery.qml",
         "apiUrl": "https://doc.qt.io/qt-6/qtquick-controls-qmlmodule.html"
     },
     "SliderGallery": {
         "title": "Sliders",
         "imageUrl":"slider.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/SliderGallery.qml",
         "apiUrl": "https://doc.qt.io/qt-6/qml-qtquick-controls-slider.html"
     },
     "TabBarGallery": {
         "title": "Tab Bar",
         "imageUrl":"tabbar.svg",
+        "category":"Pages",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/TabBarGallery.qml",
         "apiUrl": "https://doc.qt.io/qt-6/qml-qtquick-controls-tabbar.html"
     },
     "TextFieldGallery": {
         "title": "Text Fields",
         "imageUrl":"textfield.svg",
+        "category":"Basic Controls",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/TextFieldGallery.qml",
         "apiUrl": "https://api.kde.org/org-kde-kirigami-qmlmodule.html"
     }
