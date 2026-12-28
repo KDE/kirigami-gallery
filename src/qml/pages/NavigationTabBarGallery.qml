@@ -7,7 +7,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 
-import org.kde.kirigami.platform as Platform
+import org.kde.ki18n
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
 
@@ -25,34 +25,34 @@ KG.GalleryPage {
         onCurrentIndexChanged: navBar.currentIndex = currentIndex
         KC.Page {
             id: worldPage
-            title: "World"
+            title: KI18n.i18nc("@title", "World")
             QQC2.Label {
                 anchors.centerIn: parent
-                text: "Current Page: World"
+                text: KI18n.i18nc("@info", "Current Page: World")
             }
         }
         KC.Page {
             id: timersPage
-            title: "Timers"
+            title: KI18n.i18nc("@title", "Timers")
             QQC2.Label {
                 anchors.centerIn: parent
-                text: "Current Page: Timers"
+                text: KI18n.i18nc("@info", "Current Page: Timers")
             }
         }
         KC.Page {
             id: stopwatchPage
-            title: "Stopwatch"
+            title: KI18n.i18nc("@title", "Stopwatch")
             QQC2.Label {
                 anchors.centerIn: parent
-                text: "Current Page: Stopwatch"
+                text: KI18n.i18nc("@info", "Current Page: Stopwatch")
             }
         }
         KC.Page {
             id: alarmsPage
-            title: "Alarms"
+            title: KI18n.i18nc("@title", "Alarms")
             QQC2.Label {
                 anchors.centerIn: parent
-                text: "Current Page: Alarms"
+                text: KI18n.i18nc("@info", "Current Page: Alarms")
             }
         }
     }
@@ -62,23 +62,23 @@ KG.GalleryPage {
         actions: [
             KC.Action {
                 icon.name: "globe"
-                text: "World"
+                text: KI18n.i18nc("@action", "World")
                 checked: true
                 onTriggered: swipeView.currentIndex = navBar.currentIndex
             },
             KC.Action {
                 icon.name: "player-time"
-                text: "Timers"
+                text: KI18n.i18nc("@action", "Timers")
                 onTriggered: swipeView.currentIndex = navBar.currentIndex
             },
             KC.Action {
                 icon.name: "chronometer"
-                text: "Stopwatch"
+                text: KI18n.i18nc("@action", "Stopwatch")
                 onTriggered: swipeView.currentIndex = navBar.currentIndex
             },
             KC.Action {
                 icon.name: "notifications"
-                text: "Alarms"
+                text: KI18n.i18nc("@action", "Alarms")
                 onTriggered: swipeView.currentIndex = navBar.currentIndex
             }
         ]

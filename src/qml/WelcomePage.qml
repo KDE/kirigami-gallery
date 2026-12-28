@@ -9,6 +9,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
 
@@ -19,7 +20,7 @@ KC.Page {
 
     KC.PlaceholderMessage {
         anchors.centerIn: parent
-        text: "Welcome to Kirigami Gallery"
-        explanation: "Select a page to proceed"
+        text: KI18n.i18nc("@title", "Welcome to Kirigami Gallery")
+        explanation: KI18n.i18nc("@info", "Select a page to proceed")
     }
 }

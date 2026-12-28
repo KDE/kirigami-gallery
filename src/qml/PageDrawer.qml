@@ -11,6 +11,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
 import org.kde.coreaddons as Core
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -32,7 +33,7 @@ KC.ScrollablePage {
             onTextEdited: root.filterText = text
         }
         QQC2.ToolButton {
-            text: "About"
+            text: KI18n.i18nc("@action: show the application about page", "About")
             icon.name: "help-about-symbolic"
             display: QQC2.ToolButton.IconOnly
             onClicked: {

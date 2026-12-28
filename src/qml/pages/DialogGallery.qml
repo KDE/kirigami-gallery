@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -39,30 +40,30 @@ KG.GalleryScrollablePage {
 
     KD.PromptDialog {
         id: promptDialog
-        title: "Reset settings?"
-        subtitle: "The stored settings for the application will be deleted, with the defaults restored."
+        title: KI18n.i18nc("@title", "Reset settings?")
+        subtitle: KI18n.i18nc("@info", "The stored settings for the application will be deleted, with the defaults restored.")
         standardButtons: KD.Dialog.Ok | KD.Dialog.Cancel
 
-        onAccepted: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Accepted")
-        onRejected: console.log("Rejected")
+        onAccepted: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Accepted"))
+        onRejected: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Rejected"))
     }
 
     KD.PromptDialog {
         id: textPromptDialog
-        title: "New Folder"
+        title: KI18n.i18nc("@title", "New Folder")
 
         standardButtons: KD.Dialog.NoButton
         customFooterActions: [
             KC.Action {
-                text: qsTr("Create Folder")
+                text: KI18n.i18nc("@action", "Create Folder")
                 icon.name: "dialog-ok"
                 onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Created");
+                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Created"));
                     textPromptDialog.close();
                 }
             },
             KC.Action {
-                text: qsTr("Cancel")
+                text: KI18n.i18nc("@action", "Cancel")
                 icon.name: "dialog-cancel"
                 onTriggered: {
                     textPromptDialog.close();
@@ -71,29 +72,28 @@ KG.GalleryScrollablePage {
         ]
 
         QQC2.TextField {
-            placeholderText: qsTr("Folder name...")
+            placeholderText: KI18n.i18nc("@info", "Folder name...")
         }
     }
 
     KD.Dialog {
         id: selectDialog
-        title: qsTr("Alarm Snooze Length")
+        title: KI18n.i18nc("@title", "Alarm Snooze Length")
         preferredWidth: Platform.Units.gridUnit * 16
 
         ColumnLayout {
             spacing: 0
             Repeater {
-                model: ListModel {
-                    // we can't use qsTr/i18n with ListElement
-                    ListElement{ name: qsTr("1 minute");   value: 1  }
-                    ListElement{ name: qsTr("2 minutes");  value: 2  }
-                    ListElement{ name: qsTr("3 minutes");  value: 3  }
-                    ListElement{ name: qsTr("4 minutes");  value: 4  }
-                    ListElement{ name: qsTr("5 minutes");  value: 5  }
-                    ListElement{ name: qsTr("10 minutes"); value: 10 }
-                    ListElement{ name: qsTr("30 minutes"); value: 30 }
-                    ListElement{ name: qsTr("1 hour");     value: 60 }
-                }
+                model: [
+                    {name: KI18n.i18nc("@option", "1 minute"), value: 1},
+                    {name: KI18n.i18nc("@option", "2 minutes"),value: 2},
+                    {name: KI18n.i18nc("@option", "3 minutes"), value: 3},
+                    {name: KI18n.i18nc("@option", "4 minutes"), value: 4},
+                    {name: KI18n.i18nc("@option", "5 minutes"), value: 5},
+                    {name: KI18n.i18nc("@option", "10 minutes"), value: 10},
+                    {name: KI18n.i18nc("@option", "30 minutes"), value: 30},
+                    {name: KI18n.i18nc("@option", "1 hour"), value: 60}
+                ]
                 delegate: QQC2.RadioDelegate {
                     required property string name
                     required property int value
@@ -106,7 +106,7 @@ KG.GalleryScrollablePage {
                     checked: value == 1
                     onCheckedChanged: {
                         if (checked) {
-                            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Selected " + name + " with value " + value);
+                            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Selected %1 with value %2", name, value));
                         }
                     }
                 }
@@ -116,7 +116,7 @@ KG.GalleryScrollablePage {
 
     KD.Dialog {
         id: subtitleDialog
-        title: qsTr("Select Number")
+        title: KI18n.i18nc("@title", "Select Number")
         implicitWidth: Platform.Units.gridUnit * 16
 
         ColumnLayout {
@@ -125,7 +125,7 @@ KG.GalleryScrollablePage {
                 delegate: KDelegates.RadioSubtitleDelegate {
                     required property int index
 
-                    subtitle: qsTr("Subtitle text")
+                    subtitle: KI18n.i18nc("@option", "Subtitle text")
                     text: index
                     Layout.fillWidth: true
                 }
@@ -135,7 +135,7 @@ KG.GalleryScrollablePage {
 
     KD.Dialog {
         id: scrollableDialog
-        title: qsTr("Select Number")
+        title: KI18n.i18nc("@title", "Select Number")
 
         ListView {
             id: listView
@@ -157,8 +157,8 @@ KG.GalleryScrollablePage {
 
     KD.PromptDialog {
         id: noFooterDialog
-        title: qsTr("No Footer Dialog")
-        subtitle: qsTr("This dialog has no footer buttons.<br/>It also has no close button.")
+        title: KI18n.i18nc("@title", "No Footer Dialog")
+        subtitle: KI18n.i18nc("@info", "This dialog has no footer buttons.<br/>It also has no close button.")
 
         standardButtons: KD.Dialog.NoButton
         showCloseButton: false
@@ -166,34 +166,34 @@ KG.GalleryScrollablePage {
 
     KD.MenuDialog {
         id: menuDialog
-        title: qsTr("Track Options")
+        title: KI18n.i18nc("@title", "Track Options")
 
         actions: [
             KC.Action {
                 icon.name: "media-playback-start"
-                text: qsTr("Play", "Start playback of the selected track")
-                tooltip: qsTr("Start playback of the selected track")
+                text: KI18n.i18nc("@action", "Play")
+                tooltip: KI18n.i18nc("@info", "Start playback of the selected track")
             },
             KC.Action {
                 enabled: false
                 icon.name: "document-open-folder"
-                text: qsTr("Show in folder", "Show the file for this song in the file manager")
-                tooltip: qsTr("Show the file for this song in the file manager")
+                text: KI18n.i18nc("@action", "Show in folder")
+                tooltip: KI18n.i18nc("@info", "Show the file for this song in the file manager")
             },
             KC.Action {
                 icon.name: "documentinfo"
-                text: qsTr("View details", "Show track metadata")
-                tooltip: qsTr("Show track metadata")
+                text: KI18n.i18nc("@action", "View details")
+                tooltip: KI18n.i18nc("@info", "Show track metadata")
             },
             KC.Action {
                 icon.name: "list-add"
-                text: qsTr("Play next", "Add the track to the queue, right after the current track")
-                tooltip: qsTr("Add the track to the queue, right after the current track")
+                text: KI18n.i18nc("@action", "Play next")
+                tooltip: KI18n.i18nc("@info", "Add the track to the queue, right after the current track")
             },
             KC.Action {
                 icon.name: "list-add"
-                text: qsTr("Add to queue", "Enqueue current track")
-                tooltip: qsTr("Enqueue current track")
+                text: KI18n.i18nc("@action", "Add to queue")
+                tooltip: KI18n.i18nc("@info", "Enqueue current track")
             }
         ]
     }
@@ -202,37 +202,37 @@ KG.GalleryScrollablePage {
         spacing: Platform.Units.smallSpacing
 
         QQC2.Button {
-            text: qsTr("Prompt Dialog")
+            text: KI18n.i18nc("@action", "Prompt Dialog")
             Layout.alignment: Qt.AlignHCenter
             onClicked: promptDialog.open()
         }
         QQC2.Button {
-            text: qsTr("Text Prompt Dialog")
+            text: KI18n.i18nc("@action", "Text Prompt Dialog")
             Layout.alignment: Qt.AlignHCenter
             onClicked: textPromptDialog.open()
         }
         QQC2.Button {
-            text: qsTr("Selection Dialog")
+            text: KI18n.i18nc("@action", "Selection Dialog")
             Layout.alignment: Qt.AlignHCenter
             onClicked: selectDialog.open()
         }
         QQC2.Button {
-            text: qsTr("Selection Dialog with subtitles")
+            text: KI18n.i18nc("@action", "Selection Dialog with subtitles")
             Layout.alignment: Qt.AlignHCenter
             onClicked: subtitleDialog.open()
         }
         QQC2.Button {
-            text: qsTr("Scrollable Dialog")
+            text: KI18n.i18nc("@action", "Scrollable Dialog")
             Layout.alignment: Qt.AlignHCenter
             onClicked: scrollableDialog.open()
         }
         QQC2.Button {
-            text: qsTr("No Footer Dialog")
+            text: KI18n.i18nc("@action", "No Footer Dialog")
             Layout.alignment: Qt.AlignHCenter
             onClicked: noFooterDialog.open()
         }
         QQC2.Button {
-            text: qsTr("Menu Dialog")
+            text: KI18n.i18nc("@action", "Menu Dialog")
             Layout.alignment: Qt.AlignHCenter
             onClicked: menuDialog.open()
         }

@@ -22,6 +22,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 
+import org.kde.ki18n
 import org.kde.kirigami.layouts as KL
 
 import org.kde.kirigami2.gallery as KG
@@ -36,13 +37,13 @@ KG.GalleryPage {
         currentIndex: swipeView.currentIndex
 
         QQC2.TabButton {
-            text: "First"
+            text: KI18n.i18nc("@action", "First")
         }
         QQC2.TabButton {
-            text: "Second"
+            text: KI18n.i18nc("@action", "Second")
         }
         QQC2.TabButton {
-            text: "Third"
+            text: KI18n.i18nc("@action", "Third")
         }
     }
 
@@ -63,7 +64,7 @@ KG.GalleryPage {
                     width: parent.width
                     wrapMode: QQC2.Label.Wrap
                     horizontalAlignment: Qt.AlignHCenter
-                    text: "Page " + delegate.index
+                    text: KI18n.i18nc("@info", "Page %1", delegate.index)
                 }
                 QQC2.TabBar {
                     position: QQC2.TabBar.Footer
@@ -72,10 +73,10 @@ KG.GalleryPage {
                         horizontalCenter: parent.horizontalCenter
                     }
                     QQC2.TabButton {
-                        text: "First"
+                        text: KI18n.i18nc("@action", "First")
                     }
                     QQC2.TabButton {
-                        text: "Second"
+                        text: KI18n.i18nc("@action", "Second")
                     }
                 }
             }

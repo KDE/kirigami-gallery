@@ -19,6 +19,7 @@ find_package(ECM ${KF_DEP_VERSION} REQUIRED)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${ECM_MODULE_PATH})
 
 option(ENABLE_QML_PROFILING "Enable QML profiler support" ON)
+set(KDE_COMPILERSETTINGS_LEVEL 6.25)
 set(QT_QML_GENERATE_QMLLS_INI ON)
 
 include(FeatureSummary)
@@ -52,9 +53,6 @@ if(NOT ANDROID)
 endif()
 
 ecm_find_qmlmodule(org.kde.kitemmodels 1.0)
-
-add_definitions(-DQT_NO_URL_CAST_FROM_STRING)
-remove_definitions(-DQT_NO_CAST_FROM_ASCII)
 
 add_subdirectory(src)
 

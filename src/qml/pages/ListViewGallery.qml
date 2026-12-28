@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -41,23 +42,12 @@ KG.GalleryScrollablePage {
             page: root
 
             icon.name: sheetVisible() ? "dialog-cancel-symbolic" : "document-edit-symbolic"
-            text: qsTr("Main Action Text")
+            text: KI18n.i18nc("@action", "Main Action Text")
 
             sheetComponent: KC.OverlaySheet {
                 parent: root.QQC2.Overlay.overlay
                 header: KC.Heading {
-                    text: "Title"
-                }
-                footer: RowLayout {
-                    spacing: Platform.Units.smallSpacing
-
-                    QQC2.Label {
-                        text: qsTr("Footer:")
-                    }
-                    QQC2.TextField {
-                        Layout.fillWidth: true
-                        Layout.alignment: Qt.AlignCenter
-                    }
+                    text: KI18n.i18nc("@title", "Title")
                 }
                 ListView {
                     model: 100
@@ -67,7 +57,7 @@ KG.GalleryScrollablePage {
 
                         width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
 
-                        text: qsTr("Item in sheet %n", "", index)
+                        text: KI18n.i18nc("@label", "Item in sheet %1", index)
                     }
                 }
             }
@@ -79,7 +69,7 @@ KG.GalleryScrollablePage {
         if (refreshing) {
             refreshRequestTimer.running = true;
         } else {
-            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Example refreshing completed")
+            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Example refreshing completed"))
         }
     }
 
@@ -96,21 +86,21 @@ KG.GalleryScrollablePage {
             required property string title
 
             width: mainList.width - mainList.leftMargin - mainList.rightMargin
-            height: listItem.implicitHeight
+            height: listDelegate.implicitHeight
 
             QQC2.ItemDelegate {
-                id: listItem
+                id: listDelegate
                 width: listItemRoot.width
                 contentItem: RowLayout {
                     KC.ListItemDragHandle {
-                        listItem: listItem
+                        listItem: listDelegate
                         listView: mainList
                         onMoveRequested: (oldIndex, newIndex) => {
-                            console.log('!!!', oldIndex, newIndex)
+                            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Move requested, oldIndex: %1, newIndex: %2", oldIndex, newIndex))
                             listModel.move(oldIndex, newIndex, 1);
                         }
                         onDropped: (oldIndex, newIndex) => {
-                            console.log(">>>", oldIndex, newIndex)
+                            (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Dropped, oldIndex: %1, newIndex: %2", oldIndex, newIndex))
                         }
                     }
 
@@ -122,14 +112,14 @@ KG.GalleryScrollablePage {
                     QQC2.Button {
                         icon.name: "document-decrypt"
                         display: QQC2.AbstractButton.Display.IconOnly
-                        text: qsTr("Action 1")
-                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("%1: %2 clicked").arg(listItemRoot.title).arg(text))
+                        text: KI18n.i18nc("@action", "Action 1")
+                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "%1: %2 clicked", listItemRoot.title, text))
                     }
                     QQC2.Button {
                         icon.name: "mail-reply-sender"
                         display: QQC2.AbstractButton.Display.IconOnly
-                        text: qsTr("Action 2")
-                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("%1: %2 clicked").arg(listItemRoot.title).arg(text))
+                        text: KI18n.i18nc("@action", "Action 2")
+                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "%1: %2 clicked", listItemRoot.title, text))
                     }
                 }
             }
@@ -150,7 +140,7 @@ KG.GalleryScrollablePage {
             Component.onCompleted: {
                 for (let i = 0; i < 200; ++i) {
                     listModel.append({
-                        title: qsTr("Item %1").arg(String(i)),
+                        title: KI18n.i18nc("@label", "Item %1", i),
                         section: Math.floor(i / 10),
                     });
                 }
@@ -166,9 +156,9 @@ KG.GalleryScrollablePage {
         section {
             property: "section"
             delegate: KC.ListSectionHeader {
-                required property string section
+                required property int section
 
-                text: qsTr("Section %1").arg(parseInt(section) + 1)
+                text: KI18n.i18nc("@title", "Section %1", section + 1)
                 width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
             }
         }

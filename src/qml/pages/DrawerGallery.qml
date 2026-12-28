@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -37,18 +38,18 @@ KG.GalleryScrollablePage {
 
     actions: [
         KC.Action {
-            text: qsTr("Action 1")
+            text: KI18n.i18nc("@action", "Action 1")
             icon.name: "bookmarks"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("Action 1 clicked"))
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Action 1 clicked"))
         },
         KC.Action {
-            text: qsTr("Disabled Action")
+            text: KI18n.i18nc("@action", "Disabled Action")
             icon.name: "folder"
             enabled: false
         },
         KC.Action {
-            text: qsTr("Action 3")
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(qsTr("Action 3 clicked"))
+            text: KI18n.i18nc("@action", "Action 3")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Action 3 clicked"))
         }
     ]
 
@@ -60,11 +61,11 @@ KG.GalleryScrollablePage {
             KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: qsTr("A modal bottom drawer will span for the whole application window width and will darken the rest of the app. Clicking on a darkened will dismiss the drawer.")
+                text: KI18n.i18nc("@info", "A modal bottom drawer will span for the whole application window width and will darken the rest of the app. Clicking on a darkened will dismiss the drawer.")
             }
             QQC2.Button {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Close")
+                text: KI18n.i18nc("@action", "Close")
                 onClicked: modalBottomDrawer.close()
             }
         }
@@ -79,11 +80,11 @@ KG.GalleryScrollablePage {
             KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: qsTr("An inline bottom drawer covers the whole application width but lets the uncovered pieces to still be interacted with.")
+                text: KI18n.i18nc("@label", "An inline bottom drawer covers the whole application width but lets the uncovered pieces to still be interacted with.")
             }
             QQC2.Button {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Close")
+                text: KI18n.i18nc("@action", "Close")
                 onClicked: inlineBottomDrawer.close()
             }
         }
@@ -97,11 +98,11 @@ KG.GalleryScrollablePage {
             KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: qsTr("A modal top drawer will span for the whole application window width and will darken the rest of the app. Clicking on the darkened area will dismiss the drawer.")
+                text: KI18n.i18nc("@label", "A modal top drawer will span for the whole application window width and will darken the rest of the app. Clicking on the darkened area will dismiss the drawer.")
             }
             QQC2.Button {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Close")
+                text: KI18n.i18nc("@action", "Close")
                 onClicked: modalTopDrawer.close()
             }
         }
@@ -116,11 +117,11 @@ KG.GalleryScrollablePage {
             KC.SelectableLabel {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: qsTr("An inline top drawer covers the whole application width but lets the uncovered pieces to still be interacted with.")
+                text: KI18n.i18nc("@label", "An inline top drawer covers the whole application width but lets the uncovered pieces to still be interacted with.")
             }
             QQC2.Button {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Close")
+                text: KI18n.i18nc("@action", "Close")
                 onClicked: inlineTopDrawer.close()
             }
         }
@@ -130,33 +131,33 @@ KG.GalleryScrollablePage {
         spacing: Platform.Units.smallSpacing
 
         QQC2.Button {
-            text: qsTr("Left Global Drawer")
+            text: KI18n.i18nc("@action", "Left Global Drawer")
             Layout.alignment: Qt.AlignHCenter
             onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).globalDrawer.open()
         }
         QQC2.Button {
-            text: qsTr("Right Context Drawer")
+            text: KI18n.i18nc("@action", "Right Context Drawer")
             Layout.alignment: Qt.AlignHCenter
             visible: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).contextDrawer
             onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).contextDrawer.open()
         }
         QQC2.Button {
-            text: qsTr("Modal Bottom Drawer")
+            text: KI18n.i18nc("@action", "Modal Bottom Drawer")
             Layout.alignment: Qt.AlignHCenter
             onClicked: modalBottomDrawer.open()
         }
         QQC2.Button {
-            text: "Inline Bottom Drawer"
+            text: KI18n.i18nc("@action", "Inline Bottom Drawer")
             Layout.alignment: Qt.AlignHCenter
             onClicked: inlineBottomDrawer.open()
         }
         QQC2.Button {
-            text: qsTr("Modal Top Drawer")
+            text: KI18n.i18nc("@action", "Modal Top Drawer")
             Layout.alignment: Qt.AlignHCenter
             onClicked: modalTopDrawer.open()
         }
         QQC2.Button {
-            text: "Inline Top Drawer"
+            text: KI18n.i18nc("@action", "Inline Top Drawer")
             Layout.alignment: Qt.AlignHCenter
             onClicked: inlineTopDrawer.open()
         }

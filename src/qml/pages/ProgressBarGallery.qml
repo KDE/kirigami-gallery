@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -34,23 +35,6 @@ KG.GalleryScrollablePage {
     id: root
 
     KL.ColumnView.fillWidth: true
-
-    actions: [
-        KC.Action {
-            icon.name: "document-edit"
-            text: "Main Action Text"
-            onTriggered: {
-                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Main action triggered");
-            }
-        },
-        KC.Action {
-            icon.name: "folder-sync"
-            text: "Right Action Text"
-            onTriggered: {
-                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
-            }
-        }
-    ]
 
     ColumnLayout {
         GridLayout {
@@ -63,7 +47,7 @@ KG.GalleryScrollablePage {
             columns: 2
 
             QQC2.Label {
-                text: "Determinate:"
+                text: KI18n.i18nc("@label", "Determinate:")
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.ProgressBar {
@@ -87,7 +71,7 @@ KG.GalleryScrollablePage {
                 }
             }
             QQC2.Label {
-                text: "Indeterminate:"
+                text: KI18n.i18nc("@label", "Indeterminate:")
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.ProgressBar {
@@ -97,21 +81,21 @@ KG.GalleryScrollablePage {
                 Layout.maximumWidth: Platform.Units.gridUnit * 10
             }
             QQC2.Label {
-                text: "Busy indicator:"
+                text: KI18n.i18nc("@label", "Busy indicator:")
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.BusyIndicator {
 
             }
             QQC2.Label {
-                text: "Inactive indicator:"
+                text: KI18n.i18nc("@label", "Inactive indicator:")
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.BusyIndicator {
                 running: false
             }
             QQC2.Label {
-                text: "Custom size:"
+                text: KI18n.i18nc("@label", "Custom size:")
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.BusyIndicator {

@@ -78,7 +78,7 @@ ecm_add_qml_module(kirigami2gallery GENERATE_PLUGIN_SOURCE
         img/banner.jpg
 )
 
-target_link_libraries(kirigami2gallery PRIVATE Qt::Core Qt::Qml Qt::Quick Qt::Svg Qt::QuickControls2 KF6::Kirigami KF6::ItemModels KF6::CoreAddons KF6::I18n KF6::ColorScheme)
+target_link_libraries(kirigami2gallery PRIVATE Qt::Core Qt::Qml Qt::Quick Qt::Svg Qt::QuickControls2 KF6::Kirigami KF6::ItemModels KF6::CoreAddons KF6::I18n KF6::I18nQml KF6::ColorScheme)
 
 if (ANDROID)
     kirigami_package_breeze_icons(ICONS applications-graphics view-list-icons folder-sync view-list-details configure document-edit dialog-information dialog-positive dialog-warning dialog-error dialog-cancel document-decrypt system-run mail-reply-sender bookmarks folder media-record-symbolic add-placemark address-book-new-symbolic view-right-new view-right-close documentinfo go-home)

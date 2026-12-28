@@ -9,10 +9,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import QtQuick.Effects
 
-import org.kde.kirigami.platform as Platform
-import org.kde.kirigami.primitives as Primitives
+import org.kde.ki18n
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.dialogs as KD
 
@@ -49,7 +47,7 @@ KC.ScrollablePage {
             text: root.title
         }
         QQC2.ToolButton {
-            text: "Info"
+            text: KI18n.i18nc("@action: open the information dialog for the page", "Info")
             icon.name: "documentinfo"
             display: QQC2.ToolButton.IconOnly
 

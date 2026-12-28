@@ -20,9 +20,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -60,19 +60,19 @@ KG.GalleryScrollablePage {
     function setName(id: int): string {
         switch (id) {
         case Platform.Theme.View:
-            return "Theme.View";
+            return KI18n.i18nc("@title", "Theme.View");
         case Platform.Theme.Window:
-            return "Theme.Window";
+            return KI18n.i18nc("@title", "Theme.Window");
         case Platform.Theme.Button:
-            return "Theme.Button";
+            return KI18n.i18nc("@title", "Theme.Button");
         case Platform.Theme.Selection:
-            return "Theme.Selection";
+            return KI18n.i18nc("@title", "Theme.Selection");
         case Platform.Theme.Tooltip:
-            return "Theme.Tooltip";
+            return KI18n.i18nc("@title", "Theme.Tooltip");
         case Platform.Theme.Complementary:
-            return "Theme.Complementary";
+            return KI18n.i18nc("@title", "Theme.Complementary");
         case Platform.Theme.Header:
-            return "Theme.Header";
+            return KI18n.i18nc("@title", "Theme.Header");
         }
     }
 
@@ -84,7 +84,7 @@ KG.GalleryScrollablePage {
 
     Column {
         KC.Heading {
-            text: "Colors by Theme.colorSet"
+            text: KI18n.i18nc("@title", "Colors by Theme.colorSet")
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             bottomPadding: Platform.Units.largeSpacing

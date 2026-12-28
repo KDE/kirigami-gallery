@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -34,13 +35,13 @@ KC.OverlayDrawer {
     contentItem: KL.HeaderFooterLayout {
         header: KC.AbstractApplicationHeader {
             contentItem: KC.Heading {
-                text: "Tools"
+                text: KI18n.i18nc("@title", "Tools")
                 elide: Text.ElideRight
             }
         }
         contentItem: Forms.Form {
             Forms.FormGroup {
-                title: "Color Scheme"
+                title: KI18n.i18nc("@title", "Color Scheme")
                 implicitWidth: Platform.Units.gridUnit * 10
                 Forms.FormEntry {
                     contentItem: QQC2.ComboBox {
@@ -54,28 +55,28 @@ KC.OverlayDrawer {
                 }
             }
             Forms.FormGroup {
-                title: "Layout Direction"
+                title: KI18n.i18nc("@title", "Layout Direction")
                 implicitWidth: Platform.Units.gridUnit * 10
                 Forms.FormEntry {
                     contentItem: QQC2.RadioButton {
-                        text: "Left to Right"
+                        text: KI18n.i18nc("@option: left to right layout direction", "Left to Right")
                         checked: Application.layoutDirection === Qt.LeftToRight
                         onClicked: toolHelper.setLayoutDirection(Qt.LeftToRight)
                     }
                 }
                 Forms.FormEntry {
                     contentItem: QQC2.RadioButton {
-                        text: "Right to left"
+                        text: KI18n.i18nc("@option: right to left layout direction", "Right to left")
                         checked: Application.layoutDirection === Qt.RightToLeft
                         onClicked: toolHelper.setLayoutDirection(Qt.RightToLeft)
                     }
                 }
             }
             Forms.FormGroup {
-                title: "Focus"
+                title: KI18n.i18nc("@title", "Focus")
                 implicitWidth: Platform.Units.gridUnit * 10
                 Forms.FormEntry {
-                    title: "Currently focussed item:"
+                    title: KI18n.i18nc("@label", "Currently focussed item:")
                     contentItem: QQC2.Label {
                         Layout.fillWidth: true
                         text: toolHelper.idForObject(root.window.activeFocusControl)

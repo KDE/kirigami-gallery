@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.layouts as KL
@@ -41,7 +42,7 @@ KG.GalleryScrollablePage {
         implicitWidth: Platform.Units.gridUnit * 16
         implicitHeight: Platform.Units.gridUnit * 16
         standardButtons: QQC2.Dialog.Close
-        title: qsTr("Checkable List Items")
+        title: KI18n.i18nc("@title", "Checkable List Items")
 
         contentItem: QQC2.ScrollView {
             ListView {
@@ -51,7 +52,7 @@ KG.GalleryScrollablePage {
                     required property int index
 
                     width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
-                    text: qsTr("Delegate %1").arg(index + 1)
+                    text: KI18n.i18nc("@option", "Delegate %1", index + 1)
                 }
             }
         }
@@ -63,7 +64,7 @@ KG.GalleryScrollablePage {
         implicitWidth: Platform.Units.gridUnit * 16
         implicitHeight: Platform.Units.gridUnit * 16
         standardButtons: QQC2.Dialog.Close
-        title: qsTr("Radio List Items")
+        title: KI18n.i18nc("@title", "Radio List Items")
 
         contentItem: QQC2.ScrollView {
             ListView {
@@ -73,7 +74,7 @@ KG.GalleryScrollablePage {
                     required property int index
 
                     width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
-                    text: qsTr("Delegate %1").arg(index + 1)
+                    text: KI18n.i18nc("@option", "Delegate %1", index + 1)
                 }
             }
         }
@@ -85,7 +86,7 @@ KG.GalleryScrollablePage {
         implicitWidth: Platform.Units.gridUnit * 16
         implicitHeight: Platform.Units.gridUnit * 16
         standardButtons: QQC2.Dialog.Close
-        title: qsTr("Radio List Items")
+        title: KI18n.i18nc("@title", "Radio List Items")
 
         contentItem: QQC2.ScrollView {
             ListView {
@@ -95,7 +96,7 @@ KG.GalleryScrollablePage {
                     required property int index
 
                     width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
-                    text: qsTr("Delegate %1").arg(index + 1)
+                    text: KI18n.i18nc("@option", "Delegate %1", index + 1)
                 }
             }
         }
@@ -103,55 +104,53 @@ KG.GalleryScrollablePage {
 
     KL.FormLayout {
         Item {
-            KL.FormData.label: qsTr("Checkboxes")
+            KL.FormData.label: KI18n.i18nc("@title", "Checkboxes")
             KL.FormData.isSection: true
         }
         QQC2.CheckBox {
-            text: qsTr("Item selected")
+            text: KI18n.i18nc("@option", "Item selected")
             checked: true
         }
         QQC2.CheckBox {
-            text: qsTr("Item not selected")
+            text: KI18n.i18nc("@option", "Item not selected")
             checked: false
         }
         QQC2.Button {
-            text: qsTr("Checkable List View")
+            text: KI18n.i18nc("@option", "Checkable List View")
             onClicked: checkListDialog.open()
         }
 
         Primitives.Separator {
             KL.FormData.isSection: true
-            KL.FormData.label: qsTr("Radio buttons")
+            KL.FormData.label: KI18n.i18nc("@title", "Radio buttons")
         }
-        ColumnLayout {
-            QQC2.RadioButton {
-                text: qsTr("Item selected")
-                checked: true
-            }
-            QQC2.RadioButton {
-                text: qsTr("Item not selected")
-                checked: false
-            }
+        QQC2.RadioButton {
+            text: KI18n.i18nc("@option", "Item selected")
+            checked: true
+        }
+        QQC2.RadioButton {
+            text: KI18n.i18nc("@option", "Item not selected")
+            checked: false
         }
         QQC2.Button {
-            text: qsTr("Radio List View")
+            text: KI18n.i18nc("@option", "Radio List View")
             onClicked: radioListDialog.open()
         }
 
         Primitives.Separator {
             KL.FormData.isSection: true
-            KL.FormData.label: qsTr("Switches")
+            KL.FormData.label: KI18n.i18nc("@title", "Switches")
         }
         QQC2.Switch {
-            text: qsTr("Item selected")
+            text: KI18n.i18nc("@option", "Item selected")
             checked: true
         }
         QQC2.Switch {
-            text: qsTr("Item not selected")
+            text: KI18n.i18nc("@option", "Item not selected")
             checked: false
         }
         QQC2.Button {
-            text: qsTr("Switch List View")
+            text: KI18n.i18nc("@option", "Switch List View")
             onClicked: switchListDialog.open()
         }
     }

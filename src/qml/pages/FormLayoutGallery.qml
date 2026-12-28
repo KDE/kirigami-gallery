@@ -11,6 +11,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.layouts as KL
 
@@ -29,69 +30,69 @@ KG.GalleryScrollablePage {
 
             twinFormLayouts: layout2
             QQC2.TextField {
-                KL.FormData.label: "Label:"
+                KL.FormData.label: KI18n.i18nc("@label", "Label:")
             }
             QQC2.TextField {
             }
             QQC2.TextField {
-                KL.FormData.label:"Lo&nger label:"
+                KL.FormData.label: KI18n.i18nc("@label", "Lo&nger label:")
             }
             Primitives.Separator {
                 KL.FormData.isSection: true
             }
             QQC2.TextField {
-                KL.FormData.label: "After separator:"
+                KL.FormData.label: KI18n.i18nc("@label", "After separator:")
             }
             QQC2.ComboBox {
-                KL.FormData.label: "Combo:"
-                model: ["First", "Second", "Third"]
+                KL.FormData.label: KI18n.i18nc("@label", "Combo:")
+                model: [KI18n.i18nc("@option", "First"), KI18n.i18nc("@option", "Second"), KI18n.i18nc("@option", "Third")]
             }
             QQC2.CheckBox {
                 checked: true
-                text: "Option"
+                text: KI18n.i18nc("@option", "Option")
             }
             Primitives.Separator {
                 KL.FormData.isSection: true
-                KL.FormData.label: "Section title"
+                KL.FormData.label: KI18n.i18nc("@title", "Section title")
             }
             QQC2.TextField {
-                KL.FormData.label: "Label:"
+                KL.FormData.label: KI18n.i18nc("@label", "Label:")
             }
             Item {
                 KL.FormData.isSection: true
             }
             QQC2.TextField {
-                KL.FormData.label: "Section without line:"
+                KL.FormData.label: KI18n.i18nc("@label", "Section without line:")
             }
             QQC2.Button {
-                text: qsTr("Expanding Button")
+                text: KI18n.i18nc("@action", "Expanding Button")
                 Layout.fillWidth: true
             }
             Item {
                 KL.FormData.isSection: true
-                KL.FormData.label: "Section with title without line"
+                KL.FormData.label: KI18n.i18nc("@title", "Section with title without line")
             }
             QQC2.TextField {
-                KL.FormData.label: "Title:"
+                KL.FormData.label: KI18n.i18nc("@label", "Title:")
             }
             ColumnLayout {
                 Layout.rowSpan: 3
-                KL.FormData.label: "Label for radios:"
+                KL.FormData.label: KI18n.i18nc("@label", "Label for radios:")
                 KL.FormData.buddyFor: firstRadio
                 QQC2.RadioButton {
                     id: firstRadio
                     checked: true
-                    text: "One"
+                    text: KI18n.i18nc("@option", "One")
                 }
                 QQC2.RadioButton {
-                    text: "Two"
+                    text: KI18n.i18nc("@option", "Two")
                 }
                 QQC2.RadioButton {
-                    text: "Three"
+                    text: KI18n.i18nc("@option", "Three")
                 }
             }
             QQC2.Button {
-                text: item ? "Remove Field" : "Add Field"
+                text: item ? KI18n.i18nc("@action", "Remove Field") : KI18n.i18nc("@action", "Add Field")
                 property QQC2.TextField item
                 onClicked: {
                     if (item) {
@@ -103,7 +104,7 @@ KG.GalleryScrollablePage {
                 Component {
                     id: dyncomponent
                     QQC2.TextField {
-                        KL.FormData.label: "Generated Title:"
+                        KL.FormData.label: KI18n.i18nc("@label", "Generated Title:")
                     }
                 }
             }
@@ -113,7 +114,7 @@ KG.GalleryScrollablePage {
             Layout.fillWidth: true
             twinFormLayouts: layout
             QQC2.TextField {
-                KL.FormData.label: qsTr("Twin Layout:")
+                KL.FormData.label: KI18n.i18nc("@label", "Twin Layout:")
             }
         }
     }

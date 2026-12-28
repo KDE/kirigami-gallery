@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.controls as KC
@@ -61,7 +62,7 @@ KG.GalleryScrollablePage {
                 ColumnLayout {
                     KC.Heading {
                         level: 2
-                        text: qsTr("Product ") + delegate.index
+                        text: KI18n.i18nc("@title", "Product ") + delegate.index
                     }
                     Primitives.Separator {
                         Layout.fillWidth: true
@@ -69,14 +70,14 @@ KG.GalleryScrollablePage {
                     KC.SelectableLabel {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        text: qsTr("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan.")
+                        text: KI18n.i18nc("@label", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan.")
                     }
                 }
                 QQC2.Button {
                     Layout.alignment: Qt.AlignRight|Qt.AlignVCenter
                     Layout.columnSpan: 2
-                    text: qsTr("Install")
-                    onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Install for Product " + delegate.index + " clicked");
+                    text: KI18n.i18nc("@button", "Install")
+                    onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Install for Product %1 clicked", delegate.index));
                 }
             }
         }

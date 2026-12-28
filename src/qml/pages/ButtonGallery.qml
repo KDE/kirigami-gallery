@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -38,49 +39,49 @@ KG.GalleryScrollablePage {
         KC.Action {
             id: mainAction
             icon.name: sheet.opened ? "dialog-cancel" : "document-edit"
-            text: "Main Action Text"
+            text: KI18n.i18nc("@action", "Main Action Text")
             checkable: true
             checked: sheet.opened
             shortcut: "Alt+S"
         },
         KC.Action {
             icon.name: "go-previous"
-            text: "Left Action Text"
+            text: KI18n.i18nc("@action", "Left Action Text")
             onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis.")
         },
         KC.Action {
             icon.name: "go-next"
-            text: "Right Action Text"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
+            text: KI18n.i18nc("@action", "Right Action Text")
+            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Right action triggered"))
         },
         KC.Action {
-            text:"Action Parent Expandible"
+            text: KI18n.i18nc("@action", "Action Parent Expandible")
             icon.name: "bookmarks"
             expandible: true
             KC.Action {
-                text: "Sub action 1"
+                text: KI18n.i18nc("@action", "Sub action 1")
             }
             KC.Action {
-                text: "Sub action 1"
+                text: KI18n.i18nc("@action", "Sub action 2")
             }
         },
         KC.Action {
-            text:"Action Parent"
+            text: KI18n.i18nc("@action", "Action Parent")
             icon.name: "bookmarks"
             KC.Action {
-                text: "Sub action 1"
+                text: KI18n.i18nc("@action", "Sub action 1")
             }
             KC.Action {
-                text: "Sub action 1"
+                text: KI18n.i18nc("@action", "Sub action 2")
             }
         },
         KC.Action {
-            text:"Disabled Action"
+            text: KI18n.i18nc("@action", "Disabled Action")
             icon.name: "folder"
             enabled: false
         },
         KC.Action {
-            text: "Action for Sheet"
+            text: KI18n.i18nc("@action", "Action for Sheet")
             visible: sheet.opened
         }
     ]
@@ -102,19 +103,19 @@ KG.GalleryScrollablePage {
         edge: Qt.BottomEdge
         contentItem: ColumnLayout {
             QQC2.Button {
-                text: "Button1"
-                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Button 1 clicked")
+                text: KI18n.i18nc("@action", "Button1")
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Button 1 clicked"))
             }
             QQC2.Button {
-                text: "Button2"
-                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Button 2 clicked")
+                text: KI18n.i18nc("@action", "Button2")
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Button 2 clicked"))
             }
             Item {
                 Layout.minimumHeight: Platform.Units.gridUnit * 4
             }
             QQC2.Button {
-                text: "Button3"
-                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Button 3 clicked")
+                text: KI18n.i18nc("@action", "Button3")
+                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Button 3 clicked"))
             }
         }
     }
@@ -123,11 +124,11 @@ KG.GalleryScrollablePage {
         id: sheet
         width: parent.width
         header: KC.Heading {
-            text: "Title"
+            text: KI18n.i18nc("@title", "Title")
         }
         footer: RowLayout {
             QQC2.Label {
-                text: "Footer:"
+                text: KI18n.i18nc("@label", "Footer:")
             }
             QQC2.TextField {
                 Layout.fillWidth: true
@@ -158,7 +159,7 @@ KG.GalleryScrollablePage {
     Etiam sapien leo, venenatis eget justo at, pellentesque mollis tellus. Fusce consequat ullamcorper vulputate. Duis tellus nisi, dictum ut augue non, elementum congue ligula. Fusce in vehicula arcu. Nulla facilisi. Quisque a convallis sapien. Aenean pellentesque convallis egestas. Phasellus rhoncus, nulla in tempor maximus, arcu ex venenatis diam, sit amet egestas mi dolor non ante.`
             }
             QQC2.Button {
-                text: "Close"
+                text: KI18n.i18nc("@action", "Close")
                 Layout.alignment: Qt.AlignHCenter
                 onClicked: sheet.close()
             }
@@ -184,54 +185,55 @@ KG.GalleryScrollablePage {
             }
         }
         QQC2.Button {
-            text: "Open &Bottom drawer"
+            text: KI18n.i18nc("@action", "Open &Bottom drawer")
             Layout.alignment: Qt.AlignHCenter
             onClicked: bottomDrawer.open()
         }
         QQC2.Button {
-            text: "Open Sheet"
+            text: KI18n.i18nc("@action", "Open Sheet")
             Layout.alignment: Qt.AlignHCenter
             onClicked: sheet.open()
         }
         QQC2.Button {
-            text: "Toggle Action Button"
+            text: KI18n.i18nc("@action", "Toggle Action Button")
             Layout.alignment: Qt.AlignHCenter
             onClicked: mainAction.visible = !mainAction.visible;
         }
         QQC2.Button {
-            text: "Show Passive Notification"
+            text: KI18n.i18nc("@action", "Show Passive Notification")
             Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("This is a passive message", 3000);
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "This is a passive message"), 3000);
         }
         QQC2.Button {
-            text: "Passive Notification Action"
+            text: KI18n.i18nc("@action", "Passive Notification Action")
             Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("This is a passive message", "long", "Action", function() {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Passive notification action clicked")});
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "This is a passive message"), "long", "Action", function() {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "Passive notification action clicked"))});
         }
         QQC2.ToolButton {
-            text: "Toggle controls"
+            text: KI18n.i18nc("@action", "Toggle controls")
             checkable: true
             checked: true
             Layout.alignment: Qt.AlignHCenter
             onCheckedChanged: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).controlsVisible = checked
         }
         QQC2.Button {
-            text: "Disabled Button"
+            text: KI18n.i18nc("@action", "Disabled Button")
             enabled: false
             Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("clicked")
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1: clicked", text))
         }
         QQC2.ToolButton {
-            text: "Tool Button"
+            id: tButton
+            text: KI18n.i18nc("@action", "Tool Button")
             icon.name: "go-next"
             Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(text + " clicked")
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1: clicked", text))
         }
         QQC2.ToolButton {
-            text: "Tool Button non flat"
+            text: KI18n.i18nc("@action", "Tool Button non flat")
             flat: false
             Layout.alignment: Qt.AlignHCenter
-            onClicked: {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(text + " clicked")
+            onClicked: {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1: clicked", text))
                 print(KL.PageStack.pageStack)
             }
         }

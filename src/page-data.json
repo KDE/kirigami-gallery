@@ -111,7 +111,7 @@
     "LayersGallery": {
         "title": "Layers Gallery",
         "imageUrl":"layers.svg",
-        "category":"Popups and Overlays",
+        "category":"Pages",
         "sourceUrl": "https://invent.kde.org/sdk/kirigami-gallery/-/blob/master/src/data/contents/ui/gallery/LayersGallery.qml",
         "apiUrl": "https://api.kde.org/qml-org-kde-kirigami-pagerow.html"
     },

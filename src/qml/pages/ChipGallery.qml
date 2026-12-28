@@ -23,6 +23,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -42,7 +43,7 @@ KG.GalleryScrollablePage {
             Layout.fillWidth: true
 
             Item {
-                KL.FormData.label: qsTr("Closable Chips")
+                KL.FormData.label: KI18n.i18nc("@title", "Closable Chips")
                 KL.FormData.isSection: true
             }
 
@@ -55,12 +56,13 @@ KG.GalleryScrollablePage {
                 Repeater {
                     model: ListModel {
                         id: closableChips
-
-                        ListElement { text: "One"}
-                        ListElement { text: "Two"}
-                        ListElement { text: "Three"}
-                        ListElement { text: "Four"}
-                        ListElement { text: "Five"}
+                        Component.onCompleted: {
+                            append({ text: KI18n.i18nc("@action", "One")});
+                            append({ text: KI18n.i18nc("@action", "Two")});
+                            append({ text: KI18n.i18nc("@action", "Three")});
+                            append({ text: KI18n.i18nc("@action", "Four")});
+                            append({ text: KI18n.i18nc("@action", "Five")});
+                        }
                     }
 
                     KC.Chip {
@@ -75,7 +77,7 @@ KG.GalleryScrollablePage {
             }
 
             Item {
-                KL.FormData.label: qsTr("Informative Chips")
+                KL.FormData.label: KI18n.i18nc("@title", "Informative Chips")
                 KL.FormData.isSection: true
             }
 
@@ -88,15 +90,16 @@ KG.GalleryScrollablePage {
                 Repeater {
                     model: ListModel {
                         id: informativeChips
-
-                        ListElement { text: "Info One"}
-                        ListElement { text: "Another Info"}
-                        ListElement { text: "Info Two"}
-                        ListElement { text: "Short"}
-                        ListElement { text: "Info Three"}
-                        ListElement { text: "Very Long Information Four"}
-                        ListElement { text: "Info Five"}
-                        ListElement { text: "Medium Info Six"}
+                        Component.onCompleted: {
+                            append({ text: KI18n.i18nc("@action", "Info One")});
+                            append({ text: KI18n.i18nc("@action", "Another Info")});
+                            append({ text: KI18n.i18nc("@action", "Info Two")});
+                            append({ text: KI18n.i18nc("@action", "Short")});
+                            append({ text: KI18n.i18nc("@action", "Info Three")});
+                            append({ text: KI18n.i18nc("@action", "Very Long Information Four")});
+                            append({ text: KI18n.i18nc("@action", "Info Five")});
+                            append({ text: KI18n.i18nc("@action", "Medium Info Six")});
+                        }
                     }
 
                     KC.Chip {
@@ -114,7 +117,7 @@ KG.GalleryScrollablePage {
             }
 
             Item {
-                KL.FormData.label: qsTr("Checkable Chips")
+                KL.FormData.label: KI18n.i18nc("@title", "Checkable Chips")
                 KL.FormData.isSection: true
             }
 
@@ -125,12 +128,13 @@ KG.GalleryScrollablePage {
                 Repeater {
                     model: ListModel {
                         id: checkableChips
-
-                        ListElement { text: "Option One"}
-                        ListElement { text: "Option Two"}
-                        ListElement { text: "Another Option"}
-                        ListElement { text: "The Longest Option"}
-                        ListElement { text: "Option Three"}
+                        Component.onCompleted: {
+                            append({ text: KI18n.i18nc("@action", "Option One")});
+                            append({ text: KI18n.i18nc("@action", "Option Two")});
+                            append({ text: KI18n.i18nc("@action", "Another Option")});
+                            append({ text: KI18n.i18nc("@action", "The Longest Option")});
+                            append({ text: KI18n.i18nc("@action", "Option Three")});
+                        }
                     }
 
                     KC.Chip {

@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -34,51 +35,27 @@ KG.GalleryScrollablePage {
 
     KL.ColumnView.fillWidth: true
 
-    actions: [
-        KC.Action {
-            icon.name: "document-edit"
-            text: "Main Action Text"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action button in buttons page clicked")
-        },
-        KC.Action {
-            icon.name: "go-previous"
-            text: "Left Action Text"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
-        },
-        KC.Action {
-            text: "Action 1"
-            icon.name: "go-next"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 1 clicked")
-        },
-        KC.Action {
-            text: "Action 2"
-            icon.name: "folder"
-            enabled: false
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 2 clicked")
-        }
-    ]
-
     ColumnLayout {
         spacing: Platform.Units.smallSpacing
 
         KC.SelectableLabel {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
-            text: "This page is used to test multiple layers: it will cover all the columns"
+            text: KI18n.i18nc("@label", "This page is used to test multiple layers: it will cover all the columns")
         }
 
         QQC2.Button {
-            text: "Push A New Layer"
+            text: KI18n.i18nc("@action", "Push A New Layer")
             Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).layers.push(Qt.resolvedUrl("LayersGallery.qml"));
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack.layers.push(Qt.resolvedUrl("LayersGallery.qml"));
         }
         QQC2.Button {
-            text: "Pop A Layer"
+            text: KI18n.i18nc("@action", "Pop A Layer")
             Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.KL.PageStack.pageStack as KC.PageRow).layers.pop();
+            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack.layers.pop();
         }
         QQC2.Button {
-            text: "Toggle header"
+            text: KI18n.i18nc("@action", "Toggle header")
             Layout.alignment: Qt.AlignHCenter
             onClicked: {
                 if (root.globalToolBarStyle == KC.ApplicationHeaderStyle.None) {

@@ -24,6 +24,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Window
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -46,66 +47,66 @@ KG.GalleryPage {
 
         KC.Heading {
             id: h1
-            text: qsTr("Heading 1")
+            text: KI18n.i18nc("@title", "Heading 1")
             Layout.columnSpan: 2
             level: 1
         }
         KC.SelectableLabel {
-            text: qsTr("%1 points").arg(h1.font.pointSize)
+            text: KI18n.i18nc("@label", "%1 points", h1.font.pointSize)
             Layout.columnSpan: 2
         }
         KC.Heading {
             id: h2
-            text: qsTr("Heading 2")
+            text: KI18n.i18nc("@title", "Heading 2")
             Layout.columnSpan: 2
             level: 2
         }
         KC.SelectableLabel {
-            text: qsTr("%1 points").arg(h2.font.pointSize)
+            text: KI18n.i18nc("@label", "%1 points", h2.font.pointSize)
             Layout.columnSpan: 2
         }
         KC.Heading {
             id: h3
-            text: qsTr("Heading 3")
+            text: KI18n.i18nc("@title", "Heading 3")
             Layout.columnSpan: 2
             level: 3
         }
         KC.SelectableLabel {
-            text: qsTr("%1 points").arg(h3.font.pointSize)
+            text: KI18n.i18nc("@label", "%1 points", h3.font.pointSize)
             Layout.columnSpan: 2
         }
         KC.Heading {
             id: h4
-            text: qsTr("Heading 4")
+            text: KI18n.i18nc("@title", "Heading 4")
             Layout.columnSpan: 2
             level: 4
         }
         KC.SelectableLabel {
-            text: qsTr("%1 points").arg(h4.font.pointSize)
+            text: KI18n.i18nc("@label", "%1 points", h4.font.pointSize)
             Layout.columnSpan: 2
         }
         KC.Heading {
-            text: "Font Metrics"
+            text: KI18n.i18nc("@title", "Font Metrics")
             level: 2
             Layout.columnSpan: 2
         }
 
         QQC2.Label {
-            text: "FontMetrics pointSize:"
+            text: KI18n.i18nc("@label", "FontMetrics pointSize:")
         }
         KC.SelectableLabel {
             text: fontMetrics.font.pointSize
         }
 
         QQC2.Label {
-            text: "FontMetrics pixelSize:"
+            text: KI18n.i18nc("@label", "FontMetrics pixelSize:")
         }
         KC.SelectableLabel {
             text: Number(fontMetrics.font.pixelSize).toFixed(2)
         }
 
         QQC2.Label {
-            text: "Height of default font:"
+            text: KI18n.i18nc("@label", "Height of default font:")
         }
         KC.SelectableLabel {
             text: Number(font.pixelSize / Screen.pixelDensity).toFixed(2) + "mm"
@@ -113,54 +114,54 @@ KG.GalleryPage {
 
 
         KC.Heading {
-            text: "Screen"
+            text: KI18n.i18nc("@title", "Screen")
             Layout.columnSpan: 2
             level: 2
         }
 
         QQC2.Label {
-            text: "Geometry (pixels):"
+            text: KI18n.i18nc("@label", "Geometry (pixels):")
         }
         KC.SelectableLabel {
             text: root.width + "x" + root.height
         }
 
         QQC2.Label {
-            text: "Geometry (gridUnits):"
+            text: KI18n.i18nc("@label", "Geometry (gridUnits):")
         }
         KC.SelectableLabel {
             text: Math.round(root.width / Platform.Units.gridUnit) + "x" + Math.round(root.height / Platform.Units.gridUnit)
         }
 
         QQC2.Label {
-            text: "Units.gridUnit:"
+            text: KI18n.i18nc("@label", "Units.gridUnit:")
         }
         KC.SelectableLabel {
             text: Platform.Units.gridUnit
         }
 
         QQC2.Label {
-            text: "Screen.devicePixelRatio:"
+            text: KI18n.i18nc("@label", "Screen.devicePixelRatio:")
         }
         KC.SelectableLabel {
             text: Screen.devicePixelRatio
         }
 
         KC.Heading {
-            text: "Sizes"
+            text: KI18n.i18nc("@title", "Sizes")
             Layout.columnSpan: 2
             level: 2
         }
 
         QQC2.Label {
-            text: "Pixel density:"
+            text: KI18n.i18nc("@label", "Pixel density:")
         }
         KC.SelectableLabel {
             text: Number(Screen.pixelDensity).toFixed(2)
         }
 
         QQC2.Label {
-            text: "2cm x 2cm square:"
+            text: KI18n.i18nc("@label", "2cm x 2cm square:")
         }
         Rectangle {
             implicitWidth: Math.round(Screen.pixelDensity * 20)

@@ -25,6 +25,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.controls as KC
@@ -45,7 +46,7 @@ KG.GalleryScrollablePage {
 
             visible: true
 
-            text: qsTr("This is an informational inline message (the default type). Use it for example to announce a result or provide commentary.")
+            text: KI18n.i18nc("@info", "This is an informational inline message (the default type). Use it for example to announce a result or provide commentary.")
         }
 
         KC.InlineMessage {
@@ -55,7 +56,7 @@ KG.GalleryScrollablePage {
 
             type: KC.MessageType.Positive
 
-            text: qsTr("This is a positive inline message. Use it for example to announce a successful result or the successful completion of a procedure.")
+            text: KI18n.i18nc("@info", "This is a positive inline message. Use it for example to announce a successful result or the successful completion of a procedure.")
         }
 
         KC.InlineMessage {
@@ -65,7 +66,7 @@ KG.GalleryScrollablePage {
 
             type: KC.MessageType.Warning
 
-            text: qsTr("This is a warning inline message. Use it for example to provide critical guidance or warn about something that is not going to work.")
+            text: KI18n.i18nc("@info", "This is a warning inline message. Use it for example to provide critical guidance or warn about something that is not going to work.")
         }
 
         KC.InlineMessage {
@@ -75,7 +76,7 @@ KG.GalleryScrollablePage {
 
             type: KC.MessageType.Error
 
-            text: qsTr("This is an error inline message. Use it for example to announce something has gone wrong or that input will not be accepted.")
+            text: KI18n.i18nc("@info", "This is an error inline message. Use it for example to announce something has gone wrong or that input will not be accepted.")
         }
 
         Primitives.Separator {
@@ -89,7 +90,7 @@ KG.GalleryScrollablePage {
 
             icon.source: "system-run"
 
-            text: qsTr("Inline messages can optionally have a custom icon set.")
+            text: KI18n.i18nc("@info", "Inline messages can optionally have a custom icon set.")
         }
 
         KC.InlineMessage {
@@ -97,7 +98,7 @@ KG.GalleryScrollablePage {
 
             visible: true
 
-            text: qsTr("You can use rich text in inline messages and optionally handle clicks on links (opens in browser): <a href=\"https://www.kde.org\">https://www.kde.org/<a/>")
+            text: KI18n.i18nc("@info", "You can use rich text in inline messages and optionally handle clicks on links (opens in browser): <a href=\"https://www.kde.org\">https://www.kde.org/<a/>")
 
             onLinkActivated: link => Qt.openUrlExternally(link)
         }
@@ -109,7 +110,7 @@ KG.GalleryScrollablePage {
 
             showCloseButton: true
 
-            text: qsTr("Inline messages can have an optional close button.")
+            text: KI18n.i18nc("@info", "Inline messages can have an optional close button.")
         }
 
         KC.InlineMessage {
@@ -119,7 +120,7 @@ KG.GalleryScrollablePage {
 
             visible: true
 
-            readonly property string initialText: "Inline messages can have optional actions."
+            readonly property string initialText: KI18n.i18nc("@info", "Inline messages can have optional actions.")
 
             text: initialText
 
@@ -127,17 +128,17 @@ KG.GalleryScrollablePage {
                 KC.Action {
                     enabled: actionsMessage.text == actionsMessage.initialText
 
-                    text: qsTr("Add text")
+                    text: KI18n.i18nc("@action", "Add text")
                     icon.name: "list-add"
 
                     onTriggered: {
-                        actionsMessage.text = actionsMessage.initialText + " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+                        actionsMessage.text = KI18n.i18nc("@info", "%1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", actionsMessage.initialText);
                     }
                 },
                 KC.Action {
                     enabled: actionsMessage.text != actionsMessage.initialText
 
-                    text: qsTr("Reset text")
+                    text: KI18n.i18nc("@action", "Reset text")
                     icon.name: "list-remove"
 
                     onTriggered: actionsMessage.text = actionsMessage.initialText
@@ -159,7 +160,7 @@ KG.GalleryScrollablePage {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
 
-                text: qsTr("Inline messages are initially hidden and animate when revealed. Try it!")
+                text: KI18n.i18nc("@label", "Inline messages are initially hidden and animate when revealed. Try it!")
                 wrapMode: Text.WordWrap
             }
 
@@ -168,7 +169,7 @@ KG.GalleryScrollablePage {
 
                 enabled: !toggleMessage.visible
 
-                text: qsTr("Show additional message")
+                text: KI18n.i18nc("@action", "Show additional message")
                 icon.name: "list-add"
 
                 onClicked: toggleMessage.visible = true
@@ -184,11 +185,11 @@ KG.GalleryScrollablePage {
 
             type: KC.MessageType.Warning
 
-            text: qsTr("Boo!")
+            text: KI18n.i18nc("@info", "Boo!")
 
             actions: [
                 KC.Action {
-                    text: qsTr("Shush")
+                    text: KI18n.i18nc("@action", "Shush")
                     icon.name: "dialog-cancel"
 
                     onTriggered: toggleMessage.visible = false

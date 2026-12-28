@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.controls as KC
@@ -41,13 +42,21 @@ KG.GalleryScrollablePage {
         GridLayout {
             columns: 2
             QQC2.Label {
-                text: "Page color set:"
+                text: KI18n.i18nc("@title", "Page color set:")
                 Layout.alignment: Qt.AlignRight
             }
             QQC2.ComboBox {
                 Platform.Theme.inherit: true
                 currentIndex: 1
-                model: ["View", "Window", "Button", "Selection", "Tooltip", "Complementary", "Header"]
+                model: [
+                    KI18n.i18nc("@option", "View"),
+                    KI18n.i18nc("@option", "Window"),
+                    KI18n.i18nc("@option", "Button"),
+                    KI18n.i18nc("@option", "Selection"),
+                    KI18n.i18nc("@option", "Tooltip"),
+                    KI18n.i18nc("@option", "Complementary"),
+                    KI18n.i18nc("@option", "Header")
+                ]
                 onCurrentTextChanged: root.Platform.Theme.colorSet = currentText
             }
         }
@@ -56,23 +65,22 @@ KG.GalleryScrollablePage {
             Platform.Theme.inherit: true
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
-            height: childrenRect.height
             background: Rectangle {
                 color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
-                    text: "Set inherited from parent Item"
+                    text: KI18n.i18nc("@title", "Set inherited from parent Item")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
-                    text: "Delegate1"
+                    text: KI18n.i18nc("@label", "Delegate1")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
-                    text: "Delegate2"
+                    text: KI18n.i18nc("@label", "Delegate2")
                 }
             }
         }
@@ -82,23 +90,22 @@ KG.GalleryScrollablePage {
             Platform.Theme.colorSet: Platform.Theme.Window
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
-            height: childrenRect.height
             background: Rectangle {
                 color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
-                    text: "Window Set"
+                    text: KI18n.i18nc("@title", "Window Set")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
-                    text: "Delegate1"
+                    text: KI18n.i18nc("@label", "Delegate1")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
-                    text: "Delegate2"
+                    text: KI18n.i18nc("@label", "Delegate2")
                 }
             }
         }
@@ -108,23 +115,22 @@ KG.GalleryScrollablePage {
             Platform.Theme.colorSet: Platform.Theme.View
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
-            height: childrenRect.height
             background: Rectangle {
                 color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
-                    text: "View Set"
+                    text: KI18n.i18nc("@title", "View Set")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
-                    text: "Delegate1"
+                    text: KI18n.i18nc("@label", "Delegate1")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
-                    text: "Delegate2"
+                    text: KI18n.i18nc("@label", "Delegate2")
                 }
             }
         }
@@ -134,23 +140,22 @@ KG.GalleryScrollablePage {
             Platform.Theme.colorSet: Platform.Theme.Complementary
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
-            height: childrenRect.height
             background: Rectangle {
                 color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
-                    text: "Complementary Set"
+                    text: KI18n.i18nc("@title", "Complementary Set")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     icon.name: "view-right-close"
-                    text: "Delegate1"
+                    text: KI18n.i18nc("@label", "Delegate1")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
-                    text: "Delegate2"
+                    text: KI18n.i18nc("@label", "Delegate2")
                 }
             }
         }
@@ -163,20 +168,19 @@ KG.GalleryScrollablePage {
             Platform.Theme.highlightColor: "#89e51c"
             Layout.minimumHeight: childrenRect.height
             Layout.fillWidth: true
-            height: childrenRect.height
             background: Rectangle {
                 color: Platform.Theme.backgroundColor
             }
             contentItem: ColumnLayout {
                 spacing: 0
                 QQC2.Label {
-                    text: "Window set with Custom Colors"
+                    text: KI18n.i18nc("@title", "Window set with Custom Colors")
                 }
                 KD.SubtitleDelegate {
                     Layout.fillWidth: true
                     Layout.preferredHeight: Math.max(implicitHeight, button.implicitHeight + 2 * Platform.Units.largeSpacing)
                     icon.name: "view-right-close"
-                    text: "Delegate1"
+                    text: KI18n.i18nc("@label", "Delegate1")
 
                     QQC2.Button {
                         id: button
@@ -186,7 +190,7 @@ KG.GalleryScrollablePage {
                             rightMargin: Platform.Units.largeSpacing
                         }
                         Platform.Theme.inherit: true
-                        text: "Dynamic Color Button"
+                        text: KI18n.i18nc("@action", "Dynamic Color Button")
                         icon.name: "go-next"
                     }
                 }
@@ -203,7 +207,7 @@ KG.GalleryScrollablePage {
                             rightMargin: Platform.Units.largeSpacing
                         }
                         Platform.Theme.inherit: true
-                        text: "Dynamic Color Text field"
+                        text: KI18n.i18nc("@label", "Dynamic Color Text field")
                     }
                 }
             }
@@ -212,12 +216,12 @@ KG.GalleryScrollablePage {
         QQC2.Button {
             Platform.Theme.colorSet: Platform.Theme.Button
             Platform.Theme.inherit: false
-            text: "Fixed Color Button"
+            text: KI18n.i18nc("@action", "Fixed Color Button")
             icon.name: "go-next"
         }
         QQC2.Button {
             Platform.Theme.inherit: true
-            text: "Dynamic Color Button"
+            text: KI18n.i18nc("@action", "Dynamic Color Button")
             icon.name: "go-next"
         }
         Primitives.Icon {
@@ -230,7 +234,7 @@ KG.GalleryScrollablePage {
         Flow {
             Layout.fillWidth: true
             QQC2.Label {
-                text: "RGB color for icon:"
+                text: KI18n.i18nc("@title", "RGB color for icon:")
             }
             QQC2.SpinBox{
                 id: red

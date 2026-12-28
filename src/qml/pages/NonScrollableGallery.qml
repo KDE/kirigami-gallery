@@ -22,6 +22,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -36,7 +37,7 @@ KG.GalleryPage {
     actions: [
         KC.Action {
             icon.name: sheet.opened ? "dialog-cancel-symbolic" : "document-edit-symbolic"
-            text: "Main Action Text"
+            text: KI18n.i18nc("@action", "Main Action Text")
             checkable: true
             checked: sheet.opened
             onTriggered: sheet.open();
@@ -44,17 +45,17 @@ KG.GalleryPage {
     ]
 
     header: QQC2.Button {
-        text: "bah"
+        text: KI18n.i18nc("@action", "bah")
     }
     footer: QQC2.Button {
-        text: "buh"
+        text: KI18n.i18nc("@action", "buh")
     }
     Rectangle {
         anchors.fill: parent
         color: Platform.Theme.positiveBackgroundColor
         QQC2.Label {
             anchors.centerIn: parent
-            text: "Rectangle with automatic margins"
+            text: KI18n.i18nc("@info", "Rectangle with automatic margins")
         }
     }
 

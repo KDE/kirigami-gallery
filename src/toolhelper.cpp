@@ -7,6 +7,7 @@
 #include "toolhelper.h"
 
 #include <KColorSchemeManager>
+#include <KLocalizedString>
 
 #include <QGuiApplication>
 #include <QQmlContext>
@@ -42,7 +43,7 @@ int ToolHelper::indexForCurrentColorScheme()
 QString ToolHelper::idForObject(QObject *object) const
 {
     if (object == nullptr) {
-        return u"No active focus item"_s;
+        return i18nc("As in no item in QML has active focus", "No active focus item");
     }
     const void *address = std::to_address(object);
     std::stringstream ss;

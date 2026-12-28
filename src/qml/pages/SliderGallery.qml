@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -35,27 +36,10 @@ KG.GalleryScrollablePage {
 
     KL.ColumnView.fillWidth: true
 
-    actions: [
-        KC.Action {
-            icon.name: "folder-sync"
-            text: "Left Action Text"
-            onTriggered: {
-                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
-            }
-        },
-        KC.Action {
-            icon.name: "configure"
-            text: "Right Action Text"
-            onTriggered: {
-                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
-            }
-        }
-    ]
-
     KL.FormLayout {
         id: formLayout
         QQC2.Slider {
-            KL.FormData.label: "Normal Slider:"
+            KL.FormData.label: KI18n.i18nc("@label", "Normal Slider:")
             id: normalSlider
             Layout.minimumWidth: Platform.Units.gridUnit * 15
             value: 1
@@ -63,14 +47,14 @@ KG.GalleryScrollablePage {
         }
         QQC2.Slider {
             id: disabledSlider
-            KL.FormData.label: "Disabled Slider:"
+            KL.FormData.label: KI18n.i18nc("@label", "Disabled Slider:")
             enabled: false
             Layout.minimumWidth: Platform.Units.gridUnit * 15
             value: 2
             to: 5.0
         }
         QQC2.Slider {
-            KL.FormData.label: "Slider with tickmarks:"
+            KL.FormData.label: KI18n.i18nc("@label", "Slider with tickmarks:")
             id: tickmarkSlider
             Layout.minimumWidth: Platform.Units.gridUnit * 15
             to: 5.0
@@ -78,7 +62,7 @@ KG.GalleryScrollablePage {
             value: 3
         }
         QQC2.RangeSlider {
-            KL.FormData.label: "Range Slider:"
+            KL.FormData.label: KI18n.i18nc("@label", "Range Slider:")
             id: normalRangeSlider
             Layout.minimumWidth: Platform.Units.gridUnit * 15
             to: 5.0
@@ -86,7 +70,7 @@ KG.GalleryScrollablePage {
             second.value: 4
         }
         RowLayout {
-            KL.FormData.label: "Vertical Sliders:"
+            KL.FormData.label: KI18n.i18nc("@label", "Vertical Sliders:")
             KL.FormData.labelAlignment: Qt.AlignTop
             Layout.preferredWidth: normalSlider.width
 

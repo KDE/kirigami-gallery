@@ -19,6 +19,7 @@
 
 #include "version.h"
 #include <KAboutData>
+#include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <QColor>
 #include <QIcon>
@@ -39,19 +40,23 @@
 #include <QApplication>
 #endif
 
+using namespace Qt::Literals::StringLiterals;
+
 static const auto INITIAL_STYLE = QQuickStyle::name();
 
 Q_DECL_EXPORT int main(int argc, char *argv[])
 {
-    QGuiApplication::setApplicationDisplayName(QStringLiteral("Kirigami Gallery"));
-    QGuiApplication::setDesktopFileName(QStringLiteral("org.kde.kirigami2.gallery"));
+    KLocalizedString::setApplicationDomain("kirigami-gallery"_ba);
+
+    QGuiApplication::setApplicationDisplayName(u"Kirigami Gallery"_s);
+    QGuiApplication::setDesktopFileName(u"org.kde.kirigami2.gallery"_s);
 
 // The desktop QQC2 style needs it to be a QApplication
 #ifdef Q_OS_ANDROID
     QGuiApplication app(argc, argv);
 #else
     QApplication app(argc, argv);
-    QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("kirigami-gallery")));
+    QApplication::setWindowIcon(QIcon::fromTheme("kirigami-gallery"_L1));
 #endif
 
     bool handledByQPT = INITIAL_STYLE != QQuickStyle::name();
@@ -59,55 +64,34 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 #ifdef Q_OS_ANDROID
         QQuickStyle::setStyle(QStringLiteral("Material"));
 #else
-        QQuickStyle::setStyle(QStringLiteral("org.kde.desktop"));
+        QQuickStyle::setStyle("org.kde.desktop"_L1);
 #endif
     }
 
-    KAboutData aboutData(QStringLiteral("Kirigami Gallery"),
+    KAboutData aboutData(u"Kirigami Gallery"_s,
                          xi18nc("@title", "<application>Kirigami Gallery</application>"),
                          QStringLiteral(KIRIGAMIGALLERY_VERSION_STRING),
-                         xi18nc("@title", "Gallery of Kirigami components."),
+                         i18nc("@title", "Gallery of Kirigami components."),
                          KAboutLicense::LGPL,
-                         xi18nc("@info:credit", "(c) 2013-%1 KDE Contributors", QString::number(QDate::currentDate().year())),
+                         i18nc("@info:credit", "(c) 2013-%1 KDE Contributors", QString::number(QDate::currentDate().year())),
                          QString(),
-                         QStringLiteral("https://apps.kde.org/it/kirigami2.gallery/"));
-
-    aboutData.setOrganizationDomain(QByteArray("kde.org"));
-    aboutData.setProductName(QByteArray("kirigamigallery"));
-
-    aboutData.addAuthor(xi18nc("@info:credit", "Marco Martin"),
-                        xi18nc("@info:credit", "Developer"),
-                        "",
-                        QStringLiteral("https://notmart.org"),
-                        QUrl("https://notmart.org/notmart.png"));
+                         "https://apps.kde.org/it/kirigami2.gallery/"_L1);
+    aboutData.setOrganizationDomain("kde.org"_ba);
+    aboutData.setProductName("kirigamigallery"_ba);
+    aboutData.addAuthor(i18nc("@info:credit", "Marco Martin"),
+                        i18nc("@info:credit", "Developer"),
+                        {},
+                        "https://notmart.org"_L1,
+                        QUrl("https://notmart.org/notmart.png"_L1));
     KAboutData::setApplicationData(aboutData);
 
-    // Extra debug if needed
-    // qputenv("QML_IMPORT_TRACE", "1");
     QQmlApplicationEngine engine;
+    KLocalization::setupLocalizedContext(&engine);
 
-    // we want different main files on desktop or mobile
-    // very small difference as they as they are subclasses of the same thing
-    if (qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_MOBILE") && (QString::fromLatin1(qgetenv("QT_QUICK_CONTROLS_MOBILE")) == QStringLiteral("1") || QString::fromLatin1(qgetenv("QT_QUICK_CONTROLS_MOBILE")) == QStringLiteral("true"))) {
-        engine.load(QUrl(QStringLiteral("qrc:///contents/ui/mobileApp.qml")));
-    } else {
-        engine.loadFromModule("org.kde.kirigami2.gallery", "Main");
-    }
-
+    engine.loadFromModule("org.kde.kirigami2.gallery", "Main");
     if (engine.rootObjects().isEmpty()) {
         return -1;
     }
-
-    // HACK to color the system bar on Android, use qtandroidextras and call the appropriate Java methods
-#ifdef Q_OS_ANDROID
-    // QtAndroid::runOnAndroidThread([=]() {
-    //     QAndroidJniObject window = QtAndroid::androidActivity().callObjectMethod("getWindow", "()Landroid/view/Window;");
-    //     window.callMethod<void>("addFlags", "(I)V", FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-    //     window.callMethod<void>("clearFlags", "(I)V", FLAG_TRANSLUCENT_STATUS);
-    //     window.callMethod<void>("setStatusBarColor", "(I)V", QColor("#2196f3").rgba());
-    //     window.callMethod<void>("setNavigationBarColor", "(I)V", QColor("#2196f3").rgba());
-    // });
-#endif
 
     return app.exec();
 }

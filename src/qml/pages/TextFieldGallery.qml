@@ -11,6 +11,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
@@ -32,37 +33,37 @@ KG.GalleryScrollablePage {
             Layout.fillWidth: true
 
             QQC2.TextField {
-                placeholderText: "Search…"
-                KL.FormData.label: "Placeholder text:"
+                placeholderText: KI18n.i18nc("@label", "Search…")
+                KL.FormData.label: KI18n.i18nc("@info", "Placeholder text:")
             }
             QQC2.TextField {
-                text: "Read-only"
+                text: KI18n.i18nc("@info", "Read-only")
                 readOnly: true
-                KL.FormData.label: "Read-only:"
+                KL.FormData.label: KI18n.i18nc("@label", "Read-only:")
             }
             QQC2.TextField {
                 text: "Disabled"
                 enabled: false
-                KL.FormData.label: "Disabled field:"
+                KL.FormData.label: KI18n.i18nc("@label", "Disabled field:")
             }
             KC.PasswordField {
-                KL.FormData.label: "Password:"
+                KL.FormData.label: KI18n.i18nc("@label", "Password:")
             }
             KC.SearchField {
-                KL.FormData.label: "Search:"
+                KL.FormData.label: KI18n.i18nc("@label", "Search:")
             }
             QQC2.TextField {
                 inputMask: "99999999"
                 inputMethodHints: Qt.ImhDigitsOnly
-                KL.FormData.label: "Numbers:"
+                KL.FormData.label: KI18n.i18nc("@label", "Numbers:")
             }
             Primitives.Separator {
-                KL.FormData.label: "Text area"
+                KL.FormData.label: KI18n.i18nc("@title", "Text area")
                 KL.FormData.isSection: true
             }
             QQC2.CheckBox {
                 id: spellcheckCheckBox
-                text: "Spell Check"
+                text: KI18n.i18nc("@option:check", "Spell Check")
                 checked: field.Kirigami.SpellCheck.enabled
                 onToggled: {
                     field.Kirigami.SpellCheck.enabled = checked;

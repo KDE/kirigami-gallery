@@ -22,6 +22,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.dialogs as KD
@@ -44,12 +45,12 @@ KD.Dialog {
 
     customFooterActions: [
         KC.Action {
-            text: qsTr("Source code…")
+            text: KI18n.i18nc("@action: open the web page for the page's source code", "Source code…")
             enabled: root.page.sourceUrl.toString() !== ""
             onTriggered: Qt.openUrlExternally(root.page.sourceUrl)
         },
         KC.Action {
-            text: qsTr("API…")
+            text: KI18n.i18nc("@action: open the api.kde.org webpage for the page", "API…")
             enabled: root.page.apiUrl.toString() !== ""
             onTriggered: Qt.openUrlExternally(root.page.apiUrl)
         }

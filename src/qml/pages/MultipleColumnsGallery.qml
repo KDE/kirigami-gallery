@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -36,76 +37,7 @@ KG.GalleryScrollablePage {
 
     KL.ColumnView.fillWidth: true
 
-    title: "Page " + depth
-
-    actions: [
-        KC.Action {
-            icon.name: "document-edit"
-            text: "Main Action Text"
-
-            KC.Action {
-                text: "Sub Action 1"
-                onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 1 clicked");
-                }
-            }
-            KC.Action {
-                text: "Sub Action 2"
-                onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 2 clicked");
-                }
-            }
-        },
-        KC.Action {
-            icon.name: "go-previous"
-            text: "Left Action Text"
-            onTriggered: {
-                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
-            }
-            KC.Action {
-                text: "Sub Action 1"
-                onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 1 clicked");
-                }
-            }
-            KC.Action {
-                text: "Sub Action 2"
-                onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 2 clicked");
-                }
-            }
-        },
-        KC.Action {
-            icon.name: "go-next"
-            text: "Right Action Text"
-            onTriggered: {
-                (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
-            }
-            KC.Action {
-                text: "Sub Action 1"
-                onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 1 clicked");
-                }
-            }
-            KC.Action {
-                text: "Sub Action 2"
-                onTriggered: {
-                    (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Sub Action 2 clicked");
-                }
-            }
-        },
-        KC.Action {
-            text:"Action 1"
-            icon.name: "bookmarks"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 1 clicked")
-        },
-        KC.Action {
-            text:"Action 2"
-            icon.name: "folder"
-            enabled: false
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 2 clicked")
-        }
-    ]
+    title: KI18n.i18nc("@title", "Page %1", depth)
 
     ColumnLayout {
         width: root.width
@@ -114,29 +46,29 @@ KG.GalleryScrollablePage {
         KC.SelectableLabel {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
-            text: "This page is used to test multiple columns: you can push and pop an arbitrary number of pages, each new page will have a random implicit width between 8 and 35 grid units.\nIf you enlarge the window enough, you can test how the application behaves with multiple columns."
+            text: KI18n.i18nc("@label", "This page is used to test multiple columns: you can push and pop an arbitrary number of pages, each new page will have a random implicit width between 8 and 35 grid units.\nIf you enlarge the window enough, you can test how the application behaves with multiple columns.")
         }
         Item {
             Layout.minimumWidth: Platform.Units.gridUnit *2
             Layout.minimumHeight: Layout.minimumWidth
         }
         QQC2.Switch {
-            text: qsTr("Pin page")
+            text: KI18n.i18nc("@action", "Pin page")
             onCheckedChanged: root.KL.ColumnView.pinned = checked
         }
         QQC2.Button {
-            text: "Push Another Page"
+            text: KI18n.i18nc("@action", "Push Another Page")
             Layout.alignment: Qt.AlignHCenter
             onClicked: (root.KL.PageStack.pageStack as KC.PageRow).push(Qt.resolvedUrl("MultipleColumnsGallery.qml"), {"depth": root.depth + 1});
         }
         QQC2.Button {
-            text: "Push Two Pages"
+            text: KI18n.i18nc("@action", "Push Two Pages")
             Layout.alignment: Qt.AlignHCenter
             onClicked: (root.KL.PageStack.pageStack as KC.PageRow).push([Qt.resolvedUrl("MultipleColumnsGallery.qml"), Qt.resolvedUrl("MultipleColumnsGallery.qml")], [{"depth": root.depth + 1}, {"depth": root.depth + 2}]);
         }
         QQC2.Button {
             enabled: root.depth > 1
-            text: "Pop A Page"
+            text: KI18n.i18nc("@action", "Pop A Page")
             Layout.alignment: Qt.AlignHCenter
             onClicked: (root.KL.PageStack.pageStack as KC.PageRow).pop();
         }
@@ -147,7 +79,7 @@ KG.GalleryScrollablePage {
                 text: root.title
             }
             QQC2.Button {
-                text: "Rename Page"
+                text: KI18n.i18nc("@action", "Rename Page")
                 onClicked: root.title = edit.text;
             }
         }

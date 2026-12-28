@@ -14,7 +14,7 @@ using namespace Qt::Literals::StringLiterals;
 PageModel::PageModel(QObject *parent)
     : QAbstractListModel(parent)
 {
-    QFile file(":/qt/qml/org/kde/kirigami2/gallery/page-data.json");
+    QFile file(":/qt/qml/org/kde/kirigami2/gallery/page-data.json"_L1);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return;
     }
@@ -40,24 +40,24 @@ QVariant PageModel::data(const QModelIndex &index, int role) const
     auto entry = m_pageInfo[m_pageInfo.keys()[index.row()]].toMap();
     switch (role) {
     case TitleRole:
-        return entry.value("title", QString());
+        return entry.value("title"_L1, QString());
     case DescriptionRole:
-        return entry.value("description", QString());
+        return entry.value("description"_L1, QString());
     case CategoryRole:
-        return entry.value("category", QString());
+        return entry.value("category"_L1, QString());
     case PageComponentRole:
         return m_pageInfo.keys()[index.row()];
     case ImageUrlRole: {
-        auto file = entry.value("imageUrl", QString()).toString();
+        auto file = entry.value("imageUrl"_L1, QString()).toString();
         if (file.isEmpty()) {
             return {};
         }
         return QUrl("qrc:/qt/qml/org/kde/kirigami2/gallery/img/%1"_L1.arg(file));
     }
     case SourceUrlRole:
-        return entry.value("sourceUrl", QUrl());
+        return entry.value("sourceUrl"_L1, QUrl());
     case APIUrlRole:
-        return entry.value("apiUrl", QUrl());
+        return entry.value("apiUrl"_L1, QUrl());
     }
     return {};
 }

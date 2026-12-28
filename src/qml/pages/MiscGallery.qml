@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.primitives as Primitives
 import org.kde.kirigami.controls as KC
@@ -35,38 +36,6 @@ KG.GalleryScrollablePage {
 
     KL.ColumnView.fillWidth: true
 
-    actions: [
-        KC.Action {
-            icon.name: "document-edit"
-            icon.color: Platform.Theme.negativeTextColor
-            text: "Main Action Text"
-        },
-        KC.Action {
-            icon.name: "go-previous"
-            icon.color: Platform.Theme.positiveTextColor
-            enabled: false
-            text: "Left Action Text"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Left action triggered")
-        },
-        KC.Action {
-            icon.name: "go-next"
-            icon.color: Platform.Theme.neutralTextColor
-            text: "Right Action Text"
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Right action triggered")
-        },
-        KC.Action {
-            text:"Action for buttons"
-            icon.name: "bookmarks"
-            icon.color: Platform.Theme.activeTextColor
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Action 1 clicked")
-        },
-        KC.Action {
-            text:"Disabled Action"
-            icon.name: "folder"
-            enabled: false
-        }
-    ]
-
     header: QQC2.ToolBar {
         contentItem: KC.ActionToolBar {
             id: actionToolBar
@@ -74,7 +43,7 @@ KG.GalleryScrollablePage {
                 KC.Action {
                     id: textBesideAction
                     icon.name: "document-edit"
-                    text: qsTr("Text Beside Icon")
+                    text: KI18n.i18nc("@action", "Text Beside Icon")
                     checkable: true
                     checked: true
                     onCheckedChanged: {
@@ -89,7 +58,7 @@ KG.GalleryScrollablePage {
                 KC.Action {
                     id: textUnderAction
                     icon.name: "document-edit"
-                    text: qsTr("Text Under Icon")
+                    text: KI18n.i18nc("@action", "Text Under Icon")
                     checkable: true
                     checked: false
                     onCheckedChanged: {
@@ -104,7 +73,7 @@ KG.GalleryScrollablePage {
                 KC.Action {
                     id: textOnlyAction
                     icon.name: "document-edit"
-                    text: qsTr("Text Only")
+                    text: KI18n.i18nc("@action", "Text Only")
                     checkable: true
                     checked: false
                     onCheckedChanged:  {
@@ -119,7 +88,7 @@ KG.GalleryScrollablePage {
                 KC.Action {
                     id: iconOnlyAction
                     icon.name: "document-edit"
-                    text: qsTr("Icon Only")
+                    text: KI18n.i18nc("@action", "Icon Only")
                     checkable: true
                     checked: false
                     onCheckedChanged:  {
@@ -133,39 +102,20 @@ KG.GalleryScrollablePage {
                 },
                 KC.Action {
                     icon.name: "document-edit"
-                    text: "Action 5"
+                    text: KI18n.i18nc("@action", "Action 5")
                     displayHint:  KL.DisplayHint.AlwaysHide
                 },
                 KC.Action {
                     icon.name: "document-edit"
-                    text: "Action 6"
+                    text: KI18n.i18nc("@action", "Action 6")
                     displayHint:  KL.DisplayHint.AlwaysHide
                 },
                 KC.Action {
                     icon.name: "document-edit"
-                    text: "Action 7"
+                    text: KI18n.i18nc("@action", "Action 7")
                     displayHint:  KL.DisplayHint.AlwaysHide
                 }
             ]
-        }
-    }
-
-    footer: Rectangle {
-        color: Platform.Theme.backgroundColor
-        height: Platform.Units.gridUnit * 3
-        QQC2.TextField {
-            topPadding: 0
-            bottomPadding: 0
-            leftPadding: Platform.Units.smallSpacing
-            rightPadding: Platform.Units.smallSpacing
-            anchors.fill: parent
-        }
-        Primitives.Separator {
-            anchors {
-                top: parent.top
-                left: parent.left
-                right: parent.right
-            }
         }
     }
 
@@ -179,42 +129,42 @@ KG.GalleryScrollablePage {
             Layout.alignment: Qt.AlignHCenter
         }
         QQC2.ComboBox {
-            model: ["First", "Second", "Third"]
+            model: [KI18n.i18nc("@option", "First"), KI18n.i18nc("@option", "Second"), KI18n.i18nc("@option", "Third")]
             Layout.alignment: Qt.AlignHCenter
         }
         QQC2.ComboBox {
             editable: true
-            model: ["First", "Second", "Third"]
+            model: [KI18n.i18nc("@option", "First"), KI18n.i18nc("@option", "Second"), KI18n.i18nc("@option", "Third")]
             Layout.alignment: Qt.AlignHCenter
         }
         QQC2.GroupBox {
-            title: "Title"
+            title: KI18n.i18nc("@title", "Title")
             Layout.alignment: Qt.AlignHCenter
 
             ColumnLayout {
                 id: options
 
                 QQC2.RadioButton {
-                    text: "First"
+                    text: KI18n.i18nc("@option", "First")
                     checked: true
                 }
                 QQC2.RadioButton {
-                    text: "Second"
+                    text: KI18n.i18nc("@option", "Second")
                     checked: false
                 }
                 QQC2.RadioButton {
-                    text: "Third"
+                    text: KI18n.i18nc("@option", "Third")
                     checked: false
                 }
             }
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Platform.Settings.isMobile ? "We are in mobile device mode" : "We are not in mobile device mode"
+            text: Platform.Settings.isMobile ? KI18n.i18nc("@info", "We are in mobile device mode") : KI18n.i18nc("@info", "We are not in mobile device mode")
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Platform.Settings.tabletMode ? "We are in tablet mode" : "We are not in tablet mode"
+            text: Platform.Settings.tabletMode ? KI18n.i18nc("@info", "We are in tablet mode") : KI18n.i18nc("@info", "We are not in tablet mode")
         }
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
@@ -222,38 +172,15 @@ KG.GalleryScrollablePage {
             KC.UrlButton {
                 id: urlButton
                 property bool mirror: false
-                text: "URL Button"
+                text: KI18n.i18nc("@label", "URL Button")
                 url: "https://kde.org/"
                 Layout.alignment: Qt.AlignVCenter
                 LayoutMirroring.enabled: mirror
             }
             QQC2.Button {
-                text: "Toggle URL Button mirroring"
+                text: KI18n.i18nc("@action", "Toggle URL Button mirroring")
                 Layout.alignment: Qt.AlignVCenter
                 onClicked: urlButton.mirror = !urlButton.mirror
-            }
-        }
-        Column {
-            Layout.alignment: Qt.AlignHCenter
-            QQC2.ItemDelegate {
-                width: 300
-                text: "Delegate1"
-            }
-            QQC2.ItemDelegate {
-                width: 300
-                text: "Delegate2"
-            }
-            QQC2.CheckDelegate {
-                width: 300
-                text: "Delegate3"
-            }
-            QQC2.SwitchDelegate {
-                width: 300
-                text: "Delegate4"
-            }
-            QQC2.RadioDelegate {
-                width: 300
-                text: "Delegate5"
             }
         }
     }

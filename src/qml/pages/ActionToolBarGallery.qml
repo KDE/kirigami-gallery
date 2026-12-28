@@ -24,6 +24,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
@@ -42,7 +43,7 @@ KG.GalleryScrollablePage {
         spacing: Platform.Units.smallSpacing
 
         QQC2.Label {
-            text: "Basic Actions and Alignment"
+            text: KI18n.i18nc("@title", "Basic Actions and Alignment")
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
@@ -56,16 +57,17 @@ KG.GalleryScrollablePage {
                 alignment: page.alignment
                 actions: [
                     KC.Action {
-                        text: "Align Left"
+                        text: KI18n.i18nc("@action", "Align Left")
                         icon.name: "align-horizontal-left"
                         onTriggered: page.alignment = Qt.AlignLeft
                     },
                     KC.Action {
-                        text: "Align Center"
+                        text: KI18n.i18nc("@action", "Align Center")
                         icon.name: "align-horizontal-center"
                         onTriggered: page.alignment = Qt.AlignHCenter
                     },
-                    KC.Action { text: "Align Right"
+                    KC.Action {
+                        text: KI18n.i18nc("@action", "Align Right")
                         icon.name: "align-horizontal-right"
                         onTriggered: page.alignment = Qt.AlignRight
                     }
@@ -74,7 +76,7 @@ KG.GalleryScrollablePage {
         }
 
         QQC2.Label {
-            text: "Display Hints"
+            text: KI18n.i18nc("@title", "Display Hints")
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
@@ -88,26 +90,26 @@ KG.GalleryScrollablePage {
                 alignment: page.alignment
                 actions: [
                     KC.Action {
-                        text: "IconOnly"
+                        text: KI18n.i18nc("@action", "IconOnly")
                         icon.name: "view-list-icons"
                         displayHint: KL.DisplayHint.IconOnly
                     },
                     KC.Action {
-                        text: "KeepVisible"
+                        text: KI18n.i18nc("@action", "KeepVisible")
                         icon.name: "view-visible"
                         displayHint: KL.DisplayHint.KeepVisible
                     },
                     KC.Action {
-                        text: "HideChildIndicator"
+                        text: KI18n.i18nc("@action", "HideChildIndicator")
                         icon.name: "overflow-menu"
                         displayHint: KL.DisplayHint.HideChildIndicator
 
                         KC.Action {
-                            text: "Child Action"
+                            text: KI18n.i18nc("@action", "Child Action")
                         }
                     },
                     KC.Action {
-                        text: "AlwaysHide"
+                        text: KI18n.i18nc("@action", "AlwaysHide")
                         icon.name: "password-show-off"
                         displayHint: KL.DisplayHint.AlwaysHide
                     }
@@ -116,7 +118,7 @@ KG.GalleryScrollablePage {
         }
 
         QQC2.Label {
-            text: "Custom Display Component"
+            text: KI18n.i18nc("@title", "Custom Display Component")
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
@@ -131,17 +133,17 @@ KG.GalleryScrollablePage {
                 actions: [
                     KC.Action {
                         id: customAction
-                        text: "Custom Component"
+                        text: KI18n.i18nc("@action", "Custom Component")
                         icon.name: "search"
                         displayComponent: KC.SearchField { }
                     },
                     KC.Action {
-                        text: "Add IconOnly Hint"
+                        text: KI18n.i18nc("@action", "Add IconOnly Hint")
                         icon.name: "list-add"
                         onTriggered: customAction.displayHint |= KL.DisplayHint.IconOnly
                     },
                     KC.Action {
-                        text: "Remove IconOnly Hint"
+                        text: KI18n.i18nc("@action", "Remove IconOnly Hint")
                         icon.name: "list-remove"
                         onTriggered: customAction.displayHint ^= KL.DisplayHint.IconOnly
                     }
@@ -150,7 +152,7 @@ KG.GalleryScrollablePage {
         }
 
         QQC2.Label {
-            text: "All Custom Components and Layouts"
+            text: KI18n.i18nc("@title", "All Custom Components and Layouts")
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
@@ -165,13 +167,13 @@ KG.GalleryScrollablePage {
                 actions: [
                     KC.Action {
                         id: kirigamiAction
-                        text: "Action 1"
+                        text: KI18n.i18nc("@action", "Action 1")
                         displayComponent: QQC2.Button {
                             text: kirigamiAction.text
                         }
                     },
                     KC.Action {
-                        text: "Action 2"
+                        text: KI18n.i18nc("@action", "Action 2")
                         displayComponent: QQC2.TextField {
                             placeholderText: kirigamiAction.text
                             Layout.fillWidth: true
@@ -179,11 +181,11 @@ KG.GalleryScrollablePage {
                         }
                     },
                     KC.Action {
-                        text: "Action 3"
+                        text: KI18n.i18nc("@action", "Action 3")
                         displayComponent: QQC2.SpinBox { }
                     },
                     KC.Action {
-                        text: "Action 4"
+                        text: KI18n.i18nc("@action", "Action 4")
                         displayComponent: QQC2.RangeSlider {
                             Layout.fillWidth: true
                         }
