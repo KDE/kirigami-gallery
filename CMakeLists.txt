@@ -11,7 +11,7 @@ project(kirigami2gallery VERSION ${RELEASE_SERVICE_VERSION})
 set(REQUIRED_QT_VERSION "6.0.0")
 set(KF_DEP_VERSION "6.25.0")
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 
 find_package(ECM ${KF_DEP_VERSION} REQUIRED)
 
@@ -45,7 +45,7 @@ ecm_setup_version(${PROJECT_VERSION}
 
 find_package(Qt${QT_MAJOR_VERSION} ${REQUIRED_QT_VERSION} REQUIRED NO_MODULE COMPONENTS Core Quick Gui Svg QuickControls2)
 
-find_package(KF6 ${KF_DEP_VERSION} REQUIRED COMPONENTS Kirigami ItemModels CoreAddons I18n)
+find_package(KF6 ${KF_DEP_VERSION} REQUIRED COMPONENTS Kirigami ItemModels CoreAddons I18n ColorScheme)
 
 if(NOT ANDROID)
     find_package(Qt${QT_MAJOR_VERSION}Widgets ${REQUIRED_QT_VERSION} REQUIRED)

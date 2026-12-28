@@ -35,7 +35,9 @@ KC.ApplicationWindow {
     minimumHeight: Platform.Units.gridUnit * 20
     minimumWidth: Platform.Units.gridUnit * 20
 
-    contextDrawer: KG.ToolsDrawer {}
+    contextDrawer: KG.ToolsDrawer {
+        window: root
+    }
 
     pageStack {
         columnView.columnResizeMode: pageStack.wideMode ? KL.ColumnView.DynamicColumns : KL.ColumnView.SingleColumn

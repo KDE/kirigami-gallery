@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <QObject>
+#include <QAbstractItemModel>
 #include <qqmlintegration.h>
 
 class ToolHelper : public QObject
@@ -14,8 +14,38 @@ class ToolHelper : public QObject
     Q_OBJECT
     QML_ELEMENT
 
+    /*!
+     * \brief A QAbstractItemModel of all available color schemes.
+     *
+     * \sa QAbstractItemModel
+     */
+    Q_PROPERTY(QAbstractItemModel *colorSchemeModel READ colorSchemeModel CONSTANT)
+
 public:
     ToolHelper(QObject *parent = nullptr);
 
+    QAbstractItemModel *colorSchemeModel() const;
+
+    /*!
+     * \brief Activates the KColorScheme identified by the provided index.
+     *
+     * \sa KColorScheme
+     */
+    Q_INVOKABLE void applyColorScheme(int idx);
+
+    /*!
+     * \brief Get the row for the current color scheme.
+     *
+     * \sa KColorScheme
+     */
+    Q_INVOKABLE int indexForCurrentColorScheme();
+
+    /*!
+     * \brief Set the given Qt::LayoutDirection.
+     *
+     * \sa Qt::LayoutDirection
+     */
     Q_INVOKABLE void setLayoutDirection(Qt::LayoutDirection direction);
+
+    Q_INVOKABLE QString idForObject(QObject *object) const;
 };

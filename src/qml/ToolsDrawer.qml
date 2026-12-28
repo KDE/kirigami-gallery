@@ -6,6 +6,7 @@
 
 import QtQuick
 import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
@@ -16,6 +17,8 @@ import org.kde.kirigami2.gallery as KG
 
 KC.OverlayDrawer {
     id: root
+
+    required property QQC2.ApplicationWindow window
 
     leftPadding: root.edge === Qt.LeftEdge ? parent.SafeArea.margins.left : 0
     topPadding: parent.SafeArea.margins.top
@@ -37,6 +40,20 @@ KC.OverlayDrawer {
         }
         contentItem: Forms.Form {
             Forms.FormGroup {
+                title: "Color Scheme"
+                implicitWidth: Platform.Units.gridUnit * 10
+                Forms.FormEntry {
+                    contentItem: QQC2.ComboBox {
+                        Layout.fillWidth: true
+                        textRole: "display"
+                        valueRole: "display"
+                        model: toolHelper.colorSchemeModel
+                        Component.onCompleted: currentIndex = toolHelper.indexForCurrentColorScheme()
+                        onCurrentValueChanged: toolHelper.applyColorScheme(currentIndex);
+                    }
+                }
+            }
+            Forms.FormGroup {
                 title: "Layout Direction"
                 implicitWidth: Platform.Units.gridUnit * 10
                 Forms.FormEntry {
@@ -51,6 +68,18 @@ KC.OverlayDrawer {
                         text: "Right to left"
                         checked: Application.layoutDirection === Qt.RightToLeft
                         onClicked: toolHelper.setLayoutDirection(Qt.RightToLeft)
+                    }
+                }
+            }
+            Forms.FormGroup {
+                title: "Focus"
+                implicitWidth: Platform.Units.gridUnit * 10
+                Forms.FormEntry {
+                    title: "Currently focussed item:"
+                    contentItem: QQC2.Label {
+                        Layout.fillWidth: true
+                        text: toolHelper.idForObject(root.window.activeFocusControl)
+                        elide: Qt.ElideRight
                     }
                 }
             }
