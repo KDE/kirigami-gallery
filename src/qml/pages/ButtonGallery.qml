@@ -27,214 +27,165 @@ import org.kde.ki18n
 import org.kde.kirigami.platform as Platform
 import org.kde.kirigami.controls as KC
 import org.kde.kirigami.layouts as KL
+import org.kde.kirigami.forms as Forms
 
 import org.kde.kirigami2.gallery as KG
 
 KG.GalleryScrollablePage {
     id: root
 
+    property int buttonDisplay: QQC2.AbstractButton.TextBesideIcon
+
     KL.ColumnView.fillWidth: true
 
-    actions: [
-        KC.Action {
-            id: mainAction
-            icon.name: sheet.opened ? "dialog-cancel" : "document-edit"
-            text: KI18n.i18nc("@action", "Main Action Text")
-            checkable: true
-            checked: sheet.opened
-            shortcut: "Alt+S"
-        },
-        KC.Action {
-            icon.name: "go-previous"
-            text: KI18n.i18nc("@action", "Left Action Text")
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis.")
-        },
-        KC.Action {
-            icon.name: "go-next"
-            text: KI18n.i18nc("@action", "Right Action Text")
-            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Right action triggered"))
-        },
-        KC.Action {
-            text: KI18n.i18nc("@action", "Action Parent Expandible")
-            icon.name: "bookmarks"
-            expandible: true
-            KC.Action {
-                text: KI18n.i18nc("@action", "Sub action 1")
+    Forms.Form {
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title", "Buttons")
+            Forms.FormEntry {
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@info", "QT Quick Controls (QQC2) Button is styled with a background, border, etc and is used as standard to provide a click target.")
+                    wrapMode: Text.Wrap
+                }
             }
-            KC.Action {
-                text: KI18n.i18nc("@action", "Sub action 2")
-            }
-        },
-        KC.Action {
-            text: KI18n.i18nc("@action", "Action Parent")
-            icon.name: "bookmarks"
-            KC.Action {
-                text: KI18n.i18nc("@action", "Sub action 1")
-            }
-            KC.Action {
-                text: KI18n.i18nc("@action", "Sub action 2")
-            }
-        },
-        KC.Action {
-            text: KI18n.i18nc("@action", "Disabled Action")
-            icon.name: "folder"
-            enabled: false
-        },
-        KC.Action {
-            text: KI18n.i18nc("@action", "Action for Sheet")
-            visible: sheet.opened
-        }
-    ]
-
-    //Close the drawer with the back button
-    onBackRequested: event => {
-        if (bottomDrawer.drawerOpen) {
-            event.accepted = true;
-            bottomDrawer.close();
-        }
-        if (sheet.opened) {
-            event.accepted = true;
-            sheet.close();
-        }
-    }
-
-    KC.OverlayDrawer {
-        id: bottomDrawer
-        edge: Qt.BottomEdge
-        contentItem: ColumnLayout {
-            QQC2.Button {
-                text: KI18n.i18nc("@action", "Button1")
-                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Button 1 clicked"))
-            }
-            QQC2.Button {
-                text: KI18n.i18nc("@action", "Button2")
-                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Button 2 clicked"))
-            }
-            Item {
-                Layout.minimumHeight: Platform.Units.gridUnit * 4
-            }
-            QQC2.Button {
-                text: KI18n.i18nc("@action", "Button3")
-                onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@info", "Button 3 clicked"))
-            }
-        }
-    }
-
-    KC.OverlaySheet {
-        id: sheet
-        width: parent.width
-        header: KC.Heading {
-            text: KI18n.i18nc("@title", "Title")
-        }
-        footer: RowLayout {
-            QQC2.Label {
-                text: KI18n.i18nc("@label", "Footer:")
-            }
-            QQC2.TextField {
-                Layout.fillWidth: true
-                Layout.alignment: Qt.AlignCenter
-            }
-        }
-        ColumnLayout {
-            KC.SelectableLabel {
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id risus id augue euismod accumsan. Nunc vestibulum placerat bibendum. Morbi commodo auctor varius. Donec molestie euismod ultrices. Sed facilisis augue nec eros auctor, vitae mattis quam rhoncus. Nam ut erat diam. Curabitur iaculis accumsan magna, eget fermentum massa scelerisque eu. Cras elementum erat non erat euismod accumsan. Vestibulum ac mi sed dui finibus pulvinar. Vivamus dictum, leo sed lobortis porttitor, nisl magna faucibus orci, sit amet euismod arcu elit eget est. Duis et vehicula nibh. In arcu sapien, laoreet sit amet porttitor non, rhoncus vel magna. Suspendisse imperdiet consectetur est nec ornare. Pellentesque bibendum sapien at erat efficitur vehicula. Morbi sed porta nibh. Vestibulum ut urna ut dolor sagittis mattis."
-            }
-
-            QQC2.TextField {
-                Layout.alignment: Qt.AlignHCenter
-            }
-
-            KC.SelectableLabel {
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                text: `
-    Morbi dictum, sapien at maximus pulvinar, sapien metus condimentum magna, quis lobortis nisi dui mollis turpis. Aliquam sit amet scelerisque dui. In sit amet tellus placerat, condimentum enim sed, hendrerit quam. Integer dapibus lobortis finibus. Suspendisse faucibus eros vitae ante posuere blandit. Nullam volutpat quam id diam hendrerit aliquam. Donec non sem at diam posuere convallis. Vivamus ut congue quam. Ut dictum fermentum sapien, eu ultricies est ornare ut.
-
-    Nullam fringilla a libero vehicula faucibus. Donec euismod sodales nulla, in vehicula lectus posuere a. Donec nisi nulla, pulvinar eu porttitor vitae, varius eget ante. Nam rutrum eleifend elit, quis facilisis leo sodales vitae. Aenean accumsan a nulla at sagittis. Integer placerat tristique magna, vitae iaculis ante cursus sit amet. Sed facilisis mollis turpis nec tristique. Etiam quis feugiat odio. Vivamus sagittis at purus nec aliquam.
-
-    Morbi neque dolor, elementum ac fermentum ac, auctor ut erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus non nibh sit amet quam luctus congue. Donec in eros varius, porta metus sed, sagittis lacus. Mauris dapibus lorem nisi, non eleifend massa tristique egestas. Curabitur nec blandit urna. Mauris rhoncus libero felis, commodo viverra ante consectetur vel. Donec dictum tincidunt orci, quis tristique urna. Quisque egestas, dui ac mollis dictum, purus velit elementum est, at pellentesque erat est fermentum purus. Nulla a quam tellus. Vestibulum a congue ligula. Quisque feugiat nulla et tortor sodales viverra. Maecenas dolor leo, elementum sed urna vel, posuere hendrerit metus. Mauris pellentesque, mi non luctus aliquam, leo nulla varius arcu, vel pulvinar enim enim nec nisl.
-
-    Etiam sapien leo, venenatis eget justo at, pellentesque mollis tellus. Fusce consequat ullamcorper vulputate. Duis tellus nisi, dictum ut augue non, elementum congue ligula. Fusce in vehicula arcu. Nulla facilisi. Quisque a convallis sapien. Aenean pellentesque convallis egestas. Phasellus rhoncus, nulla in tempor maximus, arcu ex venenatis diam, sit amet egestas mi dolor non ante.`
-            }
-            QQC2.Button {
-                text: KI18n.i18nc("@action", "Close")
-                Layout.alignment: Qt.AlignHCenter
-                onClicked: sheet.close()
-            }
-        }
-    }
-    ColumnLayout {
-        width: root.width
-        spacing: Platform.Units.smallSpacing
-
-        QQC2.ComboBox {
-            Layout.alignment: Qt.AlignHCenter
-            textRole: "text"
-            model: [{"text": "Default", "value": -1},
-                    {"text": "Toolbar", "value": KC.ApplicationHeaderStyle.ToolBar},
-                    {"text": "Titles", "value": KC.ApplicationHeaderStyle.Titles},
-                    {"text": "None", "value": KC.ApplicationHeaderStyle.None}]
-            onActivated: index => {
-                if (index === 0) {
-                    root.globalToolBarStyle = (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).pageStack.globalToolBar.actualStyle
-                } else {
-                    root.globalToolBarStyle = model[index].value;
+            Forms.FormEntry {
+                clickEnabled: false
+                contentItem: RowLayout {
+                    QQC2.Button {
+                        Layout.fillHeight: true
+                        text: KI18n.i18nc("@action:button", "Button with Icon")
+                        icon.name: "checkbox"
+                        display: root.buttonDisplay
+                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                    }
+                    QQC2.Button {
+                        Layout.fillHeight: true
+                        text: KI18n.i18nc("@action:button", "Button no Icon")
+                        display: root.buttonDisplay
+                        onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                    }
+                    QQC2.Button {
+                        id: menuButton
+                        Layout.fillHeight: true
+                        Accessible.role: Accessible.ButtonMenu
+                        text: KI18n.i18nc("@action:button", "Menu Button")
+                        icon.name: "open-menu-symbolic"
+                        display: root.buttonDisplay
+                        onClicked: (buttonMenu.createObject(menuButton, {
+                            y: menuButton.implicitHeight
+                        }) as QQC2.Menu).open();
+                    }
                 }
             }
         }
-        QQC2.Button {
-            text: KI18n.i18nc("@action", "Open &Bottom drawer")
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: bottomDrawer.open()
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title", "Tool Buttons")
+            Forms.FormEntry {
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@info", "QT Quick Controls (QQC2) ToolButton is styled flat, i.e no distinct background or border, except when hovered. This should be used only in toolbars.")
+                    wrapMode: Text.Wrap
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.ToolBar {
+                    Layout.fillWidth: true
+                    contentItem: RowLayout {
+                        QQC2.ToolButton {
+                            Layout.fillHeight: true
+                            text: KI18n.i18nc("@action:button", "ToolButton with Icon")
+                            icon.name: "checkbox"
+                            display: root.buttonDisplay
+                            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        }
+                        QQC2.ToolButton {
+                            Layout.fillHeight: true
+                            text: KI18n.i18nc("@action:button", "ToolButton no Icon")
+                            display: root.buttonDisplay
+                            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        }
+                        QQC2.ToolButton {
+                            id: menuToolButton
+                            Layout.fillHeight: true
+                            Accessible.role: Accessible.ButtonMenu
+                            text: KI18n.i18nc("@action:button", "Menu ToolButton")
+                            icon.name: "open-menu-symbolic"
+                            display: root.buttonDisplay
+                            onClicked: (buttonMenu.createObject(menuToolButton, {
+                                y: menuToolButton.implicitHeight
+                            }) as QQC2.Menu).open();
+                        }
+                    }
+                }
+            }
         }
-        QQC2.Button {
-            text: KI18n.i18nc("@action", "Open Sheet")
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: sheet.open()
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title", "Button Display")
+            Forms.FormEntry {
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@info", "Buttons and ToolButtons can be set to display their content in different alignments.\n\nNote: not all buttons will support all display styles.")
+                    wrapMode: Text.Wrap
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: KI18n.i18nc("@option:radio", "TextBesideIcon")
+                    checked: root.buttonDisplay === QQC2.AbstractButton.TextBesideIcon
+                    onToggled: root.buttonDisplay = QQC2.AbstractButton.TextBesideIcon
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: KI18n.i18nc("@option:radio", "IconOnly")
+                    checked: root.buttonDisplay === QQC2.AbstractButton.IconOnly
+                    onToggled: root.buttonDisplay = QQC2.AbstractButton.IconOnly
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: KI18n.i18nc("@option:radio", "TextOnly")
+                    checked: root.buttonDisplay === QQC2.AbstractButton.TextOnly
+                    onToggled: root.buttonDisplay = QQC2.AbstractButton.TextOnly
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: KI18n.i18nc("@option:radio", "TextUnderIcon")
+                    checked: root.buttonDisplay === QQC2.AbstractButton.TextUnderIcon
+                    onToggled: root.buttonDisplay = QQC2.AbstractButton.TextUnderIcon
+                }
+            }
         }
-        QQC2.Button {
-            text: KI18n.i18nc("@action", "Toggle Action Button")
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: mainAction.visible = !mainAction.visible;
+        Forms.FormGroup {
+            title: KI18n.i18nc("@title", "URL Button")
+            Forms.FormEntry {
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@info", "Kirigami also provides a UrlButton which can be used to create clickable links.")
+                    wrapMode: Text.Wrap
+                }
+            }
+            Forms.FormEntry {
+                contentItem: KC.UrlButton {
+                    text: KI18n.i18nc("@label", "URL Button")
+                    url: "https://kde.org/"
+                }
+            }
         }
-        QQC2.Button {
-            text: KI18n.i18nc("@action", "Show Passive Notification")
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "This is a passive message"), 3000);
-        }
-        QQC2.Button {
-            text: KI18n.i18nc("@action", "Passive Notification Action")
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "This is a passive message"), "long", "Action", function() {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "Passive notification action clicked"))});
-        }
-        QQC2.ToolButton {
-            text: KI18n.i18nc("@action", "Toggle controls")
-            checkable: true
-            checked: true
-            Layout.alignment: Qt.AlignHCenter
-            onCheckedChanged: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).controlsVisible = checked
-        }
-        QQC2.Button {
-            text: KI18n.i18nc("@action", "Disabled Button")
-            enabled: false
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1: clicked", text))
-        }
-        QQC2.ToolButton {
-            id: tButton
-            text: KI18n.i18nc("@action", "Tool Button")
-            icon.name: "go-next"
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1: clicked", text))
-        }
-        QQC2.ToolButton {
-            text: KI18n.i18nc("@action", "Tool Button non flat")
-            flat: false
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: {(root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1: clicked", text))
-                print(KL.PageStack.pageStack)
+    }
+
+    Component {
+        id: buttonMenu
+        QQC2.Menu {
+            QQC2.Action {
+                text: KI18n.i18nc("@action:inmenu", "Action 1")
+            }
+            QQC2.Action {
+                text: KI18n.i18nc("@action:inmenu", "Action 2")
+            }
+            QQC2.Action {
+                text: KI18n.i18nc("@action:inmenu", "Action 3")
             }
         }
     }

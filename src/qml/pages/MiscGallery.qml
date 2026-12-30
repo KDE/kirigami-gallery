@@ -36,91 +36,7 @@ KG.GalleryScrollablePage {
 
     KL.ColumnView.fillWidth: true
 
-    header: QQC2.ToolBar {
-        contentItem: KC.ActionToolBar {
-            id: actionToolBar
-            actions: [
-                KC.Action {
-                    id: textBesideAction
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Text Beside Icon")
-                    checkable: true
-                    checked: true
-                    onCheckedChanged: {
-                        if (checked) {
-                            actionToolBar.display = QQC2.Button.TextBesideIcon;
-                            textUnderAction.checked = false;
-                            textOnlyAction.checked = false;
-                            iconOnlyAction.checked = false;
-                        }
-                    }
-                },
-                KC.Action {
-                    id: textUnderAction
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Text Under Icon")
-                    checkable: true
-                    checked: false
-                    onCheckedChanged: {
-                        if (checked) {
-                            actionToolBar.display = QQC2.Button.TextUnderIcon;
-                            textBesideAction.checked = false;
-                            textOnlyAction.checked = false;
-                            iconOnlyAction.checked = false;
-                        }
-                    }
-                },
-                KC.Action {
-                    id: textOnlyAction
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Text Only")
-                    checkable: true
-                    checked: false
-                    onCheckedChanged:  {
-                        if (checked) {
-                            actionToolBar.display = QQC2.Button.TextOnly;
-                            textUnderAction.checked = false;
-                            textBesideAction.checked = false;
-                            iconOnlyAction.checked = false;
-                        }
-                    }
-                },
-                KC.Action {
-                    id: iconOnlyAction
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Icon Only")
-                    checkable: true
-                    checked: false
-                    onCheckedChanged:  {
-                        if (checked) {
-                            actionToolBar.display = QQC2.Button.IconOnly;
-                            textUnderAction.checked = false;
-                            textOnlyAction.checked = false;
-                            textBesideAction.checked = false;
-                        }
-                    }
-                },
-                KC.Action {
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Action 5")
-                    displayHint:  KL.DisplayHint.AlwaysHide
-                },
-                KC.Action {
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Action 6")
-                    displayHint:  KL.DisplayHint.AlwaysHide
-                },
-                KC.Action {
-                    icon.name: "document-edit"
-                    text: KI18n.i18nc("@action", "Action 7")
-                    displayHint:  KL.DisplayHint.AlwaysHide
-                }
-            ]
-        }
-    }
-
     ColumnLayout {
-        anchors.centerIn: parent
         QQC2.Dial {
             Layout.alignment: Qt.AlignHCenter
         }
@@ -165,23 +81,6 @@ KG.GalleryScrollablePage {
         QQC2.Label {
             Layout.alignment: Qt.AlignHCenter
             text: Platform.Settings.tabletMode ? KI18n.i18nc("@info", "We are in tablet mode") : KI18n.i18nc("@info", "We are not in tablet mode")
-        }
-        RowLayout {
-            Layout.alignment: Qt.AlignHCenter
-            spacing: Platform.Units.largeSpacing
-            KC.UrlButton {
-                id: urlButton
-                property bool mirror: false
-                text: KI18n.i18nc("@label", "URL Button")
-                url: "https://kde.org/"
-                Layout.alignment: Qt.AlignVCenter
-                LayoutMirroring.enabled: mirror
-            }
-            QQC2.Button {
-                text: KI18n.i18nc("@action", "Toggle URL Button mirroring")
-                Layout.alignment: Qt.AlignVCenter
-                onClicked: urlButton.mirror = !urlButton.mirror
-            }
         }
     }
 }
