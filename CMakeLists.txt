@@ -41,7 +41,7 @@ kde_configure_git_pre_commit_hook(CHECKS CLANG_FORMAT)
 
 ecm_setup_version(${PROJECT_VERSION}
     VARIABLE_PREFIX KIRIGAMIGALLERY
-    VERSION_HEADER ${CMAKE_CURRENT_BINARY_DIR}/src/version.h
+    VERSION_HEADER ${CMAKE_CURRENT_BINARY_DIR}/src/kirigami-gallery-version.h
 )
 
 find_package(Qt${QT_MAJOR_VERSION} ${REQUIRED_QT_VERSION} REQUIRED NO_MODULE COMPONENTS Core Quick Gui Svg QuickControls2)

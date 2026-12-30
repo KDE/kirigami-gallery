@@ -17,11 +17,6 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-#include "version.h"
-#include <KAboutData>
-#include <KLocalizedQmlContext>
-#include <KLocalizedString>
-#include <QColor>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
@@ -29,16 +24,15 @@
 
 #ifdef Q_OS_ANDROID
 #include <QGuiApplication>
-
-// WindowManager.LayoutParams
-#define FLAG_TRANSLUCENT_STATUS 0x04000000
-#define FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS 0x80000000
-// View
-#define SYSTEM_UI_FLAG_LIGHT_STATUS_BAR 0x00002000
-
 #else
 #include <QApplication>
 #endif
+
+#include <KAboutData>
+#include <KLocalizedQmlContext>
+#include <KLocalizedString>
+
+#include "kirigami-gallery-version.h"
 
 using namespace Qt::Literals::StringLiterals;
 
