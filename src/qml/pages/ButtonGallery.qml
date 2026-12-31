@@ -120,6 +120,165 @@ KG.GalleryScrollablePage {
             }
         }
         Forms.FormGroup {
+            title: KI18n.i18nc("@title", "Segmented Controls")
+            Forms.FormEntry {
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: KI18n.i18nc("@info", "Kirigami provides a SegmentedControl which shows a series of buttons representing actions.")
+                    wrapMode: Text.Wrap
+                }
+            }
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label", "Segmented control: icon, not checkable")
+                clickEnabled: false
+                contentItem: KC.SegmentedControl {
+                    actions: [
+                        KC.Action {
+                            text: "Icon One"
+                            icon.name: "checkbox-symbolic"
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "Icon Two"
+                            icon.name: "edit-delete-remove-symbolic"
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "Icon Three"
+                            icon.name: "favorite-symbolic"
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        }
+                    ]
+                }
+            }
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label", "Segmented control: no icon, not checkable")
+                clickEnabled: false
+                contentItem: KC.SegmentedControl {
+                    actions: [
+                        KC.Action {
+                            text: "No Icon One"
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "No Icon Two"
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "No Icon Three"
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        }
+                    ]
+                }
+            }
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label", "Segmented control: individually checkable")
+                clickEnabled: false
+                contentItem: KC.SegmentedControl {
+                    actions: [
+                        KC.Action {
+                            text: "Checkable One"
+                            icon.name: "checkbox-symbolic"
+                            checkable: true
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "Checkable Two"
+                            icon.name: "edit-delete-remove-symbolic"
+                            checkable: true
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "Checkable Three"
+                            icon.name: "favorite-symbolic"
+                            checkable: true
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        }
+                    ]
+                }
+            }
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label", "Segmented control: exclusively checkable")
+                clickEnabled: false
+                contentItem: KC.SegmentedControl {
+                    exclusive: true
+                    actions: [
+                        KC.Action {
+                            text: "Exclusive Check One"
+                            icon.name: "checkbox-symbolic"
+                            checkable: true
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "Exclusive Check Two"
+                            icon.name: "edit-delete-remove-symbolic"
+                            checkable: true
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        },
+                        KC.Action {
+                            text: "Exclusive Check Three"
+                            icon.name: "favorite-symbolic"
+                            checkable: true
+                            displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                            onTriggered: (root.QQC2.ApplicationWindow.window as KC.ApplicationWindow).showPassiveNotification(KI18n.i18nc("@label", "%1 clicked.", text));
+                        }
+                    ]
+                }
+            }
+            Forms.FormEntry {
+                title: KI18n.i18nc("@label", "Segmented control: custom delegate")
+                clickEnabled: false
+                contentItem: KC.SegmentedControl {
+                    id: segment
+                    property int zoom: 100
+                    exclusive: true
+
+                    KC.Action {
+                        text: "Zoom Out"
+                        icon.name: "zoom-out-symbolic"
+                        displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                        onTriggered: segment.zoom = Math.max(0, segment.zoom - 10)
+                    }
+                    KC.Action {
+                        displayComponent: QQC2.TextField {
+                            Layout.fillWidth: false
+                            Layout.preferredWidth: Platform.Units.gridUnit * 3
+                            text: segment.zoom + "%"
+                            inputMask: "000%"
+                            validator: RegularExpressionValidator {
+                                regularExpression: /[0-9]+%/
+                            }
+                            onAccepted: {
+                                const cleaned = String(text).replace(/%/g, '').trim();
+                                print(cleaned)
+                                const num = Number(cleaned);
+                                if (Number.isFinite(num)) {
+                                    segment.zoom = Math.min(200, Math.max(0, num));
+                                }
+                            }
+                        }
+                    }
+                    KC.Action {
+                        text: "Zoom In"
+                        icon.name: "zoom-in-symbolic"
+                        displayHint: root.buttonDisplay === QQC2.AbstractButton.IconOnly ? KL.DisplayHint.IconOnly : KL.DisplayHint.NoPreference
+                        onTriggered: segment.zoom = Math.min(200, segment.zoom + 10)
+                    }
+                }
+            }
+        }
+        Forms.FormGroup {
             title: KI18n.i18nc("@title", "Button Display")
             Forms.FormEntry {
                 contentItem: QQC2.Label {
