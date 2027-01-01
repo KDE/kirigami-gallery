@@ -36,31 +36,26 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-static const auto INITIAL_STYLE = QQuickStyle::name();
-
-Q_DECL_EXPORT int main(int argc, char *argv[])
+#ifdef Q_OS_ANDROID
+Q_DECL_EXPORT
+#endif
+int main(int argc, char *argv[])
 {
-    KLocalizedString::setApplicationDomain("kirigami-gallery"_ba);
-
     QGuiApplication::setApplicationDisplayName(u"Kirigami Gallery"_s);
     QGuiApplication::setDesktopFileName(u"org.kde.kirigami2.gallery"_s);
 
 // The desktop QQC2 style needs it to be a QApplication
 #ifdef Q_OS_ANDROID
     QGuiApplication app(argc, argv);
+    QQuickStyle::setStyle("org.kde.breeze"_L1);
 #else
+    QIcon::setFallbackThemeName("breeze"_L1);
+    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
+        QQuickStyle::setStyle("org.kde.desktop"_L1);
+    }
     QApplication app(argc, argv);
     QApplication::setWindowIcon(QIcon::fromTheme("kirigami-gallery"_L1));
 #endif
-
-    bool handledByQPT = INITIAL_STYLE != QQuickStyle::name();
-    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE") && !handledByQPT) {
-#ifdef Q_OS_ANDROID
-        QQuickStyle::setStyle(QStringLiteral("Material"));
-#else
-        QQuickStyle::setStyle("org.kde.desktop"_L1);
-#endif
-    }
 
     KAboutData aboutData(u"Kirigami Gallery"_s,
                          xi18nc("@title", "<application>Kirigami Gallery</application>"),

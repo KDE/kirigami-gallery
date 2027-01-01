@@ -52,6 +52,7 @@ KG.GalleryScrollablePage {
                 clickEnabled: false
                 contentItem: RowLayout {
                     QQC2.Button {
+                        Layout.fillWidth: true
                         Layout.fillHeight: true
                         text: KI18n.i18nc("@action:button", "Button with Icon")
                         icon.name: "checkbox"
@@ -132,6 +133,7 @@ KG.GalleryScrollablePage {
                 title: KI18n.i18nc("@label", "Segmented control: icon, not checkable")
                 clickEnabled: false
                 contentItem: KC.SegmentedControl {
+                    Layout.fillWidth: true
                     actions: [
                         KC.Action {
                             text: "Icon One"

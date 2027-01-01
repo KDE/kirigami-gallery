@@ -52,8 +52,6 @@ if(NOT ANDROID)
     find_package(Qt${QT_MAJOR_VERSION}Widgets ${REQUIRED_QT_VERSION} REQUIRED)
 endif()
 
-ecm_find_qmlmodule(org.kde.kitemmodels 1.0)
-
 add_subdirectory(src)
 
 ecm_install_po_files_as_qm(poqm)
